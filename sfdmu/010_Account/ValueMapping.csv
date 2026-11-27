@@ -163,10 +163,10 @@ Account,X7_Sun_Price_List__c,7-Sun-20,7-Sun-20
 Account,X7_Sun_Price_List__c,7-Sun-25,7-Sun-25
 Account,X7_Sun_Price_List__c,7-Sun-30,7-Sun-30
 Account,X7_Sun_Price_List__c,7-Sun-35,7-Sun-35
-Account,Industry,Tanning,1030
-Account,Industry,Fitness,1010
-Account,Industry,Wellness,1030
-Account,Industry,Home,1030
+Account,Industry,Tanning,0010
+Account,Industry,Fitness,0040
+Account,Industry,Wellness,0030
+Account,Industry,Home,0120
 Account,Industry,Others,#N/A
 Account,Industry,Other,#N/A
 Account,Tax_Status__c,Exempt Retail,Exempt Retail
