@@ -864,7 +864,10 @@ export class Studio {
     }
 
     async availableOrgs(): Promise<AvailableOrgsResponse> {
-        return { orgs: await listAvailableOrgs() };
+        return {
+            orgs: await listAvailableOrgs(),
+            productionTargetOrgId: this.config.productionTargetOrgId
+        };
     }
 
     // Meldet eine Org per Browser an. Nur ein Login zugleich.
@@ -917,7 +920,8 @@ export class Studio {
         const safety = checkTargetAllowed({
             source: { alias: source.alias, orgId: source.orgId, isSandbox: source.isSandbox },
             target: { alias: target.alias, orgId: target.orgId, isSandbox: target.isSandbox },
-            protectedOrgIds: [...protectedOrgIds]
+            protectedOrgIds: [...protectedOrgIds],
+            productionTargetOrgId: this.config.productionTargetOrgId
         });
         if (!safety.ok) throw badRequest(`Auswahl nicht möglich: ${safety.reason}`);
 
@@ -926,6 +930,9 @@ export class Studio {
             source: { alias: source.alias, orgId: source.orgId },
             target: { alias: target.alias, orgId: target.orgId },
             protectedOrgIds: [...protectedOrgIds],
+            ...(this.config.productionTargetOrgId
+                ? { productionTargetOrgId: this.config.productionTargetOrgId }
+                : {}),
             projectPath: realPath(this.config.projectDir),
             objectsDir: this.relativeObjectsDir(),
             docsDir: this.config.docsDir
@@ -966,7 +973,8 @@ export class Studio {
         const safety = checkTargetAllowed({
             source: { alias: source.alias, orgId: source.orgId, isSandbox: source.isSandbox },
             target: { alias: target.alias, orgId: target.orgId, isSandbox: target.isSandbox },
-            protectedOrgIds: this.config.protectedOrgIds
+            protectedOrgIds: this.config.protectedOrgIds,
+            productionTargetOrgId: this.config.productionTargetOrgId
         });
         if (!safety.ok) throw conflict(`Live-Lauf blockiert: ${safety.reason}`);
     }

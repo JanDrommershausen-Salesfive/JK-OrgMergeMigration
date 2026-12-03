@@ -23,6 +23,12 @@ describe('disabledReason', () => {
         expect(disabledReason(org({ isSandbox: true }), 'target')).toBeNull();
     });
 
+    it('erlaubt nur die freigegebene Produktivorg als Ziel', () => {
+        const prod = org({ orgId: '00D24000000abcdEAA' });
+        expect(disabledReason(prod, 'target', '00D24000000abcd')).toBeNull();
+        expect(disabledReason(prod, 'target', '00D24000000zzzz')).toMatch(/gesperrt/);
+    });
+
     it('sperrt Orgs ohne Alias', () => {
         expect(disabledReason(org({ alias: null }), 'source')).toMatch(/Alias/);
     });

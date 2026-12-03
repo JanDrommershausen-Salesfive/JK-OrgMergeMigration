@@ -34,6 +34,7 @@ export function OrgPicker({ open, onClose, current }: Props) {
     const [confirming, setConfirming] = useState(false);
 
     const orgs = available.data?.orgs ?? [];
+    const productionTargetOrgId = available.data?.productionTargetOrgId ?? null;
     const byAlias = (alias: string | null) => orgs.find((o) => o.alias === alias);
     const src = byAlias(source);
     const tgt = byAlias(target);
@@ -64,6 +65,7 @@ export function OrgPicker({ open, onClose, current }: Props) {
                             role="target"
                             title="ZIEL"
                             orgs={orgs}
+                            productionTargetOrgId={productionTargetOrgId}
                             value={target}
                             onChange={setTarget}
                         />
@@ -102,6 +104,12 @@ export function OrgPicker({ open, onClose, current }: Props) {
                         stoppen künftig, wenn ein Alias auf eine andere Org zeigt.
                         {!src.isSandbox && ' Die Produktivquelle wird als Ziel gesperrt.'}
                     </p>
+                    {!tgt.isSandbox && (
+                        <p role="alert" className="mt-3 text-[13px] font-bold text-bad">
+                            Achtung: Das Ziel ist eine PRODUKTIVORG (in migration.project.json
+                            freigegeben). Live-Läufe schreiben echte Daten.
+                        </p>
+                    )}
                     {select.isError && (
                         <p role="alert" className="mt-3 text-[13px] text-bad">
                             {select.error.message}

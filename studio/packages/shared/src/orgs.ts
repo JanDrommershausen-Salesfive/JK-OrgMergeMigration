@@ -66,7 +66,11 @@ export const AvailableOrgSchema = z.object({
 });
 export type AvailableOrg = z.infer<typeof AvailableOrgSchema>;
 
-export const AvailableOrgsResponseSchema = z.object({ orgs: z.array(AvailableOrgSchema) });
+export const AvailableOrgsResponseSchema = z.object({
+    orgs: z.array(AvailableOrgSchema),
+    // Produktivorg, die in migration.project.json bewusst als Ziel freigegeben ist (sonst null).
+    productionTargetOrgId: z.string().nullable().default(null)
+});
 export type AvailableOrgsResponse = z.infer<typeof AvailableOrgsResponseSchema>;
 
 // Neue Org per Browser-Login anmelden (sf org login web).

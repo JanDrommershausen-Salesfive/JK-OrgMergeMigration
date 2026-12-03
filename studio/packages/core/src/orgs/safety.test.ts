@@ -23,6 +23,24 @@ describe('checkTargetAllowed', () => {
         expect(result.ok).toBe(false);
     });
 
+    it('erlaubt genau die freigegebene Produktivorg als Ziel', () => {
+        const target = { alias: 'eu-prod', orgId: '00D24000000abcdEAA', isSandbox: false };
+        const other = { ...target, orgId: '00D24000000zzzzEAA' };
+        const input = { source, protectedOrgIds: [], productionTargetOrgId: '00D24000000abcd' };
+        expect(checkTargetAllowed({ ...input, target }).ok).toBe(true);
+        expect(checkTargetAllowed({ ...input, target: other }).ok).toBe(false);
+    });
+
+    it('geschützte Org bleibt gesperrt, auch wenn sie als Produktivziel freigegeben ist', () => {
+        const result = checkTargetAllowed({
+            source: sandbox,
+            target: source,
+            protectedOrgIds: [source.orgId],
+            productionTargetOrgId: source.orgId
+        });
+        expect(result.ok).toBe(false);
+    });
+
     it('blockiert Quelle gleich Ziel', () => {
         expect(checkTargetAllowed({ source, target: source, protectedOrgIds: [] }).ok).toBe(false);
     });

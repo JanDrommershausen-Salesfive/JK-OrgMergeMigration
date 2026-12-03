@@ -11,6 +11,9 @@ export const ProjectConfigSchema = z.object({
     source: OrgRef,
     target: OrgRef,
     protectedOrgIds: z.array(z.string()).default([]),
+    // Bewusste Freigabe genau einer Produktivorg als Ziel (Go-Live). Nur von Hand eintragen.
+    // Live-Lauf erlaubt, Löschen (Org Cleaner) bleibt auf Sandboxes beschränkt; geschützte IDs gehen vor.
+    productionTargetOrgId: z.string().min(15).optional(),
     // Ordner, in dem die Datei angelegt wurde. Weicht er ab (Ordner kopiert), gilt die Datei nicht.
     projectPath: z.string().optional(),
     objectsDir: z.string().default('sfdmu'),
