@@ -864,10 +864,7 @@ export class Studio {
     }
 
     async availableOrgs(): Promise<AvailableOrgsResponse> {
-        return {
-            orgs: await listAvailableOrgs(),
-            productionTargetOrgId: this.config.productionTargetOrgId
-        };
+        return { orgs: await listAvailableOrgs() };
     }
 
     // Meldet eine Org per Browser an. Nur ein Login zugleich.
@@ -903,7 +900,11 @@ export class Studio {
 
     // Legt Quelle und Ziel fest und pinnt deren Org-IDs in migration.project.json.
     // run.sh vergleicht bei jedem Lauf die aufgelösten Orgs mit diesen IDs.
-    async selectOrgs({ sourceAlias, targetAlias }: SelectOrgsRequest): Promise<ObjectListResponse> {
+    async selectOrgs({
+        sourceAlias,
+        targetAlias,
+        confirmProductionTarget
+    }: SelectOrgsRequest): Promise<ObjectListResponse> {
         this.assertIdle();
         const [source, target] = await Promise.all([
             checkOrg(sourceAlias, ''),
@@ -917,11 +918,22 @@ export class Studio {
         // Eine Produktivquelle ist ab jetzt als Ziel gesperrt.
         const protectedOrgIds = new Set(this.config.protectedOrgIds);
         if (!source.isSandbox) protectedOrgIds.add(source.orgId);
+        // Eine Produktivorg als Ziel gilt nur, wenn der Alias bewusst wiederholt wurde.
+        // Die Freigabe wird mit dieser Auswahl gespeichert und gilt nur für genau diese Org.
+        let productionTargetOrgId: string | undefined;
+        if (!target.isSandbox) {
+            if (confirmProductionTarget !== target.alias) {
+                throw badRequest(
+                    `Produktivziel nicht bestätigt: Alias ${target.alias} zur Bestätigung eingeben.`
+                );
+            }
+            productionTargetOrgId = target.orgId;
+        }
         const safety = checkTargetAllowed({
             source: { alias: source.alias, orgId: source.orgId, isSandbox: source.isSandbox },
             target: { alias: target.alias, orgId: target.orgId, isSandbox: target.isSandbox },
             protectedOrgIds: [...protectedOrgIds],
-            productionTargetOrgId: this.config.productionTargetOrgId
+            productionTargetOrgId
         });
         if (!safety.ok) throw badRequest(`Auswahl nicht möglich: ${safety.reason}`);
 
@@ -930,9 +942,7 @@ export class Studio {
             source: { alias: source.alias, orgId: source.orgId },
             target: { alias: target.alias, orgId: target.orgId },
             protectedOrgIds: [...protectedOrgIds],
-            ...(this.config.productionTargetOrgId
-                ? { productionTargetOrgId: this.config.productionTargetOrgId }
-                : {}),
+            ...(productionTargetOrgId ? { productionTargetOrgId } : {}),
             projectPath: realPath(this.config.projectDir),
             objectsDir: this.relativeObjectsDir(),
             docsDir: this.config.docsDir

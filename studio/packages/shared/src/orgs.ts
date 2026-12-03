@@ -66,11 +66,7 @@ export const AvailableOrgSchema = z.object({
 });
 export type AvailableOrg = z.infer<typeof AvailableOrgSchema>;
 
-export const AvailableOrgsResponseSchema = z.object({
-    orgs: z.array(AvailableOrgSchema),
-    // Produktivorg, die in migration.project.json bewusst als Ziel freigegeben ist (sonst null).
-    productionTargetOrgId: z.string().nullable().default(null)
-});
+export const AvailableOrgsResponseSchema = z.object({ orgs: z.array(AvailableOrgSchema) });
 export type AvailableOrgsResponse = z.infer<typeof AvailableOrgsResponseSchema>;
 
 // Neue Org per Browser-Login anmelden (sf org login web).
@@ -90,6 +86,8 @@ export type ReloginRequest = z.infer<typeof ReloginRequestSchema>;
 // Quelle und Ziel für das Projekt festlegen (pinnt die Org-IDs).
 export const SelectOrgsRequestSchema = z.object({
     sourceAlias: OrgAliasSchema,
-    targetAlias: OrgAliasSchema
+    targetAlias: OrgAliasSchema,
+    // Pflicht, wenn das Ziel eine Produktivorg ist: der Alias des Ziels, von Hand wiederholt.
+    confirmProductionTarget: z.string().optional()
 });
 export type SelectOrgsRequest = z.infer<typeof SelectOrgsRequestSchema>;
