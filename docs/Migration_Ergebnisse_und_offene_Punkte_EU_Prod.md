@@ -90,3 +90,34 @@ EU-User-IDs direkt per Transform setzen (SFDMU meldet "Missing parent").
 - `Salutation`: `Dr.` (5 Leads) und `Mrs.` (2) gibt es im Ziel nicht. Das Feld ist nicht restricted. Entscheidung offen: so lassen oder auf `Ms.`/`Mr.` mappen.
 - Im Ziel gibt es bereits 10.359 Leads (Quelle 4.470). Die Config prüft keine Dubletten.
 - Alle Owner der Quell-Leads sind über das User-Mapping oder den Fallback abgedeckt.
+
+## Opportunity (060_Opportunity): Vorprüfung und Simulation vom 2026-12-06
+
+Reihenfolge und Stand aller Objekte: [Migration_ToDo_EU_Prod.md](Migration_ToDo_EU_Prod.md).
+
+**Was passt**
+- Alle Felder der Query sind im Ziel vorhanden und schreibbar. `OpportunityCrossOrgTraceID__c` ist External ID und unique. Nur `ExpectedRevenue` ist nicht
+  schreibbar (System-Feld, Betrag mal Wahrscheinlichkeit), SFDMU überspringt es; das lässt sich per Berechtigung nicht öffnen.
+- `StageName`, `Type` und `JK_Department__c` (restricted) sind nach dem ValueMapping vollständig abgedeckt. Es gibt nur den Record Type Master.
+- Alle 8.282 Opportunities haben einen Account, und alle diese Accounts existieren in der EU (19.017 mit Trace-ID).
+
+**Owner:** Sieben US-User ohne EU-Gegenstück (alle inaktiv: Bill Niesciur, Eric Matras, Tom Niesciur, Hope Tyler, Natalie Owens, Andy Hubbard, Bill Guerra)
+besitzen 1.369 Opportunities und haben 1.388 angelegt. Die Config hatte keinen Fallback-Transform (anders als Contact, Case, Task, Event und Lead).
+Er ist jetzt für `OwnerId` und `CreatedById` ergänzt (alle sieben auf `005Dn000008FyWSIA0`, im Ziel der Fallback-User `005Ty00000fi8bnIAA`).
+Hope Tyler (`005Dn000007jbluIAA`) kommt gegenüber der Lead-Liste neu dazu. `Opportunity.OwnerId` ist nicht polymorph, das Lead-Problem tritt hier nicht auf.
+Simulation: alle 8.282 Owner werden aufgelöst.
+
+**Simulation (Exit 0, nichts geschrieben):** 8.282 Datensätze, 7.215 Missing-Parent-Zeilen aus drei Durchgängen, bezogen auf zwei Lookups:
+- `Pricebook2Id`: 1.479 Opportunities, 13 Pricebooks. Die EU hat 16 Pricebooks, aber keines mit `Pricebook2CrossOrgTraceID__c`. Erst nach `040_Pricebook2` lösen sich die Verweise
+  auf. Eine Ausnahme ist das US-Standard-Pricebook (36 Opps): `040_Pricebook2` migriert nur `IsStandard = false`, das EU-Standard-Pricebook hat keine Trace-ID.
+- `SyncedQuoteId`: 926 Opportunities. Quotes gibt es in der EU noch nicht (0 mit Trace-ID). Die Verknüpfung entsteht erst mit einem zweiten Lauf nach `080_Quote`.
+
+**Entscheidung `LeadSource` (nicht übernommen):** Das ValueMapping der Opportunity hat kein Mapping für `LeadSource`. In der Quelle kommen 34 Werte vor, die meisten gibt es im Ziel
+nicht (z. B. `Prospection` 3.949, `JK Shop` 1.587, `Customer` 879, `Trade Show & Event` 545, `Website US` 428). Das Ziel-Feld ist nicht restricted, die Werte würden unverändert
+geschrieben, wie bei Lead `Others`. Das Lead-Mapping mit 39 Zeilen (`sfdmu/015_Lead/ValueMapping.csv`) könnte man übernehmen. Das ist bewusst **nicht** geschehen, die Opportunities
+werden vorerst ohne Mapping geladen. Offen, ob man die Werte später nachträglich bereinigt.
+
+**Offen bei Opportunity:**
+- Vor dem Live-Lauf `040_Pricebook2` laufen lassen. Zweiter Lauf von 060 nach `080_Quote` (`SyncedQuoteId`).
+- Entscheidung zum Standard-Pricebook (Trace-ID auf dem EU-Standard-Pricebook setzen oder so lassen).
+- Dubletten: In der EU gibt es bereits 259 Opportunities (keine mit Trace-ID), die Config prüft keine Dubletten.

@@ -1,4 +1,35 @@
 {
+  "dataRetrievedAddons": [
+    {
+      "module": "core:RecordsTransform",
+      "args": {
+        "fields": [
+          {
+            "alias": "owner",
+            "sourceObject": "Opportunity",
+            "sourceField": "OwnerId"
+          },
+          {
+            "alias": "creator",
+            "sourceObject": "Opportunity",
+            "sourceField": "CreatedById"
+          }
+        ],
+        "transformations": [
+          {
+            "targetObject": "Opportunity",
+            "targetField": "OwnerId",
+            "formula": "[\"005Dn000007jblhIAA\", \"005Dn000007jbliIAA\", \"005Dn000007jbllIAA\", \"005Dn000007jbluIAA\", \"005Dn000007lEWiIAM\", \"005VQ000000ExkzYAC\", \"005VQ000000GvC1YAK\"].includes(formula.owner) ? '005Dn000008FyWSIA0' : formula.owner"
+          },
+          {
+            "targetObject": "Opportunity",
+            "targetField": "CreatedById",
+            "formula": "[\"005Dn000007jblhIAA\", \"005Dn000007jbliIAA\", \"005Dn000007jbllIAA\", \"005Dn000007jbluIAA\", \"005Dn000007lEWiIAM\", \"005VQ000000ExkzYAC\", \"005VQ000000GvC1YAK\"].includes(formula.creator) ? '005Dn000008FyWSIA0' : formula.creator"
+          }
+        ]
+      }
+    }
+  ],
   "objects": [
     {
       "query": "SELECT Id FROM User",

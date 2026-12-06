@@ -1,0 +1,58 @@
+# Migration To-Do: US → JK EU Prod
+
+Stand: 2026-12-06. Ziel `JK EU Prod`, Quelle `us-prod`. Befunde und Details zu den einzelnen Objekten stehen in
+[Migration_Ergebnisse_und_offene_Punkte_EU_Prod.md](Migration_Ergebnisse_und_offene_Punkte_EU_Prod.md).
+(Nicht zu verwechseln mit dem Studio-Feature in [Feature_Migration_ToDo.md](Feature_Migration_ToDo.md).)
+
+Legende: ✅ erledigt · 🟡 teilweise · ➡ **hier sind wir** · ⬜ offen · ⛔ blockiert · ➖ nicht im Auftrag
+
+"EU mit Trace" zählt die Datensätze in der EU Prod, die über das Cross-Org-Trace-Feld aus der Migration stammen.
+
+## Reihenfolge und Stand
+
+| # | Ordner | Objekt | Quelle | EU mit Trace | Status | Voraussetzung / Hinweis |
+|---|---|---|---|---|---|---|
+| 1 | 010_Account | Account | 19.017 | 19.017 | ✅ | von Elnazar angelegt. Offen: Owner der 1.157 Accounts fehlender US-User prüfen (Config hat keinen Fallback-Transform) |
+| 2 | 015_Lead | Lead | 4.471 | 3.397 | 🟡 | Owner gesetzt, `Industry` bereinigt. Offen: 1.073 konvertierte Leads, Dubletten (siehe unten) |
+| 3 | 020_Contact | Contact | 11.260 | 11.260 | ✅ | von Elnazar angelegt |
+| 4 | 030_Product2 | Product2 | 6.284 | 0 | ⬜ | Voraussetzung für 050 und 070 |
+| 5 | 040_Pricebook2 | Pricebook2 | 24 | 0 | ⬜ | **vor 060**. Legt die 24 nicht-Standard-Pricebooks der US-Org zusätzlich zu den 15 EU-Pricebooks an |
+| 6 | 050_PricebookEntry | PricebookEntry | 27.453 | 0 | ⬜ | nach 030 und 040, vor 070 |
+| 7 | 060_Opportunity | Opportunity | 8.282 | 0 | ➡ | Config angepasst, Simulation ok (alle Owner aufgelöst). Wartet auf 040. 926 Opps brauchen später einen zweiten Lauf (`SyncedQuoteId`) |
+| 8 | 070_OpportunityLineItem | OpportunityLineItem | 3.137 | 0 | ⬜ | nach 030, 050, 060. Trace-Feld in der EU: `OpportunityProductCrossOrgTraceID__c` (Config angepasst) |
+| 9 | 080_Quote | Quote | 1.513 | 0 | ⬜ | nach 060 |
+| 10 | 090_QuoteLineItem | QuoteLineItem | 3.450 | 0 | ⬜ | nach 070 und 080 |
+| 11 | 100_Order | Order | 148.057 | 0 | ⬜ | |
+| 12 | 111–117_OrderItem_2020–2026 | OrderItem | 550.648 (gesamt) | 0 | ⬜ | nach 100. `110_OrderItem` lief laut Lauf-Historie nur im Test (0 Inserts), die Jahresordner sind die eigentlichen Läufe |
+| 13 | 120_Asset | Asset | 45.331 | 0 | ⬜ | |
+| 14 | 130_Case | Case | 41.988 | 0 | ⬜ | Trace-Feld `CaseCrossOrgTraceID__c` ist vorhanden. `OwnerId` wird in der Config nicht migriert |
+| 15 | 140_Task | Task | 49.091 | – | ⛔ | Feld `ActivityCrossOrgTraceID__c` fehlt im Ziel |
+| 16 | 150_Event | Event | 49 | – | ⛔ | Feld `ActivityCrossOrgTraceID__c` fehlt im Ziel |
+| 17 | 160_ContentVersion | ContentVersion | 1.117 | – | ➖ | nicht im Arbeitsauftrag |
+
+## Nachläufe und querschnittliche Punkte (nicht vergessen)
+
+- [ ] **060_Opportunity, zweiter Lauf nach 080_Quote:** `SyncedQuoteId` bei 926 Opportunities. Im ersten Lauf gibt es die Quotes noch nicht, die Verknüpfung bleibt leer.
+- [ ] **Standard-Pricebook:** 36 Opportunities nutzen das US-Standard-Pricebook. Das EU-Standard-Pricebook hat keine Trace-ID, diese Opps würden ohne Pricebook ankommen. Entscheidung: Trace-ID auf dem EU-Standard-Pricebook setzen (Admin) oder so lassen.
+- [ ] **Lead, konvertierte Leads (1.073):** weglassen (`WHERE IsConverted = false`) oder gesondert anlegen. Entscheidung offen.
+- [ ] **Lead, Mapping `Industry` `Others → leer`** dauerhaft lösen (Transform), sonst schreibt ein weiterer Lauf `Others` wieder.
+- [ ] **Lead, `Salutation`:** `Dr.` (5) und `Mrs.` (2) gibt es im Ziel nicht, die Werte wurden angelegt. So lassen oder mappen.
+- [ ] **Task und Event:** `ActivityCrossOrgTraceID__c` auf beiden Objekten anlegen (Text 18, External ID, Unique) und ins Permission Set aufnehmen.
+- [ ] **Fehlende historische User:** 55 von 120 US-Usern haben in der EU kein `old_US_SF_ID__c`. Der Fallback-Transform ist nur bei Lead, Contact, Case, Task, Event und Opportunity eingebaut. Account, Order, Quote und Asset haben keinen. Entscheiden, wie das geschlossen wird.
+- [ ] **Dubletten gegenüber vorhandenen EU-Daten:** Leads (10.359 im Ziel) und Opportunities (259 im Ziel) werden nicht geprüft.
+- [ ] **Opportunity, `LeadSource`:** kein ValueMapping, bewusst nicht übernommen (siehe Ergebnisse). Werte kommen unverändert an.
+- [ ] **Lead-Owner-Nachlauf** gilt bei jedem erneuten Lead-Lauf: `scripts/lead_owner_csv.py`, dann `sf data upsert bulk`.
+- [ ] **Am Ende:** Abgleich Quelle gegen Ziel je Objekt (Anzahl, Stichproben), offene Fehler aus den Läufen, Aufräumen der Testdaten.
+
+## Historie der Läufe
+
+Aus dem Lauf-Archiv (`runs/`, 106 Läufe) und den Befunden dieser Arbeit.
+
+| Zeitraum | Ziel | Läufe | Inhalt |
+|---|---|---|---|
+| 2026-10-02 bis 2026-10-05 | CDEV5 | 4 live, 4 Simulation | erste Tests. Fast alle Inserts scheitern an `owner cannot be blank` (User-Mapping fehlt) |
+| 2026-10-23 bis 2026-11-06 | cdev5 | 15 live, 14 Simulation | Config-Aufbau, u. a. 030 Product2 (5.233 angelegt), 050 PricebookEntry |
+| 2026-11-04 bis 2026-11-26 | FullCopy | 61 live, 6 Simulation | Vollständiger Probelauf aller Objekte, Fehlerauswertung (siehe `Uebergabe_Import_Fehlerzusammenfassung.md`) |
+| vor 2026-12-06 | JK EU Prod | – | Account (19.017) und Contact (11.260) von Elnazar angelegt |
+| 2026-12-06 | JK EU Prod | 1 live, 1 Simulation | Lead: 3.397 von 4.470 angelegt (1.073 konvertierte Leads fehlgeschlagen), Owner-Nachlauf 3.397 von 3.397, `Industry`-Bereinigung bei 63 Leads |
+| 2026-12-06 | JK EU Prod | Simulation (nicht im Archiv-Zähler) | Opportunity: 8.282 Datensätze, alle Owner aufgelöst, 2.405 Missing-Parent-Zeilen (Pricebook 1.479 Opps, `SyncedQuoteId` 926 Opps) |
