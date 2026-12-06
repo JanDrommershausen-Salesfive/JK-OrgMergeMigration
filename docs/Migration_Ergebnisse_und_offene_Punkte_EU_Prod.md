@@ -73,11 +73,14 @@ EU-User-IDs direkt per Transform setzen (SFDMU meldet "Missing parent").
   (`IsConverted = true`, Status `Qualified`). Salesforce legt sie ohne konvertierten Account nicht an. Die "6.794 updated" im Studio sind zwei
   Folgeläufe auf die 3.397 angelegten Leads, keine zusätzlichen Updates.
 - **Salutation:** kein `#N/A` im Ziel (nur ein Artefakt der Simulation).
-- **Industry:** 63 Leads haben `Industry = 'Others'`. Das ValueMapping `Others → leer` greift nicht, der Wert existiert im Ziel nicht.
+- **Industry (erledigt):** 63 Leads kamen mit `Industry = 'Others'` an. Das ValueMapping `Others → leer` greift in SFDMU nicht (leerer Zielwert wird
+  nicht angewendet), und der Wert existiert in der EU nicht (Picklist nicht restricted, daher wurde er akzeptiert). Bereinigt per Bulk-Update
+  (`Industry` auf leer, nur Leads mit Trace-ID): 63 von 63 erfolgreich, danach 0 Leads mit `Others`. Das Mapping ist nicht repariert: Bei einem
+  erneuten Lead-Lauf kommt `Others` wieder an. Lösung offen, z. B. ein Transform in der Config.
 
 **Offen bei Lead:**
 - Konvertierte Leads (1.073): weglassen (`WHERE IsConverted = false`) oder gesondert anlegen. Fachliche Entscheidung.
-- `Industry = 'Others'` bei 63 Leads bereinigen (Update auf leer) oder so lassen.
+- `Others → leer` im ValueMapping dauerhaft lösen (Transform in der Config), damit ein weiterer Lauf den Wert nicht erneut schreibt.
 - Dubletten gegenüber den 10.359 schon vorhandenen EU-Leads sind nicht geprüft.
 - `Salutation`: `Dr.` (5) und `Mrs.` (2) gibt es im Ziel nicht (Feld nicht restricted, die Werte wurden angelegt).
 
