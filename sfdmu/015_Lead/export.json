@@ -1,0 +1,26 @@
+{
+  "objects": [
+    {
+      "query": "SELECT Id, LastName, FirstName, Salutation, Name, Title, Company, Address, Phone, MobilePhone, Email, Website, Description, LeadSource, Status, Industry, Rating, NumberOfEmployees, HasOptedOutOfEmail, IsConverted, DoNotCall, Jigsaw, Home_Personal__c, Number_of_Locations__c, Key_Account__c, JK_international__c, Number_of_Units__c, Business_Status__c, Product_Interest__c, JK_Department__c, How_did_you_hear_about_us__c, Type__c, Reason__c, Questions_and_Comments__c FROM Lead",
+      "operation": "Upsert",
+      "externalId": "Id",
+      "useValuesMapping": true,
+      "useFieldMapping": true,
+      "restApiBatchSize": 200,
+      "fieldMapping": [
+        {
+          "sourceField": "Id",
+          "targetField": "LeadCrossOrgTraceID__c"
+        },
+        {
+          "sourceField": "Reason__c",
+          "targetField": "SalesC_Reason_for_rejection__c"
+        },
+        {
+          "sourceField": "Questions_and_Comments__c",
+          "targetField": "SalesC_Comment__c"
+        }
+      ]
+    }
+  ]
+}

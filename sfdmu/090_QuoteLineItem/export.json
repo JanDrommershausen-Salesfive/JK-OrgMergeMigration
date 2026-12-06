@@ -9,7 +9,7 @@
       "fieldMapping": [
         {
           "sourceField": "Id",
-          "targetField": "Legacy_User_id__c"
+          "targetField": "old_US_SF_ID__c"
         }
       ]
     },
@@ -57,7 +57,7 @@
       "fieldMapping": [
         {
           "sourceField": "Id",
-          "targetField": "OpportunityLineItemCrossOrgTraceID__c"
+          "targetField": "OpportunityProductCrossOrgTraceID__c"
         }
       ]
     },

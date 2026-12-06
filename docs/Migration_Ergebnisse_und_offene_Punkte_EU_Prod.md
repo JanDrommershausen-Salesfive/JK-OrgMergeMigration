@@ -1,0 +1,89 @@
+# Migration US → JK EU Prod: Ergebnisse und offene Punkte
+
+Stand: 2026-12-06. Ziel ist `JK EU Prod` (`00D7Q00000Ch276UAB`), Quelle `us-prod`.
+Account und Contact sind bereits angelegt (durch Elnazar). Als Nächstes folgt `015_Lead`.
+
+Die Prüfungen unten stammen aus `describe` und Abfragen gegen beide Orgs mit unserem Login. Ein `describe` unterscheidet nicht
+zwischen "Feld existiert nicht" und "Feld ist per Berechtigung nicht sichtbar".
+
+## Freigabe der Produktivorg als Ziel
+
+- `migration.project.json` enthält `allowedProductionTargetOrgIds` mit der EU Prod. Das hebt die Sperre für Migrationsläufe auf
+  (Studio und `sfdmu/run.sh`). Der Org Cleaner löscht in Produktivorgs weiterhin nie.
+- Beschreibung der Funktion: [Feature_Org_Auswahl_und_Projektunabhaengigkeit.md](Feature_Org_Auswahl_und_Projektunabhaengigkeit.md).
+
+## User-Mapping und Fallback-User
+
+- Das Cross-Reference-Feld auf dem User heißt in der EU Prod `old_US_SF_ID__c` (External ID, String 18). In CDEV5 hieß es
+  `Legacy_User_id__c`. Alle `export.json` (010 bis 150) und `015_Lead` mappen jetzt `Id → old_US_SF_ID__c`. Läufe gegen CDEV5 gehen damit nicht mehr.
+- Fallback-User in der EU Prod: `005Ty00000fi8bnIAA` ("US Data Migration"), `old_US_SF_ID__c` = `005Dn000008FyWSIA0` (US-User "System").
+  Der Transform ersetzt sechs US-User bei `OwnerId` und `CreatedById` durch diese ID. Eingetragen wurde der Wert vom EU-Admin.
+- Von 120 US-Usern haben 65 ein Gegenstück in der EU (alle aktiv). 55 fehlen, davon 49 inaktiv. Der Fallback deckt nur die sechs hartkodierten User ab.
+  Offen: Fallback-Transform für Account, Opportunity, Order, Quote und Asset, und die Abdeckung der 55 fehlenden User.
+  Owner fehlender User: Case 8.691, Order 8.653, Task 2.306, Contact 1.644, Lead 1.512, Opportunity 1.369, Account 1.157, Quote 219 (Stand Abfrage us-prod).
+
+## Cross-Org-Trace-Felder in der EU Prod
+
+| Objekt | Feld | Stand |
+|---|---|---|
+| Account | `AccountCrossOrgTraceID__c` | vorhanden |
+| Contact | `ContactCrossOrgTraceID__c` | vorhanden |
+| Lead | `LeadCrossOrgTraceID__c` | vorhanden (nach Permission Set sichtbar) |
+| Case | `CaseCrossOrgTraceID__c` | vorhanden (nach Permission Set sichtbar) |
+| Task | `ActivityCrossOrgTraceID__c` | **fehlt**, Feld ist auf dem Objekt nicht angelegt |
+| Event | `ActivityCrossOrgTraceID__c` | **fehlt**, Feld ist auf dem Objekt nicht angelegt |
+| OpportunityLineItem | `OpportunityProductCrossOrgTraceID__c` | vorhanden. Die Configs 070 und 090 verwendeten `OpportunityLineItemCrossOrgTraceID__c` und sind angepasst |
+
+Task (140) und Event (150) können erst laufen, wenn das Feld angelegt ist (Text 18, External ID, Unique) und im Permission Set steht.
+
+## Weitere Felder in den Configs, die in der EU Prod nicht sichtbar sind
+
+- `ContentVersion.Language` (160_ContentVersion): nicht vorhanden oder nicht freigegeben. Entscheidung offen: im Permission Set freigeben oder aus der Query nehmen.
+- `OpportunityLineItem.Discount` (070): war nicht im Permission Set, ist nach der Freigabe sichtbar.
+
+Nur lesbare System- oder berechnete Felder (`ExpectedRevenue`, `OrderNumber`, `ContentSize`, `ContentSizeLong`, `FileExtension`, `FileType`) brauchen keine Freigabe,
+SFDMU überspringt sie.
+
+## Lead (015_Lead): Lauf vom 2026-12-06
+
+**Vorgehen:** Owner werden in zwei Schritten gesetzt. `Lead.OwnerId` ist polymorph (User oder Queue). SFDMU fragt dann im Ziel `Owner.<External-ID-Feld>`
+ab, und `old_US_SF_ID__c` gibt es auf der Owner-Relation nicht (Fehler `No such column 'old_US_SF_ID__c' on entity 'Name'`).
+Der Match über `Name` oder E-Mail scheidet aus: In der EU gibt es Dubletten (z. B. Shauna Priddy ×3, Angela Jackson ×2, Charles Lerebours ×2,
+Lynetta Romine ×2), und der Fallback würde nicht auf `US Data Migration` zeigen. Getestet und verworfen: `excludedObjects` für Group,
+EU-User-IDs direkt per Transform setzen (SFDMU meldet "Missing parent").
+
+1. `sfdmu/015_Lead/export.json` lädt die Leads ohne `OwnerId` (kein User-Block, kein Owner-Transform). Die Leads gehören dann dem Lauf-User.
+2. Owner-Nachlauf: `scripts/lead_owner_csv.py <csv>` erzeugt `LeadCrossOrgTraceID__c, OwnerId` (Owner über `old_US_SF_ID__c`, sonst Fallback)
+   nur für Leads, die im Ziel existieren. Geschrieben wird mit
+   `sf data upsert bulk --sobject Lead --file <csv> --external-id LeadCrossOrgTraceID__c --target-org "JK EU Prod"`.
+   Die CSV braucht LF-Zeilenenden, sonst bricht der Bulk-Job ab (CRLF wurde im Skript korrigiert).
+
+**Ergebnis (Live-Lauf im Studio, danach Nachlauf):**
+
+| Kennzahl | Wert |
+|---|---|
+| Leads in der Quelle | 4.470 |
+| Angelegt in der EU Prod | 3.397 (alle mit `LeadCrossOrgTraceID__c`) |
+| Fehlgeschlagen | 1.073 |
+| Owner-Nachlauf | 3.397 von 3.397 erfolgreich |
+| Owner Fallback `US Data Migration` | 958 |
+| Owner gemappter EU-User | 2.439 (13 User) |
+
+- **Fehler (1.073):** alle `FIELD_INTEGRITY_EXCEPTION: Converted Account empty for a Converted Lead`. Es sind genau die konvertierten Leads
+  (`IsConverted = true`, Status `Qualified`). Salesforce legt sie ohne konvertierten Account nicht an. Die "6.794 updated" im Studio sind zwei
+  Folgeläufe auf die 3.397 angelegten Leads, keine zusätzlichen Updates.
+- **Salutation:** kein `#N/A` im Ziel (nur ein Artefakt der Simulation).
+- **Industry:** 63 Leads haben `Industry = 'Others'`. Das ValueMapping `Others → leer` greift nicht, der Wert existiert im Ziel nicht.
+
+**Offen bei Lead:**
+- Konvertierte Leads (1.073): weglassen (`WHERE IsConverted = false`) oder gesondert anlegen. Fachliche Entscheidung.
+- `Industry = 'Others'` bei 63 Leads bereinigen (Update auf leer) oder so lassen.
+- Dubletten gegenüber den 10.359 schon vorhandenen EU-Leads sind nicht geprüft.
+- `Salutation`: `Dr.` (5) und `Mrs.` (2) gibt es im Ziel nicht (Feld nicht restricted, die Werte wurden angelegt).
+
+## Lead (015_Lead): Befunde der Vorprüfung (vor dem Lauf)
+
+- `LeadSource`, `Industry` und `Reason__c` sind per ValueMapping vollständig abgedeckt. `Reason__c` ist im Ziel restricted.
+- `Salutation`: `Dr.` (5 Leads) und `Mrs.` (2) gibt es im Ziel nicht. Das Feld ist nicht restricted. Entscheidung offen: so lassen oder auf `Ms.`/`Mr.` mappen.
+- Im Ziel gibt es bereits 10.359 Leads (Quelle 4.470). Die Config prüft keine Dubletten.
+- Alle Owner der Quell-Leads sind über das User-Mapping oder den Fallback abgedeckt.

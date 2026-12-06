@@ -1,0 +1,57 @@
+ObjectName,FieldName,RawValue,Value
+Lead,LeadSource,Prospection,Cold Acquisition
+Lead,LeadSource,JK Shop,Tip
+Lead,LeadSource,JK Equip,Tip
+Lead,LeadSource,JK Support,Tip
+Lead,LeadSource,SunLync,Tip
+Lead,LeadSource,Website Ergoline US,Homepage US
+Lead,LeadSource,Website Ergoline Europe,Homepage US
+Lead,LeadSource,Website Wellsystem,Homepage US
+Lead,LeadSource,Website JK America,Homepage US
+Lead,LeadSource,Trade Show & Event,Trade Fair
+Lead,LeadSource,Technician,Tip
+Lead,LeadSource,Consultant,Tip
+Lead,LeadSource,Customer,Tip
+Lead,LeadSource,Uvalux,Tip
+Lead,LeadSource,Four Seasons,Tip
+Lead,LeadSource,U.R.I.,Tip
+Lead,LeadSource,Heartland,Tip
+Lead,LeadSource,All Hours Distribution,Tip
+Lead,LeadSource,Synergy Tanning System,Tip
+Lead,LeadSource,Sunbed Supply,Tip
+Lead,LeadSource,Bill Niesciur,Tip
+Lead,LeadSource,Sun Spa Wellness,Tip
+Lead,LeadSource,Advanced Exercise,Tip
+Lead,LeadSource,2nd Sun Tan,Tip
+Lead,LeadSource,Atlantic Tan,Tip
+Lead,LeadSource,Distributor,Tip
+Lead,LeadSource,Facebook,Social Media
+Lead,LeadSource,LindedIn,Social Media
+Lead,LeadSource,IST Magazine,Tip
+Lead,LeadSource,Smart Tan,Tip
+Lead,LeadSource,Athletech,Tip
+Lead,LeadSource,Other Publications,Tip
+Lead,Industry,Tanning,0010
+Lead,Industry,Fitness,0040
+Lead,Industry,Wellness,0030
+Lead,Industry,Home,0120
+Lead,Industry,Others,
+Lead,Reason__c,Incorrect Contact Info,Contact no longer reached
+Lead,Reason__c,Not Responsive,Contact no longer reached
+Lead,Reason__c,Price,Products too expensive
+Lead,Reason__c,Financing,Products too expensive
+Lead,Reason__c,Lead Time,No interest at the moment
+Lead,Reason__c,Limited Offer,No interest at the moment
+Lead,Reason__c,Competition,Decided for a competitor
+Lead,Reason__c,Not Good Timing,No interest at the moment
+Lead,Reason__c,Project Canceled,No interest at the moment
+Lead,Reason__c,not interested,No interest at the moment
+Lead,Reason__c,JK international,Forwarded to other JK Departement
+Lead,Reason__c,Other,No interest at the moment
+Lead,LeadSource,Website US,Homepage US
+Lead,LeadSource,Call Center,Cold Acquisition
+Lead,LeadSource,Website Europe,Homepage US
+Lead,LeadSource,JK Parts,Tip
+Lead,LeadSource,Spa Industry Association,Tip
+Lead,LeadSource,Club Solution,Tip
+Lead,LeadSource,American Spa,Tip
