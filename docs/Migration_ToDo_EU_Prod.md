@@ -18,9 +18,9 @@ Legende: ✅ erledigt · 🟡 teilweise · ➡ **hier sind wir** · ⬜ offen ·
 | 4 | 030_Product2 | Product2 | 6.284 | 4.070 (zugeordnet) | 🟡 | **030 nicht laufen lassen** (würde SAP-Stammdaten überschreiben, Validierung blockiert). 4.070 US-Produkte sind über die Trace-ID auf bestehende EU-USD-Produkte gemappt. 2.213 US-Produkte sind nicht zugeordnet, Entscheidung offen (siehe unten) |
 | 5 | 040_Pricebook2 | Pricebook2 | 24 | 1 (Standard) | ⬜ | **vor 060**. Legt die 24 nicht-Standard-Pricebooks der US-Org zusätzlich zu den 15 EU-Pricebooks an. Das EU-Standard-Pricebook trägt bereits die US-Trace-ID |
 | 6 | 050_PricebookEntry | PricebookEntry | 27.453 | 24.016 | 🟡 | zwei Läufe, 0 Fehler außer **2.599 Einträge ohne Produkt** (1.592 Produkte, Produktentscheidung). Standard-Einträge per Trace-ID zugeordnet (2.880) und aus dem Upsert herausgenommen. Nach Produktentscheidung erneut laufen lassen |
-| 7 | 060_Opportunity | Opportunity | 8.282 | 0 | ➡ | Config angepasst, Simulation ok (alle Owner aufgelöst). Wartet auf 040. 926 Opps brauchen später einen zweiten Lauf (`SyncedQuoteId`) |
+| 7 | 060_Opportunity | Opportunity | 8.282 | 0 | ➡ | Config angepasst, Simulation ok (0 Fehler, alle Owner und Pricebooks aufgelöst), **bereit für den Live-Lauf**. 926 Opps brauchen danach einen zweiten Lauf (`SyncedQuoteId`) |
 | 8 | 070_OpportunityLineItem | OpportunityLineItem | 3.137 | 0 | ⬜ | nach 030, 050, 060. Trace-Feld in der EU: `OpportunityProductCrossOrgTraceID__c` (Config angepasst) |
-| 9 | 080_Quote | Quote | 1.513 | 0 | ⬜ | nach 060 |
+| 9 | 080_Quote | Quote | 1.513 | 0 | ⬜ | Config angepasst (Ersteller-Fallback), Simulation ok. Läuft erst nach 060 live (alle Quotes brauchen ihre Opportunity). **Danach Owner-Nachlauf** (OwnerId ist polymorph, geht nicht in die Query) |
 | 10 | 090_QuoteLineItem | QuoteLineItem | 3.450 | 0 | ⬜ | nach 070 und 080 |
 | 11 | 100_Order | Order | 148.057 | 0 | ⬜ | |
 | 12 | 111–117_OrderItem_2020–2026 | OrderItem | 550.648 (gesamt) | 0 | ⬜ | nach 100. `110_OrderItem` lief laut Lauf-Historie nur im Test (0 Inserts), die Jahresordner sind die eigentlichen Läufe |
@@ -52,6 +52,7 @@ Legende: ✅ erledigt · 🟡 teilweise · ➡ **hier sind wir** · ⬜ offen ·
 - [ ] **Fehlende historische User:** 55 von 120 US-Usern haben in der EU kein `old_US_SF_ID__c`. Der Fallback-Transform ist nur bei Lead, Contact, Case, Task, Event und Opportunity eingebaut. Account, Order, Quote und Asset haben keinen. Entscheiden, wie das geschlossen wird.
 - [ ] **Dubletten gegenüber vorhandenen EU-Daten:** Leads (10.359 im Ziel) und Opportunities (259 im Ziel) werden nicht geprüft.
 - [ ] **Opportunity, `LeadSource`:** kein ValueMapping, bewusst nicht übernommen (siehe Ergebnisse). Werte kommen unverändert an.
+- [ ] **Quote-Owner-Nachlauf** nach `080_Quote`: `scripts/lead_owner_csv.py --sobject Quote --trace-field QuoteCrossOrgTraceID__c`, dann `sf data upsert bulk`.
 - [ ] **Lead-Owner-Nachlauf** gilt bei jedem erneuten Lead-Lauf: `scripts/lead_owner_csv.py`, dann `sf data upsert bulk`.
 - [ ] **Am Ende:** Abgleich Quelle gegen Ziel je Objekt (Anzahl, Stichproben), offene Fehler aus den Läufen, Aufräumen der Testdaten.
 

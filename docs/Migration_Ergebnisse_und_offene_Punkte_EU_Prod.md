@@ -226,3 +226,33 @@ Simulation und Live-Lauf stimmen überein.
 **Vergleich mit FullCopy (2026-11-05):** Der erste Live-Lauf hatte dort dieselben Fehlerarten (4.484 `DUPLICATE_VALUE`, 3.168 `UNABLE_TO_LOCK_ROW`), ein zweiter Lauf 24 Minuten später legte 2.406 Einträge nach und blieb ohne Fehler.
 Die Duplikate hatten dort eine andere Ursache: Alle 6.223 Produkte waren neu, die Duplikate stammen von den automatisch erzeugten Standard-Einträgen. Eine gesonderte Trace-ID-Zuordnung auf vorhandene SAP-Einträge gab es nach den Daten nicht, wie die Duplikate dort aufgelöst wurden, ist nicht rekonstruiert.
 In FullCopy stehen weiterhin 6.223 "SAP Pricebook"-Einträge mit Preis 1 (einer je migriertem Produkt). Sie wurden nicht entfernt.
+
+## Prüfung: Wurden bestehende Preise in der EU Prod verändert? (2026-12-07)
+
+**Ergebnis: Nein.** Bestehende EU-Preise und -Produkte sind inhaltlich unverändert.
+
+- **Pricebook-Einträge:** Von allen Einträgen, die vor Beginn der Arbeiten (2026-12-06, 22:00 UTC) existierten, wurden seit Beginn nur **2.799** angefasst, alle von `Salesfive DevOps`: die Standard-Einträge der zugeordneten USD-Produkte,
+  bei denen ausschließlich die Trace-ID `PriceBookEntryCrossOrgTraceID__c` geschrieben wurde. Preis, `IsActive`, `UseStandardPrice` und Währung wurden mit dem Vorher-Snapshot verglichen, unmittelbar nach dem Schreiben und nach dem zweiten 050-Lauf nochmals: **0 Abweichungen**.
+  Kein anderer bestehender Eintrag wurde geändert, auch nicht durch SAP oder andere User im selben Zeitraum.
+- **Alle weiteren Einträge mit Trace-ID** (24.016 insgesamt, ohne die 2.799) sind von uns neu angelegt (19.461 im ersten, 1.675 im zweiten Lauf in den 24 neuen Pricebooks) oder gehören zu den 81 neuen Produkten (Standard-Eintrag war vorher der Platzhalter mit Preis 1, durch 050 aktualisiert).
+- **Produkte:** Auf den 4.070 zugeordneten EU-Produkten wurde nur `ProductCrossOrgTraceID__c` geschrieben. Der Vergleich mit dem Snapshot zeigte keine inhaltlichen Änderungen (nur dreimal andere Reihenfolge in `B2B_SubstitutedProducts__c`). Preise liegen im Pricebook-Eintrag, nicht im Produkt.
+- **US-Org:** Dort wurde nichts geschrieben. Seit 2026-12-06 sind in `us-prod` 0 Pricebook-Einträge, Produkte, Pricebooks und Opportunities geändert, nur 2 Leads durch einen US-Anwender.
+- **Absicherung ab jetzt:** `050_PricebookEntry` schreibt keine Standard-Einträge mehr (`WHERE Pricebook2.IsStandard = false`), SAP-Preise können nicht von US-Preisen überschrieben werden.
+
+## Opportunity und Quote: Vorbereitung (Simulationen vom 2026-12-07)
+
+**Opportunity (060), erneute Simulation nach den Pricebooks:** 8.282 Inserts, 0 Fehler. Alle 1.479 Pricebook-Verweise lösen sich jetzt auf. Als Missing Parent bleibt nur `SyncedQuoteId` (926 Opportunities, 2.778 Zeilen aus drei Durchgängen),
+das erst nach `080_Quote` aufgelöst werden kann (zweiter Lauf von 060).
+
+**Quote (080), Vorprüfung:**
+- Felder: Alle Felder der Query sind im Ziel vorhanden und schreibbar, keine Typabweichung, keine Pflichtfelder außerhalb der Query. `Status`: alle 5 genutzten Werte (Accepted 782, Rejected 606, Presented 106, Approved 16, Draft 3) existieren im Ziel, kein Mapping nötig.
+  Adressfelder sind im Ziel normale Textfelder. Das ValueMapping normalisiert Länder und Bundesstaaten.
+- Ersteller: 4 inaktive US-User ohne EU-Gegenstück (Bill Niesciur 129, Natalie Owens 73, Eric Matras 9, Andy Hubbard 8 Quotes, zusammen 219) hatten keinen Fallback. Ergänzt: `core:RecordsTransform` für `CreatedById` auf `005Dn000008FyWSIA0`
+  (im Ziel der Fallback-User `005Ty00000fi8bnIAA`), analog zu Opportunity.
+- Simulation (Exit 0, nichts geschrieben): 1.513 Inserts, 0 Fehler. Als Missing Parent bleibt nur `OpportunityId` für alle 1.513 Quotes. Das ist erwartet, solange die Opportunities nicht live sind. Contact- und Pricebook-Verweise lösen sich auf.
+- **`Quote.OwnerId`:** Das Feld ist polymorph (verweist auf User und Group). Wie bei Lead scheitert SFDMU an `Owner.old_US_SF_ID__c` (`No such column 'old_US_SF_ID__c' on entity 'Name'`),
+  ein Versuch mit `OwnerId` in der Query hat die Simulation abgebrochen (zurückgenommen, 080 läuft wieder). Entscheidung: `OwnerId` wird wie bei Lead in einem **Nachlauf** gesetzt, nicht in der Query.
+  Dafür gilt `scripts/lead_owner_csv.py --sobject Quote --trace-field QuoteCrossOrgTraceID__c <csv>` (Skript verallgemeinert, Lead bleibt Standard) und anschließend `sf data upsert bulk --sobject Quote --external-id QuoteCrossOrgTraceID__c`.
+  Bis dahin gehören die Quotes dem Lauf-User. Das Skript berücksichtigt nur bereits angelegte Quotes und setzt für die vier fehlenden User den Fallback.
+
+**Reihenfolge:** 060 live, dann 080 live, danach 060 erneut (`SyncedQuoteId`, 926 Opps). Opportunity- und Quote-Positionen (070, 090) folgen danach.

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Erzeugt die CSV fuer den Owner-Nachlauf der Leads (US -> EU).
+"""Erzeugt die CSV fuer den Owner-Nachlauf (US -> EU), Standard: Lead; auch fuer Quote (--sobject Quote --trace-field QuoteCrossOrgTraceID__c).
 
-SFDMU laedt 015_Lead ohne OwnerId (polymorphes Feld, siehe docs/Migration_Ergebnisse_und_offene_Punkte_EU_Prod.md).
+SFDMU laedt Lead und Quote ohne OwnerId (polymorphes Feld User/Group, siehe docs/Migration_Ergebnisse_und_offene_Punkte_EU_Prod.md).
 Dieses Skript liest nur (Quelle und Ziel), schreibt nichts in eine Org und legt eine CSV an:
-    LeadCrossOrgTraceID__c, OwnerId
+    <Trace-Feld>, OwnerId
 Nur Leads, die im Ziel schon angelegt sind. Owner: EU-User mit old_US_SF_ID__c = US-Owner. Ohne Treffer gilt der Fallback-User.
 
-Aufruf:  python3 scripts/lead_owner_csv.py <ausgabe.csv> [--source us-prod] [--target "JK EU Prod"] [--fallback 005Ty00000fi8bnIAA]
+Aufruf:  python3 scripts/lead_owner_csv.py <ausgabe.csv> [--sobject Lead] [--trace-field LeadCrossOrgTraceID__c] [--source us-prod] [--target "JK EU Prod"] [--fallback 005Ty00000fi8bnIAA]
 Danach (schreibt!):
-    sf data upsert bulk --sobject Lead --file <ausgabe.csv> --external-id LeadCrossOrgTraceID__c --target-org "JK EU Prod"
+    sf data upsert bulk --sobject <Objekt> --file <ausgabe.csv> --external-id <Trace-Feld> --target-org "JK EU Prod"
 """
 import argparse
 import csv
@@ -28,6 +28,8 @@ def query(soql, org):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('out')
+    p.add_argument('--sobject', default='Lead')
+    p.add_argument('--trace-field', default='LeadCrossOrgTraceID__c')
     p.add_argument('--source', default='us-prod')
     p.add_argument('--target', default='JK EU Prod')
     p.add_argument('--fallback', default='005Ty00000fi8bnIAA')
@@ -37,13 +39,13 @@ def main():
     owner_map = {u['old_US_SF_ID__c'][:15]: u['Id'] for u in eu_users}
 
     # Nur Leads, die im Ziel schon existieren (z. B. fehlen konvertierte Leads); sonst wuerde der Upsert neue Leads anlegen.
-    existing = {r['LeadCrossOrgTraceID__c'][:15] for r in query('SELECT LeadCrossOrgTraceID__c FROM Lead WHERE LeadCrossOrgTraceID__c != null', a.target)}
+    existing = {r[a.trace_field][:15] for r in query(f'SELECT {a.trace_field} FROM {a.sobject} WHERE {a.trace_field} != null', a.target)}
 
     # In Seiten nach Id holen, damit das 2000er-Limit der Abfrage nicht greift.
     leads, last = [], ''
     while True:
         where = f"WHERE Id > '{last}' " if last else ''
-        page = query(f'SELECT Id, OwnerId FROM Lead {where}ORDER BY Id LIMIT 2000', a.source)
+        page = query(f'SELECT Id, OwnerId FROM {a.sobject} {where}ORDER BY Id LIMIT 2000', a.source)
         leads += page
         if len(page) < 2000:
             break
@@ -52,13 +54,13 @@ def main():
     stats = {'gemappt': 0, 'fallback': 0}
     with open(a.out, 'w', newline='') as f:
         w = csv.writer(f, lineterminator='\n')
-        w.writerow(['LeadCrossOrgTraceID__c', 'OwnerId'])
+        w.writerow([a.trace_field, 'OwnerId'])
         leads = [l for l in leads if l['Id'][:15] in existing]
         for l in leads:
             eu = owner_map.get(l['OwnerId'][:15])
             stats['gemappt' if eu else 'fallback'] += 1
             w.writerow([l['Id'], eu or a.fallback])
-    print(f'{len(leads)} Leads -> {a.out} | {stats}')
+    print(f'{len(leads)} {a.sobject}-Datensaetze -> {a.out} | {stats}')
 
 
 if __name__ == '__main__':
