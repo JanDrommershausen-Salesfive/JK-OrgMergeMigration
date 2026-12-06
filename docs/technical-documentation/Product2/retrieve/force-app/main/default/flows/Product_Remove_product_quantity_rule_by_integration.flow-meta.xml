@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Is_current_User_Sap</name>
+        <label>Is current User Sap?</label>
+        <locationX>336</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>current_user_is_sap_integration</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.SAP_Integration</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_referenced_Product_Quantity_Rule</targetReference>
+            </connector>
+            <label>current user is sap integration</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Product_Quantity_Rule_exist</name>
+        <label>Product Quantity Rule exist</label>
+        <locationX>182</locationX>
+        <locationY>539</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>pqr_exists</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_referenced_Product_Quantity_Rule.ProductId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Delete_referenced_Product_Quantity_Rule</targetReference>
+            </connector>
+            <label>pqr exists</label>
+        </rules>
+    </decisions>
+    <description>Removes the product quantity rule after update (if it&apos;s executed by sap integration)</description>
+    <environments>Default</environments>
+    <interviewLabel>Product - Remove product quantity rule (by integration) {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Product - Remove product quantity rule (by integration)</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordDeletes>
+        <description>it will be recreated by sap integration</description>
+        <name>Delete_referenced_Product_Quantity_Rule</name>
+        <label>Delete referenced Product Quantity Rule</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <inputReference>Get_referenced_Product_Quantity_Rule</inputReference>
+    </recordDeletes>
+    <recordLookups>
+        <name>Get_referenced_Product_Quantity_Rule</name>
+        <label>Get referenced Product Quantity Rule</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Product_Quantity_Rule_exist</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ProductId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ProductQuantityRule</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>210</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_current_User_Sap</targetReference>
+        </connector>
+        <object>Product2</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

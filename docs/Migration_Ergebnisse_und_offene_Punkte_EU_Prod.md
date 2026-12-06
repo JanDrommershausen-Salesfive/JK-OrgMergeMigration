@@ -121,3 +121,47 @@ werden vorerst ohne Mapping geladen. Offen, ob man die Werte später nachträgli
 - Vor dem Live-Lauf `040_Pricebook2` laufen lassen. Zweiter Lauf von 060 nach `080_Quote` (`SyncedQuoteId`).
 - Entscheidung zum Standard-Pricebook (Trace-ID auf dem EU-Standard-Pricebook setzen oder so lassen).
 - Dubletten: In der EU gibt es bereits 259 Opportunities (keine mit Trace-ID), die Config prüft keine Dubletten.
+
+## Währung, Standard-Pricebook und Produkte (Stand 2026-12-06)
+
+Reihenfolge und Stand: [Migration_ToDo_EU_Prod.md](Migration_ToDo_EU_Prod.md). Automatisierung auf Product2:
+[technical-documentation/Product2/Product2_Automatisierung_Auswertung.md](technical-documentation/Product2/Product2_Automatisierung_Auswertung.md).
+
+**Währung**
+- Die US-Org hat nur USD (kein Währungsfeld), die EU ist Multi-Currency (Unternehmenswährung EUR, USD aktiv). Nur `010_Account` setzt `CurrencyIsoCode`
+  (per Mock auf USD). Bei allen anderen Objekten bestimmt die Standardwährung des Lauf-Users die Währung.
+- In FullCopy hat `Salesfive DevOps` die Standardwährung USD, deshalb kam dort alles in USD an (Pricebook-Einträge, Opportunities, Leads). In der EU Prod stand er auf EUR:
+  die 3.397 migrierten Leads kamen in EUR an und wurden per Bulk-Update auf USD korrigiert (3.397 von 3.397).
+- Der Lauf-User wurde danach auf USD gestellt (Abfrage bestätigt). Nach der Migration wieder auf EUR zurückstellen. Nach jedem Lauf die Währung je Objekt nachzählen.
+
+**Standard-Pricebook:** `040_Pricebook2` migriert nur `IsStandard = false`, `050_PricebookEntry` aber alle Einträge, auch die 5.310 des US-Standard-Pricebooks (22.143 weitere in anderen Pricebooks).
+Ohne Trace-ID auf dem EU-Standard-Pricebook finden sie keinen Parent. Gesetzt: `Pricebook2CrossOrgTraceID__c` = `01sDn000005iM1XIAU` auf `01s7Q00000JZzeHQAT`, wie in FullCopy.
+
+**Produkte: Zuordnung über die Trace-ID**
+- Die EU hat pro `ProductCode` meist zwei Produkte: ein EUR-Material (SKU = Code) und eine USD-Variante (Vertriebskanal `01`, oft inaktiv). Der Match über `ProductCode` allein ist daher nicht eindeutig
+  (nur 319 eindeutige Treffer), mit zusätzlichem Filter `CurrencyIsoCode = USD` sind es 4.071.
+- Einteilung der 6.284 US-Produkte: eindeutig 4.071, nicht in der EU 1.728, nur als EUR-Variante in der EU 482, mehrdeutig 3.
+- Konflikt: Die beiden US-Produkte mit Code `1502544-03` (aktiv `01tVQ00000KqrEQYAZ`, inaktiv `01tDn000004Fu2NIAS`) treffen dasselbe EU-Produkt `01tJz00000K0Z2JIAV`. Das aktive gewinnt, das inaktive bleibt unzugeordnet. Damit **4.070** Zuordnungen.
+- Umsetzung: `ProductCrossOrgTraceID__c` auf den bestehenden EU-Produkten gesetzt (Bulk-Update, nur dieses Feld): Pilot mit 200, danach der Rest mit 3.870 in einem Job. 0 Fehler.
+  Vorher-Nachher-Vergleich (171 Felder): keine inhaltliche Änderung, nur 3 Mal die Reihenfolge in `B2B_SubstitutedProducts__c` (beim geprüften Beispiel gleiche 9 Einträge). Product2 (34.488) und PricebookEntry (91.275) unverändert.
+- **`030_Product2` darf nicht wie konfiguriert laufen:** Ein Upsert aller Felder würde `Name`/`IsActive` auf SAP-Produkten ändern und an der Validierung scheitern oder SAP-Stammdaten überschreiben.
+  Für die Zuordnung braucht es kein 030, `050_PricebookEntry` findet die Produkte über die Trace-ID.
+
+**Nicht zugeordnete Produkte (2.213) werden gebraucht:**
+
+| Objekt | Zeilen | betroffene Produkte |
+|---|---|---|
+| OpportunityLineItem | 1.506 | 77 |
+| QuoteLineItem | 1.603 | 72 |
+| OrderItem | rund 95.600 (von 550.648) | rund 1.626 |
+| PricebookEntry | 3.402 | rund 1.670 |
+
+Entscheidung offen: neu anlegen, auf die EUR-Variante mappen (482 Produkte) oder die Zeilen weglassen.
+
+**Automatisierung auf Product2 (aus der Auswertung):** `ProductTrigger` (alle Insert-/Update-Kontexte), 9 aktive Record-Triggered Flows, 2 Validierungsregeln (`B2B_Active`, `B2B_ProductName`), keine Workflow Rules,
+kein Bypass für unseren User.
+- Nur Trace-ID updaten: unkritisch (Nebenwirkungen: wertneutraler Selbst-Update durch `B2B_Product_Filter_flow`, Neuberechnung von Ersatzprodukten).
+- Neue Produkte anlegen: kritisch, nicht blockiert. Je Produkt 2 PricebookEntries (Standard und "SAP Pricebook", Preis 1), fünf Kategoriefelder auf `OO`, mögliche Katalog-Zuordnung (Annahme des Agenten).
+- Alle Felder updaten (so wie ein unverändertes 030): blockiert (Validierung, Profil ohne `SAP_Integration`).
+- Nicht gelesen: `EvaluateAndMarkProductsJob`, `ProductMediaTrigger`, `EntitlementProductTrigger`. Die Auswertung wurde nicht per Testlauf bestätigt.
+- Einschätzung (noch nicht geprüft): Die automatisch erzeugten Standard-Einträge könnten mit `050_PricebookEntry` kollidieren (Duplikate), wenn neue Produkte angelegt werden.

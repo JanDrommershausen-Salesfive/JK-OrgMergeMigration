@@ -15,8 +15,8 @@ Legende: ✅ erledigt · 🟡 teilweise · ➡ **hier sind wir** · ⬜ offen ·
 | 1 | 010_Account | Account | 19.017 | 19.017 | ✅ | von Elnazar angelegt. Offen: Owner der 1.157 Accounts fehlender US-User prüfen (Config hat keinen Fallback-Transform) |
 | 2 | 015_Lead | Lead | 4.471 | 3.397 | 🟡 | Owner gesetzt, `Industry` bereinigt. Offen: 1.073 konvertierte Leads, Dubletten (siehe unten) |
 | 3 | 020_Contact | Contact | 11.260 | 11.260 | ✅ | von Elnazar angelegt |
-| 4 | 030_Product2 | Product2 | 6.284 | 0 | ⬜ | Voraussetzung für 050 und 070 |
-| 5 | 040_Pricebook2 | Pricebook2 | 24 | 0 | ⬜ | **vor 060**. Legt die 24 nicht-Standard-Pricebooks der US-Org zusätzlich zu den 15 EU-Pricebooks an |
+| 4 | 030_Product2 | Product2 | 6.284 | 4.070 (zugeordnet) | 🟡 | **030 nicht laufen lassen** (würde SAP-Stammdaten überschreiben, Validierung blockiert). 4.070 US-Produkte sind über die Trace-ID auf bestehende EU-USD-Produkte gemappt. 2.213 US-Produkte sind nicht zugeordnet, Entscheidung offen (siehe unten) |
+| 5 | 040_Pricebook2 | Pricebook2 | 24 | 1 (Standard) | ⬜ | **vor 060**. Legt die 24 nicht-Standard-Pricebooks der US-Org zusätzlich zu den 15 EU-Pricebooks an. Das EU-Standard-Pricebook trägt bereits die US-Trace-ID |
 | 6 | 050_PricebookEntry | PricebookEntry | 27.453 | 0 | ⬜ | nach 030 und 040, vor 070 |
 | 7 | 060_Opportunity | Opportunity | 8.282 | 0 | ➡ | Config angepasst, Simulation ok (alle Owner aufgelöst). Wartet auf 040. 926 Opps brauchen später einen zweiten Lauf (`SyncedQuoteId`) |
 | 8 | 070_OpportunityLineItem | OpportunityLineItem | 3.137 | 0 | ⬜ | nach 030, 050, 060. Trace-Feld in der EU: `OpportunityProductCrossOrgTraceID__c` (Config angepasst) |
@@ -31,6 +31,13 @@ Legende: ✅ erledigt · 🟡 teilweise · ➡ **hier sind wir** · ⬜ offen ·
 | 17 | 160_ContentVersion | ContentVersion | 1.117 | – | ➖ | nicht im Arbeitsauftrag |
 
 ## Nachläufe und querschnittliche Punkte (nicht vergessen)
+
+- [x] **Währung:** Lauf-User `salesfive.devops@jk-group.net` steht auf USD (war EUR). Die 3.397 migrierten Leads wurden von EUR auf USD korrigiert. Nach jedem Lauf je Objekt die Währung nachzählen.
+- [ ] **Am Ende: Standardwährung des Lauf-Users wieder auf EUR zurückstellen.**
+- [x] **Standard-Pricebook:** Trace-ID `01sDn000005iM1XIAU` auf dem EU-Standard-Pricebook `01s7Q00000JZzeHQAT` gesetzt (wie in FullCopy).
+- [x] **Produkt-Zuordnung (4.070):** Trace-IDs auf bestehenden EU-USD-Produkten geschrieben (Pilot 200, Rest 3.870 in einem Bulk-Job), Snapshot-Vergleich unauffällig.
+- [ ] **Nicht zugeordnete Produkte (2.213)** werden in Positionen gebraucht: OpportunityLineItem 1.506 Zeilen (77 Produkte), QuoteLineItem 1.603 (72), OrderItem rund 95.600 (rund 1.626), PricebookEntry 3.402. Entscheidung: neu anlegen, auf EUR-Variante mappen (482 Produkte) oder Zeilen weglassen.
+- [ ] **Beim Anlegen neuer Produkte:** Der Product2-Flow erzeugt je Produkt automatisch Pricebook-Einträge (Standard und "SAP Pricebook", Preis 1), setzt Kategoriefelder auf `OO` und kann Katalog-Zuordnungen anlegen. Zusammenspiel mit `050_PricebookEntry` (Duplikate) vorher klären. Siehe `technical-documentation/Product2/`.
 
 - [ ] **060_Opportunity, zweiter Lauf nach 080_Quote:** `SyncedQuoteId` bei 926 Opportunities. Im ersten Lauf gibt es die Quotes noch nicht, die Verknüpfung bleibt leer.
 - [ ] **Standard-Pricebook:** 36 Opportunities nutzen das US-Standard-Pricebook. Das EU-Standard-Pricebook hat keine Trace-ID, diese Opps würden ohne Pricebook ankommen. Entscheidung: Trace-ID auf dem EU-Standard-Pricebook setzen (Admin) oder so lassen.
@@ -55,4 +62,5 @@ Aus dem Lauf-Archiv (`runs/`, 106 Läufe) und den Befunden dieser Arbeit.
 | 2026-11-04 bis 2026-11-26 | FullCopy | 61 live, 6 Simulation | Vollständiger Probelauf aller Objekte, Fehlerauswertung (siehe `Uebergabe_Import_Fehlerzusammenfassung.md`) |
 | vor 2026-12-06 | JK EU Prod | – | Account (19.017) und Contact (11.260) von Elnazar angelegt |
 | 2026-12-06 | JK EU Prod | 1 live, 1 Simulation | Lead: 3.397 von 4.470 angelegt (1.073 konvertierte Leads fehlgeschlagen), Owner-Nachlauf 3.397 von 3.397, `Industry`-Bereinigung bei 63 Leads |
+| 2026-12-06 | JK EU Prod | Datenpflege (kein SFDMU-Lauf) | Lead-Währung auf USD (3.397), Lead-Owner-Nachlauf, `Industry`-Bereinigung (63), Standard-Pricebook-Trace-ID, Produkt-Trace-IDs (4.070) |
 | 2026-12-06 | JK EU Prod | Simulation (nicht im Archiv-Zähler) | Opportunity: 8.282 Datensätze, alle Owner aufgelöst, 2.405 Missing-Parent-Zeilen (Pricebook 1.479 Opps, `SyncedQuoteId` 926 Opps) |
