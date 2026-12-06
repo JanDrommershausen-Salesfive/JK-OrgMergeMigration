@@ -221,7 +221,7 @@ Simulation und Live-Lauf stimmen überein.
 
 **Offen:**
 - **1.007 nicht-Standard-Einträge und 1.592 Produkte (2.599 Einträge insgesamt)** warten auf die Produktentscheidung (neu anlegen, auf EUR-Variante mappen oder weglassen). Danach 050 erneut laufen lassen, die Zuordnung über die Trace-ID macht den Lauf wiederholbar. Hinweis: Neu angelegte Produkte bekommen automatisch einen Standard-Eintrag (Preis 1), der vorher die Trace-ID des US-Eintrags braucht, sonst entsteht wieder `DUPLICATE_VALUE`.
-- Standard-Einträge von neu angelegten Produkten werden von 050 nicht mehr geschrieben: Bei weiteren neuen Produkten muss der automatisch erzeugte Standard-Eintrag mit echtem Preis befüllt werden (bisher nur Trace-ID gesetzt, Preis 1 bleibt, bei den 81 Produkten hat 050 ihn im ersten Lauf aktualisiert).
+- Standard-Einträge schreibt 050 jetzt nicht mehr. Die 81 vorbefüllten Standard-Einträge der neuen Produkte hat 050 noch im ersten Lauf aktualisiert (81 von 81 ohne Fehler, Preis aus der Quelle nicht einzeln geprüft). Bei weiteren neu angelegten Produkten bleibt der automatisch erzeugte Standard-Eintrag auf Preis 1, bis der echte Preis gesetzt wird.
 
 **Vergleich mit FullCopy (2026-11-05):** Der erste Live-Lauf hatte dort dieselben Fehlerarten (4.484 `DUPLICATE_VALUE`, 3.168 `UNABLE_TO_LOCK_ROW`), ein zweiter Lauf 24 Minuten später legte 2.406 Einträge nach und blieb ohne Fehler.
 Die Duplikate hatten dort eine andere Ursache: Alle 6.223 Produkte waren neu, die Duplikate stammen von den automatisch erzeugten Standard-Einträgen. Eine gesonderte Trace-ID-Zuordnung auf vorhandene SAP-Einträge gab es nach den Daten nicht, wie die Duplikate dort aufgelöst wurden, ist nicht rekonstruiert.
