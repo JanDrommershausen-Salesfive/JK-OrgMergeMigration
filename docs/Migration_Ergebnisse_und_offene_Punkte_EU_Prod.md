@@ -165,3 +165,29 @@ kein Bypass für unseren User.
 - Alle Felder updaten (so wie ein unverändertes 030): blockiert (Validierung, Profil ohne `SAP_Integration`).
 - Nicht gelesen: `EvaluateAndMarkProductsJob`, `ProductMediaTrigger`, `EntitlementProductTrigger`. Die Auswertung wurde nicht per Testlauf bestätigt.
 - Einschätzung (noch nicht geprüft): Die automatisch erzeugten Standard-Einträge könnten mit `050_PricebookEntry` kollidieren (Duplikate), wenn neue Produkte angelegt werden.
+
+## Neu angelegte USD-Produkte für Opportunity- und Quote-Positionen (2026-12-07)
+
+**Umfang:** Für `070_OpportunityLineItem` und `090_QuoteLineItem` fehlten 81 US-Produkte (49 nicht in der EU, 32 nur als EUR-Variante in der EU). Entscheidung: alle 81 als **USD-Produkte neu anlegen**,
+auch die 32 mit EUR-Variante (die zugeordneten 4.070 hängen durchgehend an USD-Varianten, ein Mapping auf EUR wäre ein Bruch). Erst Test mit 3 Produkten (aktiv, inaktiv, "nur EUR in EU"), dann die restlichen 78.
+Durchgeführt mit `run.sh 030_Product2 --export <generierte Datei> --live` mit einer auf die jeweiligen Produkt-IDs eingeschränkten Query. Die gespeicherte `030`-Config wurde nicht verwendet und nicht geändert.
+
+**Ergebnis:** 81 von 81 angelegt, 0 Fehler. Alle USD, `Name`, `ProductCode`, `IsActive`, SKU und Beschreibung stimmen mit der Quelle überein, Ersteller `Salesfive DevOps`.
+Das inaktive Testprodukt wurde ohne Validierungsfehler angelegt. Product2 34.488 → 34.569.
+
+**`Family` wurde bewusst nicht geschrieben:** Die US-Werte (Tanning, Wellness, Parts, Used Equipment, Marketing) gibt es in den aktiven EU-Werten nicht. Die EU nutzt das Feld kaum
+(34.318 von 34.488 Produkten leer, alle 4.070 zugeordneten leer). Die 81 Produkte haben `Family` leer.
+
+**Nebenwirkung der Product2-Automatisierung (bestätigt im Test):** Je neuem Produkt entstehen automatisch
+- 2 Pricebook-Einträge, "Standard Price Book" und "SAP Pricebook", jeweils **Preis 1 USD**, aktiv, ohne Trace-ID (PricebookEntry 91.275 → 91.437, genau +162 bei 81 Produkten);
+- `B2B_Sparepart_Product_Category__c` = `OO` und `B2B_Product_Category__c` = `00`. Es entstehen keine Kategorie- oder Medien-Zuordnungen.
+
+**Umgang mit den automatischen Einträgen:**
+- **Standard-Einträge:** Auf alle 81 wurde die Trace-ID des jeweiligen US-Standard-Eintrags gesetzt (`PriceBookEntryCrossOrgTraceID__c`, 81 von 81, Preis unverändert 1). Damit aktualisiert `050_PricebookEntry` sie mit dem echten Preis,
+  statt ein Duplikat anzulegen. Offen: Ob das im `050`-Lauf so funktioniert, ist noch nicht getestet.
+- **SAP-Pricebook-Einträge (81 Stück, Preis 1) bleiben stehen.** Entscheidung: nicht löschen, weil sie später eventuell gebraucht werden. Das wird noch mit dem Kunden geklärt. Risiko: Preis 1 ist ein Platzhalter und kann mit echten SAP-Preisen kollidieren.
+  Identifizierbar über Pricebook "SAP Pricebook", Preis 1, Produkte der 81 Trace-IDs (Liste der US-IDs: Scratchpad `products_needed_oli_qli.json`), Ersteller `Salesfive DevOps`, Anlagedatum 2026-12-06/07.
+
+**Offen:**
+- Klärung mit dem Kunden zu den 81 SAP-Pricebook-Einträgen (behalten, löschen oder mit echtem Preis befüllen).
+- Weitere Produkte für `OrderItem` (rund 1.626 betroffene Produkte, davon die 81 jetzt bereits angelegt). Entscheidung steht aus.
