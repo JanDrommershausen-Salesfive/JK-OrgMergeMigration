@@ -191,3 +191,38 @@ Das inaktive Testprodukt wurde ohne Validierungsfehler angelegt. Product2 34.488
 **Offen:**
 - Klärung mit dem Kunden zu den 81 SAP-Pricebook-Einträgen (behalten, löschen oder mit echtem Preis befüllen).
 - Weitere Produkte für `OrderItem` (rund 1.626 betroffene Produkte, davon die 81 jetzt bereits angelegt). Entscheidung steht aus.
+
+## PricebookEntry (050_PricebookEntry): Läufe vom 2026-12-07
+
+Vorgehen und Reihenfolge: [Migration_ToDo_EU_Prod.md](Migration_ToDo_EU_Prod.md). Beide Läufe wurden über `run.sh` gestartet, nicht über das Studio, und stehen deshalb nicht im Lauf-Archiv des Studios.
+Ergebnisdateien liegen unter `sfdmu/050_PricebookEntry/target/`.
+
+**Lauf 1 (Simulation, dann live):** 27.453 Einträge in der Quelle, 27.372 Inserts, 81 Updates (die vorbefüllten Standard-Einträge der 81 neuen Produkte).
+Ergebnis: 19.461 angelegt, 81 aktualisiert, **7.911 Fehler** in drei Gruppen:
+
+| Fehler | Anzahl | Ursache |
+|---|---|---|
+| `REQUIRED_FIELD_MISSING` (Produkt fehlt) | 2.599 | Produkte ohne EU-Gegenstück (1.592 Produkte), erwartet |
+| `DUPLICATE_VALUE` ("price definition already exists") | 2.799 | alle im Standard-Pricebook: die EU hat für die zugeordneten USD-Produkte schon einen Standard-Eintrag aus SAP (ohne Trace-ID) |
+| `UNABLE_TO_LOCK_ROW` | 2.513 | Sperrkonflikte paralleler Batches (838 im Standard-Pricebook, 1.675 in den anderen) |
+
+**Standard-Einträge (Entscheidung, umgesetzt):**
+- Alle 2.799 vorhandenen EU-Standard-Einträge haben genau einen USD-Eintrag je Produkt (daneben jeweils ein EUR-Eintrag). Bei **2.730 von 2.799** weicht der EU-Preis vom US-Preis ab (69 gleich).
+  Ein Überschreiben mit US-Preisen wäre falsch gewesen. Gesetzt wurde nur die Trace-ID (`PriceBookEntryCrossOrgTraceID__c`, 2.799 von 2.799, Bulk-Update), mit Vorher-Snapshot:
+  Preis, `IsActive`, `UseStandardPrice` und Währung unverändert.
+- Grund für die Zuordnung: In der US-Quelle hängen alle 550.648 Order-Positionen (und 82 Opportunity-, 31 Quote-Positionen) an Standard-Pricebook-Einträgen. `OrderItem` braucht die Trace-ID, um den Eintrag zu finden.
+- Die Query in `sfdmu/050_PricebookEntry/export.json` hat jetzt `WHERE Pricebook2.IsStandard = false`. Standard-Einträge werden nicht mehr per Upsert geschrieben, damit SAP-Preise nie von US-Preisen überschrieben werden.
+  Alle zugeordneten Produkte haben einen EU-Standard-Eintrag aus SAP, die 81 neuen Produkte den automatisch erzeugten (Trace-ID gesetzt).
+
+**Lauf 2 (Simulation, dann live, nur nicht-Standard):** 22.143 Einträge in der Quelle, 2.682 Inserts. Ergebnis: 1.675 angelegt (die Sperrkonflikte aus Lauf 1), 1.007 fehlgeschlagen (Produkt fehlt), Updates 0 Fehler.
+Simulation und Live-Lauf stimmen überein.
+
+**Stand danach:** 24.016 Pricebook-Einträge mit Trace-ID (alle USD), davon 2.880 im Standard-Pricebook (2.799 zugeordnet, 81 vorbefüllt). PricebookEntry gesamt: 112.573.
+
+**Offen:**
+- **1.007 nicht-Standard-Einträge und 1.592 Produkte (2.599 Einträge insgesamt)** warten auf die Produktentscheidung (neu anlegen, auf EUR-Variante mappen oder weglassen). Danach 050 erneut laufen lassen, die Zuordnung über die Trace-ID macht den Lauf wiederholbar. Hinweis: Neu angelegte Produkte bekommen automatisch einen Standard-Eintrag (Preis 1), der vorher die Trace-ID des US-Eintrags braucht, sonst entsteht wieder `DUPLICATE_VALUE`.
+- Standard-Einträge von neu angelegten Produkten werden von 050 nicht mehr geschrieben: Bei weiteren neuen Produkten muss der automatisch erzeugte Standard-Eintrag mit echtem Preis befüllt werden (bisher nur Trace-ID gesetzt, Preis 1 bleibt, bei den 81 Produkten hat 050 ihn im ersten Lauf aktualisiert).
+
+**Vergleich mit FullCopy (2026-11-05):** Der erste Live-Lauf hatte dort dieselben Fehlerarten (4.484 `DUPLICATE_VALUE`, 3.168 `UNABLE_TO_LOCK_ROW`), ein zweiter Lauf 24 Minuten später legte 2.406 Einträge nach und blieb ohne Fehler.
+Die Duplikate hatten dort eine andere Ursache: Alle 6.223 Produkte waren neu, die Duplikate stammen von den automatisch erzeugten Standard-Einträgen. Eine gesonderte Trace-ID-Zuordnung auf vorhandene SAP-Einträge gab es nach den Daten nicht, wie die Duplikate dort aufgelöst wurden, ist nicht rekonstruiert.
+In FullCopy stehen weiterhin 6.223 "SAP Pricebook"-Einträge mit Preis 1 (einer je migriertem Produkt). Sie wurden nicht entfernt.

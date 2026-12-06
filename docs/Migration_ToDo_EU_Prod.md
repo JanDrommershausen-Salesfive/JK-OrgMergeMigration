@@ -17,7 +17,7 @@ Legende: ✅ erledigt · 🟡 teilweise · ➡ **hier sind wir** · ⬜ offen ·
 | 3 | 020_Contact | Contact | 11.260 | 11.260 | ✅ | von Elnazar angelegt |
 | 4 | 030_Product2 | Product2 | 6.284 | 4.070 (zugeordnet) | 🟡 | **030 nicht laufen lassen** (würde SAP-Stammdaten überschreiben, Validierung blockiert). 4.070 US-Produkte sind über die Trace-ID auf bestehende EU-USD-Produkte gemappt. 2.213 US-Produkte sind nicht zugeordnet, Entscheidung offen (siehe unten) |
 | 5 | 040_Pricebook2 | Pricebook2 | 24 | 1 (Standard) | ⬜ | **vor 060**. Legt die 24 nicht-Standard-Pricebooks der US-Org zusätzlich zu den 15 EU-Pricebooks an. Das EU-Standard-Pricebook trägt bereits die US-Trace-ID |
-| 6 | 050_PricebookEntry | PricebookEntry | 27.453 | 0 | ⬜ | nach 030 und 040, vor 070 |
+| 6 | 050_PricebookEntry | PricebookEntry | 27.453 | 24.016 | 🟡 | zwei Läufe, 0 Fehler außer **2.599 Einträge ohne Produkt** (1.592 Produkte, Produktentscheidung). Standard-Einträge per Trace-ID zugeordnet (2.880) und aus dem Upsert herausgenommen. Nach Produktentscheidung erneut laufen lassen |
 | 7 | 060_Opportunity | Opportunity | 8.282 | 0 | ➡ | Config angepasst, Simulation ok (alle Owner aufgelöst). Wartet auf 040. 926 Opps brauchen später einen zweiten Lauf (`SyncedQuoteId`) |
 | 8 | 070_OpportunityLineItem | OpportunityLineItem | 3.137 | 0 | ⬜ | nach 030, 050, 060. Trace-Feld in der EU: `OpportunityProductCrossOrgTraceID__c` (Config angepasst) |
 | 9 | 080_Quote | Quote | 1.513 | 0 | ⬜ | nach 060 |
@@ -39,7 +39,9 @@ Legende: ✅ erledigt · 🟡 teilweise · ➡ **hier sind wir** · ⬜ offen ·
 - [x] **81 USD-Produkte für OLI/QLI angelegt** (Test 3, dann 78; 81 von 81, 0 Fehler). Standard-Pricebook-Einträge dieser Produkte tragen die Trace-ID der US-Einträge (81 von 81).
 - [ ] **Weitere nicht zugeordnete Produkte** (2.213 gesamt, davon 81 erledigt) werden von OrderItem gebraucht (rund 1.626 betroffene Produkte) und von PricebookEntry (3.402 Zeilen). Entscheidung: neu anlegen, auf EUR-Variante mappen oder Zeilen weglassen.
 - [ ] **SAP-Pricebook-Einträge mit Preis 1:** 81 automatisch erzeugte Einträge bleiben stehen, Klärung mit dem Kunden offen (behalten, löschen oder mit echtem Preis befüllen). Wirkt bei jedem weiteren neu angelegten Produkt (Product2-Automatisierung). Siehe `technical-documentation/Product2/`.
-- [ ] **`050_PricebookEntry` mit den 81 neuen Produkten testen:** Prüfen, dass die vorbefüllten Standard-Einträge (Trace-ID gesetzt) aktualisiert und nicht dupliziert werden.
+- [x] **`050_PricebookEntry` mit den 81 neuen Produkten:** Die vorbefüllten Standard-Einträge wurden aktualisiert (81 von 81, 0 Fehler), keine Duplikate.
+- [x] **Standard-Einträge der EU (2.799)** per Trace-ID zugeordnet, Preise unverändert (2.730 weichen von den US-Preisen ab, bewusst nicht überschrieben). 050 schreibt keine Standard-Einträge mehr.
+- [ ] **Neue Produkte später:** Der automatisch erzeugte Standard-Eintrag braucht vor 050 die Trace-ID des US-Eintrags, und 050 schreibt Standard-Einträge nicht mehr: Preis (bisher 1) manuell oder per Einzelschritt setzen.
 
 - [ ] **060_Opportunity, zweiter Lauf nach 080_Quote:** `SyncedQuoteId` bei 926 Opportunities. Im ersten Lauf gibt es die Quotes noch nicht, die Verknüpfung bleibt leer.
 - [ ] **Standard-Pricebook:** 36 Opportunities nutzen das US-Standard-Pricebook. Das EU-Standard-Pricebook hat keine Trace-ID, diese Opps würden ohne Pricebook ankommen. Entscheidung: Trace-ID auf dem EU-Standard-Pricebook setzen (Admin) oder so lassen.
@@ -66,5 +68,6 @@ Aus dem Lauf-Archiv (`runs/`, 106 Läufe) und den Befunden dieser Arbeit.
 | 2026-12-06 | JK EU Prod | 1 live, 1 Simulation | Lead: 3.397 von 4.470 angelegt (1.073 konvertierte Leads fehlgeschlagen), Owner-Nachlauf 3.397 von 3.397, `Industry`-Bereinigung bei 63 Leads |
 | 2026-12-06 | JK EU Prod | Datenpflege (kein SFDMU-Lauf) | Lead-Währung auf USD (3.397), Lead-Owner-Nachlauf, `Industry`-Bereinigung (63), Standard-Pricebook-Trace-ID, Produkt-Trace-IDs (4.070) |
 | 2026-12-06 | JK EU Prod | 1 live | `040_Pricebook2`: 24 Pricebooks angelegt, 0 Fehler |
+| 2026-12-07 | JK EU Prod | 2 live | `050_PricebookEntry`: Lauf 1 19.461 angelegt (7.911 Fehler: 2.599 Produkt fehlt, 2.799 Duplikate Standard, 2.513 Sperrkonflikte), Trace-IDs auf 2.799 EU-Standard-Einträge, Lauf 2 nur nicht-Standard (1.675 nachgelegt, 1.007 Produkt fehlt) |
 | 2026-12-07 | JK EU Prod | 2 live (eingeschränkte Query) | `030_Product2`: 81 USD-Produkte angelegt (Test mit 3, dann 78), Standard-PBE-Trace-IDs (81) |
 | 2026-12-06 | JK EU Prod | Simulation (nicht im Archiv-Zähler) | Opportunity: 8.282 Datensätze, alle Owner aufgelöst, 2.405 Missing-Parent-Zeilen (Pricebook 1.479 Opps, `SyncedQuoteId` 926 Opps) |
