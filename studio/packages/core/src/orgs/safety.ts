@@ -8,6 +8,8 @@ export interface SafetyInput {
     source: OrgInfo;
     target: OrgInfo;
     protectedOrgIds: string[];
+    // Ausdrücklich freigegebene Produktivziele (nur Migrationsläufe, nie der Org Cleaner).
+    allowedProductionTargetOrgIds?: string[];
 }
 
 export type SafetyResult = { ok: true } | { ok: false; reason: string };
@@ -16,10 +18,17 @@ export type SafetyResult = { ok: true } | { ok: false; reason: string };
 const same = (a: string, b: string) => a.slice(0, 15) === b.slice(0, 15);
 
 // Schreibende Funktionen (Live-Lauf, Sandbox leeren) laufen nur, wenn diese Prüfung ok ist.
-export function checkTargetAllowed({ source, target, protectedOrgIds }: SafetyInput): SafetyResult {
+export function checkTargetAllowed({
+    source,
+    target,
+    protectedOrgIds,
+    allowedProductionTargetOrgIds = []
+}: SafetyInput): SafetyResult {
     if (same(source.orgId, target.orgId)) {
         return { ok: false, reason: 'Quelle und Ziel sind dieselbe Org.' };
     }
+    // Die Freigabe gilt nur für genau diese Org und hebt Schutz- und Sandbox-Prüfung auf.
+    if (allowedProductionTargetOrgIds.some((id) => same(id, target.orgId))) return { ok: true };
     if (protectedOrgIds.some((id) => same(id, target.orgId))) {
         return { ok: false, reason: `Ziel ${target.alias} ist als geschützte Org markiert.` };
     }

@@ -102,6 +102,12 @@ export function OrgPicker({ open, onClose, current }: Props) {
                         stoppen künftig, wenn ein Alias auf eine andere Org zeigt.
                         {!src.isSandbox && ' Die Produktivquelle wird als Ziel gesperrt.'}
                     </p>
+                    {!tgt.isSandbox && (
+                        <p role="alert" className="mt-3 text-[13px] font-bold text-bad">
+                            Achtung: Das Ziel ist eine Produktivorg. Live-Läufe schreiben echte
+                            Daten.
+                        </p>
+                    )}
                     {select.isError && (
                         <p role="alert" className="mt-3 text-[13px] text-bad">
                             {select.error.message}

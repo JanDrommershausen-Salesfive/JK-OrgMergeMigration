@@ -864,7 +864,13 @@ export class Studio {
     }
 
     async availableOrgs(): Promise<AvailableOrgsResponse> {
-        return { orgs: await listAvailableOrgs() };
+        const allowed = this.config.allowedProductionTargetOrgIds;
+        const orgs = (await listAvailableOrgs()).map((o) => ({
+            ...o,
+            productionTargetAllowed:
+                !o.isSandbox && allowed.some((id) => id.slice(0, 15) === o.orgId.slice(0, 15))
+        }));
+        return { orgs };
     }
 
     // Meldet eine Org per Browser an. Nur ein Login zugleich.
@@ -917,7 +923,8 @@ export class Studio {
         const safety = checkTargetAllowed({
             source: { alias: source.alias, orgId: source.orgId, isSandbox: source.isSandbox },
             target: { alias: target.alias, orgId: target.orgId, isSandbox: target.isSandbox },
-            protectedOrgIds: [...protectedOrgIds]
+            protectedOrgIds: [...protectedOrgIds],
+            allowedProductionTargetOrgIds: this.config.allowedProductionTargetOrgIds
         });
         if (!safety.ok) throw badRequest(`Auswahl nicht möglich: ${safety.reason}`);
 
@@ -926,6 +933,7 @@ export class Studio {
             source: { alias: source.alias, orgId: source.orgId },
             target: { alias: target.alias, orgId: target.orgId },
             protectedOrgIds: [...protectedOrgIds],
+            allowedProductionTargetOrgIds: this.config.allowedProductionTargetOrgIds,
             projectPath: realPath(this.config.projectDir),
             objectsDir: this.relativeObjectsDir(),
             docsDir: this.config.docsDir
@@ -966,7 +974,8 @@ export class Studio {
         const safety = checkTargetAllowed({
             source: { alias: source.alias, orgId: source.orgId, isSandbox: source.isSandbox },
             target: { alias: target.alias, orgId: target.orgId, isSandbox: target.isSandbox },
-            protectedOrgIds: this.config.protectedOrgIds
+            protectedOrgIds: this.config.protectedOrgIds,
+            allowedProductionTargetOrgIds: this.config.allowedProductionTargetOrgIds
         });
         if (!safety.ok) throw conflict(`Live-Lauf blockiert: ${safety.reason}`);
     }
