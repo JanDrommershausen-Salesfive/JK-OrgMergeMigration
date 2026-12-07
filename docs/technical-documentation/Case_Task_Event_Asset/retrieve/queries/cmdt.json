@@ -1,0 +1,26 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProcessFlowMigration"
+        },
+        "QualifiedApiName": "ProcessFlowMigration",
+        "Label": "Process Flow Migration"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/EmailMessageMigration"
+        },
+        "QualifiedApiName": "EmailMessageMigration",
+        "Label": "Email Message Migration"
+      }
+    ],
+    "totalSize": 2,
+    "done": true
+  },
+  "warnings": []
+}

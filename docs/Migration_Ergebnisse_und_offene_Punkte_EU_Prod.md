@@ -439,3 +439,304 @@ Ersteller: Fallback `US Data Migration` für die 416 Positionen der vier inaktiv
 Mit den vorab aktivierten Pricebook-Einträgen (8) und den 838 zugeordneten Standard-Einträgen ging der Lauf ohne die Fehler aus FullCopy durch (dort 3 bis 7 Positionen wegen fehlender Quotes).
 
 **Offen:** Zweiter Lauf von `060_Opportunity` für `SyncedQuoteId` (926 Opportunities). Beobachten: Opportunity-Positionen (3.137) und Opportunity-Beträge dürfen sich dadurch nicht ändern (in FullCopy blieb die Zahl der Positionen nach diesem Lauf unverändert).
+
+## Opportunity (060_Opportunity): zweiter Lauf für `SyncedQuoteId` (2026-12-07, Studio)
+
+**Ergebnis:** `ok`, Exit 0, keine Inserts, 24.846 Updates in drei Durchgängen, **231 Fehler**, 0 Missing Parents. `SyncedQuoteId` wurde bei **695 von 926** Opportunities gesetzt.
+
+**Vorher-Nachher-Vergleich der 926 Opportunities (Snapshot vor dem Lauf):** Opportunity-Positionen 2.263 vorher und nachher, dieselben IDs, keine gelöscht, keine neu angelegt, keine geänderten Werte (Menge, Preis, Gesamtpreis, Pricebook-Eintrag).
+Beträge und Pricebooks der Opportunities unverändert, die Summen der 997 zugehörigen Quotes unverändert. Das Setzen von `SyncedQuoteId` ersetzt die Positionen nicht (deckt sich mit `Uebergabe_Import_Fehlerzusammenfassung.md`).
+
+**Die 231 Fehler** (`INVALID_OPERATION: This quote can't be synced ...`):
+
+| Ursache | Opportunities | Details |
+|---|---|---|
+| inaktive oder archivierte Produkte | 199 | 33 inaktive Produkte auf 256 Quote-Positionen. 24 davon haben wir angelegt (in den USA inaktiv), 9 sind SAP-Bestand (zugeordnet). In der US-Quelle sind 30 inaktiv und 3 aktiv (dort ist die zugeordnete EU-Variante inaktiv) |
+| inaktives Pricebook | 32 | alle am Pricebook "Special [NASH-2024] Equip. Price Book" (auch in der US-Quelle inaktiv) |
+
+**Vergleich FullCopy:** Dort waren alle 33 Produkte und das NASH-Pricebook aktiv, `SyncedQuoteId` wurde bei 894 von 895 gesetzt.
+
+**Entscheidung (2026-12-07):**
+1. **NASH-Pricebook (32 Opportunities):** kurz aktiviert (`01sTy000003dUnqIAE`, von uns angelegt, vorher inaktiv), danach 060 erneut laufen lassen, das Pricebook am Ende wieder deaktivieren. Liste: [Pricebooks_temporaer_aktivieren_EU_Prod.csv](Pricebooks_temporaer_aktivieren_EU_Prod.csv) (`Aktiviert_am` gesetzt, `Deaktiviert_am` am Ende pflegen).
+2. **199 Opportunities mit inaktiven Produkten:** Es wird nichts unternommen. Die Produktaktivierung ist mit der Validierungsregel `B2B_Active` auf das Profil System Administrator bzw. die Berechtigung `SAP_Integration` beschränkt, beides hat der Lauf-User nicht, und die Aktivierung legt automatisch einen Pricebook-Eintrag mit Preis 0 an. Diese Opportunities bleiben ohne `SyncedQuoteId`.
+   Alle Quotes, Opportunity- und Quote-Positionen sind trotzdem migriert, es fehlt nur der Verweis auf die synchronisierte Quote. Bei Bedarf kann der Kunde oder SAP die 33 Produkte aktivieren, danach genügt ein weiterer Lauf von 060.
+
+**Offen:** Dritter 060-Lauf für die 32 NASH-Opportunities (danach 727 von 926 verknüpft, 199 offen).
+
+**Dritter 060-Lauf (Studio, nach Aktivierung des NASH-Pricebooks):** `ok`, Exit 0, 24.846 Updates, **221 Fehler**, 0 Missing Parents. `SyncedQuoteId` jetzt bei **705 von 926** (vorher 695).
+Alle 221 Fehler: `This quote can't be synced because it has inactive or archived products.` Kein Pricebook-Fehler mehr.
+**Erwartet waren 727.** Von den 32 NASH-Opportunities wurden nur **10** verknüpft. Die übrigen **22** haben zusätzlich Quote-Positionen auf inaktiven Produkten (16 inaktive Produkte, davon 9 schon in der Liste der 33, 7 neu). Der Pricebook-Fehler hatte den Produktfehler überdeckt.
+Damit blockieren insgesamt **40 inaktive Produkte** die Synchronisierung von **221 Opportunities** (199 aus dem zweiten Lauf plus 22).
+
+**Vorher-Nachher-Vergleich der 926 Opportunities (erneut gegen den Snapshot):** Opportunity-Positionen 2.263 vorher und nachher, dieselben IDs, keine geänderten Werte. Beträge, Pricebooks und die Summen der 997 Quotes unverändert. Auch dieser Lauf hat keine Nebenwirkungen.
+
+**Stand `SyncedQuoteId`:** 705 von 926 verknüpft, 221 offen (alle wegen inaktiver Produkte, Aktivierung nur durch SAP bzw. Kunden möglich, siehe `B2B_Active`).
+**NASH-Pricebook:** Bleibt aktiv, bis alle Läufe durch sind (Liste `Pricebooks_temporaer_aktivieren_EU_Prod.csv`). Es wird für die 10 verknüpften Opportunities nur beim Setzen gebraucht, nicht mehr danach. Wird die Aktivierung der Produkte nicht angefragt, kann es sofort wieder deaktiviert werden.
+
+**Entscheidung (2026-12-07): Die Aktivierung der Produkte wird nicht angefragt.** Die 221 Opportunities bleiben endgültig ohne `SyncedQuoteId` (40 inaktive Produkte, `B2B_Active`). Das NASH-Pricebook wird deshalb wieder deaktiviert.
+**NASH-Pricebook wieder deaktiviert** (`01sTy000003dUnqIAE`, 2026-12-07): Update erfolgreich, `IsActive` = `false` wie in der US-Quelle. In [Pricebooks_temporaer_aktivieren_EU_Prod.csv](Pricebooks_temporaer_aktivieren_EU_Prod.csv) `Deaktiviert_am` gesetzt.
+Nach der Deaktivierung unverändert: `SyncedQuoteId` bei 705 Opportunities, 3.137 Opportunity-Positionen, 3.450 Quote-Positionen. Am NASH-Pricebook hängen 60 Opportunities und 73 Quotes, die bestehenden Verknüpfungen bleiben bestehen (inaktiv betrifft nur neue Zuordnungen).
+**Offen:** Nichts mehr zu `SyncedQuoteId`. Die 221 Opportunities sind dokumentiert als bewusst ohne Verknüpfung zur synchronisierten Quote (Quotes, Opportunity- und Quote-Positionen sind vollständig migriert).
+
+## Order (100_Order): Vorprüfung und Simulation (2026-12-07)
+
+**Quelle und Ziel:** 148.057 Orders in der Quelle (2023: 79.983, 2024: 23.338, 2025: 23.740, 2026: 20.996), alle am Standard Price Book (in der EU aktiv, per Trace-ID zugeordnet). Die EU hat bereits 12.230 Orders (nicht von uns, die Config prüft keine Dubletten).
+
+**Felder:** Alle 67 Felder der Query sind im Ziel vorhanden und schreibbar. Restricted Picklists: `Status`, `Distributor_Rep__c`, `Customer_Status__c`, `Survey_Rating__c`, `Funding__c`, `Forecast_Rating__c`. Alle genutzten Werte existieren im Ziel, `Status` geht per ValueMapping komplett auf `Draft`
+(US-Werte Completed, Canceled, Pending, Scheduled, Shipped, Installed, wie im FullCopy-Durchgang, weil Salesforce Orders nur als Draft anlegt). Die Status-Information der Quelle geht damit in der EU verloren, `Order.Type` ist in der Quelle immer leer.
+**`Order.OwnerId`** ist polymorph (User/Group) und steht nicht in der Query: Die Orders gehören nach dem Lauf dem Lauf-User, Owner per Nachlauf (wie bei Lead und Quote, laut Übergabe-Doku im FullCopy-Durchgang per Bulk-Update gesetzt).
+
+**Simulation (Exit 0, 2:16 min, nichts geschrieben):** 148.057 Inserts, 0 Fehler, **0 Missing Parents** (Account, Pricebook, Opportunity, Contact, User). Alle Ersteller sind auf EU-User aufgelöst (Charles Lerebours 78.514 und "JK Admin" 69.426 in der Quelle), OpportunityId bei 1.593 gesetzt.
+Hinweis aus der Übergabe-Doku (FullCopy): `UNABLE_TO_LOCK_ROW` bei großen Läufen (mehrere Läufe nötig), Bulk-Abfrage der Orders im Ziel kann in ein "Polling time out" laufen.
+
+## OrderItem: inaktive Pricebook-Einträge (Stand der CSV, 2026-12-07)
+
+Die CSV `Preiseintraege_temporaer_aktivieren_EU_Prod.csv` wurde nach der Zuordnung der 838 Standard-Einträge aktualisiert (136 Zeilen haben jetzt einen EU-Eintrag).
+Für OrderItem relevant (in der Quelle inaktive Einträge mit Positionen darauf): **1.187 Einträge, 33.054 Positionen**:
+- SAP-Standard-Einträge (Bestand, Trace-ID gesetzt): 695 Einträge, 25.469 Positionen (3 davon schon aktiviert)
+- Standard-Einträge der 81 neuen Produkte (von uns): 36 Einträge, 1.508 Positionen (10 schon aktiviert)
+- noch nicht in der EU (Produkt fehlt): 456 Einträge, 6.077 Positionen (nicht migrierbar, Produktentscheidung)
+Noch zu aktivieren, damit diese Positionen angelegt werden können: **718 Einträge (25.845 Positionen)**, davon **692 SAP-Standard-Einträge mit 25.341 Positionen**.
+Die Aktivierung der SAP-Bestandseinträge ist eine Entscheidung (bei OLI waren es nur 3). (Korrektur 2026-12-07: Für OrderItem ist die Aktivierung nicht nötig, siehe Abschnitt zum Block 2026. Positionen auf inaktiven Einträgen werden trotzdem angelegt.)
+
+## Order und OrderItem: Automatisierung in der EU Prod (Auswertung, 2026-12-07)
+
+Vollständige Auswertung (vom Agenten aus dem abgerufenen Quelltext erstellt, ungetestet): [technical-documentation/Order/Order_Automatisierung_Auswertung.md](technical-documentation/Order/Order_Automatisierung_Auswertung.md). Der Quelltext wurde von mir nicht nachgelesen, die Aussagen zu Feldern und Einstellungen unten habe ich gegen Config und Daten geprüft.
+
+**SAP:** Anlegen und Ändern der Orders und OrderItems in unserem Umfang löst **keine** Nachricht an SAP, keine E-Mails, keine Callouts und keine Platform Events aus.
+- Der `OrderTriggerHandler` hat kein `afterInsert`, beim Insert wird nie gesendet.
+- Der SAP-Versand läuft nur im Order-**Update** und braucht einen Statuswechsel (Activated bei gesetzter `PoNumber`, sonst Payment Received) und ein gefülltes `SalesStoreId`. Dann setzt der Trigger `SAP_TransmissionStatus__c` auf `Pending` und reiht einen Queueable mit Callout (`callout:SAP_Services`) ein. Ein Bypass existiert nicht.
+- In der Order-Query stehen weder `SalesStoreId` noch `SAP_TransmissionStatus__c`, `SAP_OrderStatus__c`, `SAP_CompleteDeliveryOption__c` noch `SAP_SelectedShippingAddress__c` (geprüft). `Status` bleibt `Draft`. **Ein späteres Aktivieren der Orders wäre nicht folgenlos** (SAP-Versand) und gehört nicht zu dieser Migration.
+
+**Szenarien (Einschätzung des Agenten):** Order-Insert (Draft) unkritisch (1 SOQL im Trigger). Order-Update (nur Lookups und OwnerId) unkritisch, solange `Status`, `SAP_OrderStatus__c` und `SAP_TransmissionStatus__c` unverändert bleiben. OrderItem-Insert kritisch, für negative Mengen blockiert. OrderItem-Update (Lookups) unkritisch bis kritisch.
+Es gibt keine aktiven Record-Triggered Flows auf Order oder OrderItem. Der einzige aktive Order-Flow läuft nachts und betrifft nur `Waiting for Payment Confirmation`. Zwei aktive Validierungsregeln auf Order, davon relevant `SAP_CompleteDeliveryOption__c` (nur leer, `0` oder `1`), das Feld steht nicht in unserer Query.
+
+**Risiken für die OrderItem-Läufe:**
+1. **Negative Mengen:** In der EU Prod steht `enableNegativeQuantity` = `false` (und `enableZeroQuantity` = `false`). In der Quelle haben **11.957** Positionen eine negative Menge (keine mit Menge 0). Sie würden scheitern (`Can't save order products with negative quantities`), wie in FullCopy (dort 11.911). Voraussetzung wäre eine Änderung der Org-Einstellung, die wir nicht ohne Freigabe vornehmen.
+2. **DLRS-Rollups auf OrderItem:** Fünf aktive Realtime-Rollups (Declarative Lookup Rollup Summaries, `dlrs_OrderItemTrigger`) summieren auf die Order (u. a. `Total_Cost__c`, `Sales_Order_Amount__c`). Das erzeugt bei 550.000 Positionen Sperrkonflikte (`UNABLE_TO_LOCK_ROW`) und Laufzeit. Empfehlung des Agenten: nach `OrderId` sortieren, seriell oder wenige parallele Jobs. Das passt zu den Sperrkonflikten aus FullCopy.
+3. **Summenfelder auf der Order werden überschrieben:** `Total_Cost__c`, `Sales_Order_Amount__c`, `Effective_Total_Cost__c`, `Order_Level_Discount__c` und `Total_of_Discountable_Item__c` stehen in unserer Order-Query. Nach dem Laden der Positionen berechnet DLRS sie neu. Fehlen Positionen (456 inaktive Einträge ohne EU-Produkt, 11.957 negative Mengen, nicht aktivierte SAP-Einträge), weichen die Summen von der Quelle ab, wie bei den Opportunity-Beträgen.
+
+**Nicht geprüft:** DLRS-Paketcode, Order-Sharing (OWD), Duplicate Rules (per Tooling-API nicht abfragbar), das tatsächliche Verhalten bei negativer Menge (ungetestet).
+
+## Order und OrderItem: Entscheidungen und Plan (2026-12-07)
+
+**Entscheidungen:**
+1. **SAP-Standard-Einträge dürfen nicht aktiviert werden.** Die 692 vorhandenen SAP-Standard-Einträge (25.341 Order-Positionen, rund 4,6 % der 550.648) bleiben inaktiv. (Korrektur 2026-12-07: Bei OrderItem scheitern sie nicht, 459 Positionen auf inaktiven SAP-Einträgen wurden angelegt.) Bei OLI und QLI war die Aktivierung nötig. In der CSV `Preiseintraege_temporaer_aktivieren_EU_Prod.csv` mit dem Hinweis "Aktivierung nicht freigegeben" vermerkt.
+2. **Negative Mengen werden vorerst ausgelassen.** In der EU Prod steht `enableNegativeQuantity` = `false`, in us-prod und FullCopy = `true`. In FullCopy wurde die Einstellung am 2026-11-26 10:22 von Josip Mahovlic aktiviert (Setup Audit Trail, `negativeOIQuantityEnabledOffOn`), in der EU Prod gibt es keine Änderung.
+   Betroffen sind **11.957** Positionen in der Quelle (2026: 1.183, 2025: 1.596). Umsetzung: In allen sieben OrderItem-Jahres-Configs (`111` bis `117`) steht jetzt `AND Quantity >= 0` in der Query. **Offen**, bis die Einstellung in der EU Prod angeglichen ist; dann den Filter wieder entfernen und die Blöcke wiederholen.
+3. **DLRS-Rollups sind akzeptiert,** die Sperrkonflikte werden durch mehrere Läufe je Block aufgefangen.
+4. **Reihenfolge:** Zuerst `100_Order` (alle Jahre in einem Lauf, ggf. mehrere Läufe), danach die Jahres-Blöcke **2026 (`117`) und 2025 (`116`)**. Die Blöcke 2020 bis 2024 (`111` bis `115`) laufen später, ggf. erst am Folgetag. `110_OrderItem` (alle Jahre) wird nicht gestartet (zu groß).
+
+**Aktivierung eigener Pricebook-Einträge für OrderItem:** 26 Standard-Einträge der 81 von uns angelegten Produkte aktiviert (26 von 26 erfolgreich, in der CSV vermerkt). In der CSV sind jetzt **142 Einträge** als aktiviert vermerkt. Dazu stehen 692 SAP-Einträge ohne Freigabe und 456 mit fehlendem Produkt.
+
+**Block 2026 und 2025 (Quelle):** 2026: 78.366 Positionen (davon 1.183 mit negativer Menge, ausgelassen), 2025: 92.103 Positionen (1.596 negativ). Alle Ersteller beider Jahre sind auf EU-User gemappt, ein Ersteller-Fallback ist dort nicht nötig.
+Die Jahres-Blöcke laden nach dem Lauf der Orders. Eine Simulation der Positionen ist erst nach `100_Order` aussagekräftig, vorher fehlt jeder Parent (Order).
+
+**Offen:** Live-Lauf `100_Order`, Order-Owner-Nachlauf (polymorph, wie Lead und Quote, Leseberechtigung der neuen Owner auf Order noch zu prüfen), OrderItem-Blöcke 2026 und 2025, danach 2020 bis 2024. Nicht migrierbare Positionen am Ende zählen und festhalten: SAP-Einträge (25.341), negative Mengen (11.957), Produkt fehlt (456 Einträge, rund 6.077 Positionen).
+
+## Order (100_Order): Live-Lauf vom 2026-12-07 (Studio)
+
+**Ergebnis:** `ok`, Exit 0, Dauer 6,7 Minuten (FullCopy: 8,4 Minuten). **148.057 von 148.057** Orders angelegt, **Insert 0 Fehler**, 0 Missing Parents. Die "296.114 updated" sind zwei Folgedurchgänge. In den Update-Durchgängen 6 Fehler (`DUPLICATE_VALUE` bei `OrderCrossOrgTraceID__c`). Die EU hat jetzt 160.289 Orders (vorher 12.230), davon 148.057 mit Trace-ID.
+
+**Die 6 Fehler sind folgenlos:** Jede der 6 Trace-IDs gehört in der EU genau einer Order (keine Dubletten), und bei den 6 Orders sind alle geprüften Verknüpfungen korrekt (19 Verknüpfungen, 0 Abweichungen; `Installer__c` nicht geprüft). Der Fehler entstand beim Wiederschreiben der Trace-ID im Update-Pass.
+
+**Geprüft (alle 148.057 gegen die Quelle):** Währung alle USD, `Status` alle `Draft`, Pricebook alle Standard Price Book, Ersteller wie in der Quelle (Charles Lerebours 78.514, JK Admin 69.426, Zach Tolley 69 ...).
+Feldvergleich je Order (`EffectiveDate`, `PoNumber`, `SAP_Order__c`, `CreatedDate`, `Sales_Order_Amount__c`, `Total_Cost__c`, `Effective_Total_Cost__c`, `Order_Level_Discount__c`, `Total_of_Discountable_Item__c`): **0 Abweichungen**. Die Summenfelder stimmen jetzt, weil noch keine Positionen geladen sind (DLRS rechnet sie nach den Positionen neu).
+Owner: alle 148.057 gehören `Salesfive DevOps` (Nachlauf offen).
+
+**Hinweis zur Abfrage:** Die sf-CLI liefert pro Abfrage höchstens 50.000 Zeilen. Vergleiche über große Objekte seitenweise nach Id holen. Das Skript `scripts/lead_owner_csv.py` wurde entsprechend korrigiert (es hatte bei der EU-Abfrage der vorhandenen Datensätze auf 50.000 begrenzt).
+
+## Order-Owner-Nachlauf: Berechtigung (Stand 2026-12-07, vor dem Schreiben)
+
+CSV `order_owner_update.csv` erzeugt: 148.057 Orders, 139.404 auf gemappte EU-User, 8.653 auf den Fallback `US Data Migration` (40 verschiedene Owner, alle aktiv).
+Ein Owner-Wechsel braucht Lesezugriff des neuen Owners auf Order (sonst `TRANSFER_REQUIRES_READ`, wie bei Quote). Prüfung der Objektberechtigungen der zugewiesenen Profile und Permission Sets:
+- **25 von 40 Owner dürfen Order lesen:** 66.256 Orders (**44,8 %**).
+- **15 von 40 Owner dürfen Order nicht lesen:** 81.801 Orders (**55,2 %**). Größte: JK Admin 49.627, Jennifer Singleton 12.073, Terah Shear 7.243, Kayla Moody 4.809, Shauna Priddy 4.111, Walker Priddy 1.608.
+**Offen / Entscheidung:** Owner nur für die 66.256 setzen (gemischter Stand), alle Orders beim Lauf-User lassen oder den 15 Usern Order-Lesezugriff geben (Berechtigungsänderung an Produktivusern, nicht ohne Freigabe). Eine Einstellung wie bei Quote ist bei Order nicht bekannt, nicht geprüft.
+
+## OrderItem 2026 (117): Simulation (2026-12-07)
+
+Quelle (mit `Quantity >= 0`): 77.183 Positionen. Simulation Exit 0: 77.183 Inserts, 0 Fehler, **3.716 Positionen mit fehlendem Parent** (106 Produkte ohne EU-Gegenstück: `Product2Id`, `PricebookEntryId`, `Product_Invoiced__c`). Alle Orders, Ersteller und die übrigen Pricebook-Einträge lösen sich auf, keine negativen Mengen in der Ausgabe.
+**Erwartung für den Live-Lauf 2026 (korrigiert nach dem Lauf):** 77.183 abzüglich 3.716 (Produkt fehlt), also rund **73.467 Positionen (95 %)**. Positionen auf inaktiven Einträgen blockieren bei OrderItem nicht. Dazu mögliche Sperrkonflikte (DLRS), die mehrere Läufe brauchen.
+Für 2025 (92.103 Positionen, 1.596 negativ ausgelassen): 3.293 Positionen liegen auf nicht freigegebenen SAP-Einträgen.
+
+**Entscheidung Order-Owner (2026-12-07):** Die Owner der Orders werden **erst nach der Zuweisung der Permission Sets gesetzt**, also wenn die Vertriebs-User Lesezugriff auf Order haben. Bis dahin gehören alle 148.057 Orders `Salesfive DevOps`, es wird nichts geschrieben.
+Dasselbe gilt für die **1.294 Quotes**, deren Owner an fehlendem Quote-Lesezugriff scheiterten (siehe Abschnitt "Quote-Owner"). Beide Nachläufe können nach der Zuweisung in einem Zug erfolgen:
+- Order: CSV `order_owner_update.csv` neu erzeugen (`python3 scripts/lead_owner_csv.py <csv> --sobject Order --trace-field OrderCrossOrgTraceID__c`), danach `sf data upsert bulk --sobject Order --external-id OrderCrossOrgTraceID__c`. Die Aktualisierung der Order ändert weder `Status` noch SAP-Felder, ein SAP-Versand wird dadurch nicht ausgelöst.
+- Quote: wie dokumentiert, dafür muss `enableQuotesWithoutOppEnabled` wieder kurz aktiv sein (Fenster wie am 2026-12-07, 38 Sekunden).
+- Vorher prüfen, ob alle Owner Lesezugriff haben (Objektberechtigungen je Owner abfragen). Die Owner-CSV vor dem Lauf neu erzeugen, weil bis dahin weitere User dazugekommen sein können.
+
+## OrderItem 2026 (117_OrderItem_2026): Läufe vom 2026-12-07 (Studio)
+
+**Läufe:**
+
+| Lauf | Dauer | Inserts versucht | angelegt | Fehler |
+|---|---|---|---|---|
+| 1 | 17,8 min | 77.183 | 27.201 | 49.982 (47.832 Sperrkonflikte `UNABLE_TO_LOCK_ROW`, 2.150 Produkt/Pricebook-Eintrag fehlt) |
+| 2 | 26,7 min | 49.982 | 36.379 | 13.603 (10.366 Sperrkonflikte, 3.237 Produkt/Pricebook-Eintrag fehlt) |
+
+**Stand nach Lauf 2:** **63.580 von 77.183** Positionen in der EU (82,4 %), alle in USD, keine Dubletten. Ein weiterer Lauf ist nötig.
+**Erwartung nach Lauf 3:** Die 10.366 Sperrkonflikte werden wiederholt. Dauerhaft fehlschlagen die Positionen mit fehlenden Produkten: 3.237 bisher sichtbar, laut Simulation insgesamt 3.716 (die übrigen rund 479 stecken noch in den Sperrkonflikten). Endstand damit rund **73.467** (77.183 minus 3.716).
+
+**Geprüft (angelegte Positionen gegen die Quelle, 63.580):** Menge, Preis, Service-Datum, Ende-Datum, Beschreibung und Erstelldatum: **0 Abweichungen**. Alle Positionen haben ein Gegenstück in der Quelle.
+
+**Wichtiger Befund (Korrektur einer Annahme):** Positionen auf **inaktiven Pricebook-Einträgen** werden bei OrderItem **angelegt** (anders als bei OLI und QLI). Im Block 2026 sind 459 Positionen auf inaktiven Standard-Einträgen der SAP-Gruppe angelegt worden, ohne dass wir diese aktiviert haben (Produkte ebenfalls inaktiv).
+Damit ist die **Aktivierung der 692 SAP-Standard-Einträge für OrderItem nicht nötig** (und war nicht freigegeben). Die 25.341 Positionen darauf gehen nicht verloren. Der Aufwand der Liste gilt nur für OLI und QLI (erledigt). Die Hinweise in der CSV sind entsprechend korrigiert.
+
+**Lauf 3 (Studio):** `ok`, Exit 0, 21,1 Minuten. 13.603 Inserts versucht, **9.887 angelegt, 3.716 fehlgeschlagen** (alle `Required fields are missing: [PricebookEntryId, Product2Id]`, Produkt ohne EU-Gegenstück), keine Sperrkonflikte mehr.
+**Endstand Block 2026: 73.467 von 77.183** Positionen (genau die Erwartung), alle USD. Die 3.716 fehlenden sind die Positionen mit den 106 Produkten ohne EU-Gegenstück (Produktentscheidung). Hinzu kommen die 1.183 bewusst ausgelassenen negativen Mengen (Quelle gesamt 78.366).
+
+## Order-Summenfelder nach dem Laden der Positionen (Befund 2026-12-07)
+
+Vergleich der 20.913 Orders des Jahres 2026 mit der Quelle nach Lauf 3:
+- **19.874 Orders (95 %) haben abweichende Summenfelder.** `Sales_Order_Amount__c` (16.961), `Effective_Total_Cost__c` (18.838), `Order_Level_Discount__c` (18.421), `Total_of_Discountable_Item__c` (18.826), `Total_Cost__c` (2.994, meist Rundung im vierten Nachkommastellen), `TotalAmount` (1.807).
+- **Ursache: Das Laden der Positionen überschreibt die vier Felder mit `0`** (DLRS-Realtime-Rollups auf `OrderItem`, siehe Auswertung). Beleg: **Orders ohne Positionen in der EU (1.236): 0 Abweichungen** (die migrierten Werte der Order stimmen). **Orders mit Positionen (19.677): bei 18.930 stehen in allen vier Feldern `0`**, in der Quelle hatten sie Werte (z. B. `Sales_Order_Amount__c` 69,96 gegenüber 0).
+  Die Rollups rechnen offenbar aus Item-Feldern, die in der EU nicht oder anders befüllt sind, und ergeben 0.
+- `TotalAmount` (Standard-Rollup) weicht bei 1.807 Orders ab. Das ist durch fehlende Positionen erklärt (1.950 Orders haben weniger Positionen als in der Quelle: fehlende Produkte, ausgelassene negative Mengen; 927 Orders haben gar keine Position in der EU, obwohl die Quelle welche hat).
+
+**Plan (noch nicht umgesetzt):** Die Order-Summenfelder werden **am Ende** wiederhergestellt: Nach dem Laden **aller** OrderItem-Blöcke (2020 bis 2026) wird `100_Order` noch einmal gelaufen (Update der vorhandenen Orders, die Felder werden wieder auf die Quellwerte gesetzt). Bis dahin ist jeder neue Positionsblock für seine Orders eine neue Überschreibung, ein früherer Lauf würde wieder zurückgesetzt.
+Nach dem Order-Update die Felder erneut gegen die Quelle vergleichen. Die Annahme, dass ein Update der Order die DLRS-Summen nicht wieder auf 0 setzt, ist **noch nicht getestet** (die Auswertung nennt nur `dlrs_OrderItemTrigger`).
+
+## Asset (120_Asset): Vorprüfung und Simulation (2026-12-07)
+
+**Quelle:** 45.331 Assets (2023: 1.041, 2024: 11.296, 2025: 30.020, 2026: 2.974). Alle 28 Felder der Query sind im Ziel vorhanden und schreibbar, `OwnerId` ist bei Asset nicht polymorph (nur User) und steht in der Query. Alle Owner sind auf EU-User gemappt (kein Fallback nötig). `DigitalAssetStatus`, `Status` und `StatusReason` sind in der Quelle nie befüllt. `CreatedDate`/`CreatedById` sind bei Asset nicht schreibbar (wie in FullCopy).
+**Simulation (Exit 0, 1:30 min, nichts geschrieben):** 45.331 Inserts, 0 Fehler. Die Simulation prüft keine Validierungsregeln.
+
+**Zwei Probleme, die Entscheidungen brauchen:**
+1. **Namen über 40 Zeichen: 9.888 Assets (21,8 %).** Im Ziel gilt die Regel `Asset_Name_max_40_Chars` mit der Formel `IF(LEN(Name) > 40, true, false)` (Meldung: Grenze wegen SAP). Es gibt **keinen Bypass** (keine Profil- oder Berechtigungsausnahme in der Formel). Längster Name: 91 Zeichen (366 Assets über 80). Beispiel: "1457104 - Planet Fitness Passion 40/3 AC White - 12min" (54 Zeichen, Muster "<Nummer> - <Produktname>").
+   Optionen: (a) Name auf 40 Zeichen kürzen und den vollen Namen in `Description` ablegen, (b) diese Assets auslassen (damit auch Cases mit diesen Assets ohne `AssetId`), (c) die Regel vorübergehend deaktivieren (Konfigurationsänderung in der Produktivorg, nicht ohne Freigabe).
+2. **Produkt fehlt bei 10.617 Assets (23 %):** 397 Produkte ohne EU-Gegenstück (Missing Parent `Product2Id`). `Product2Id` ist bei Asset kein Pflichtfeld, die Assets würden **ohne Produkt** angelegt. Das hängt an der offenen Produktentscheidung (die 397 Produkte gehören zu den 2.133 nicht zugeordneten).
+
+**Aus FullCopy zusätzlich bekannt:** `SC_AssetTrigger` verursacht im Update-Pass `Too many future calls: 51` (laut Übergabe-Doku unkritisch, weil kein Asset eine `ParentId` hat).
+
+## Case (130_Case): Vorprüfung (2026-12-07)
+
+**Quelle:** 42.002 Cases. Config hat einen Ersteller-Fallback (sechs US-User auf `005Dn000008FyWSIA0`), `OwnerId` steht nicht in der Query (polymorph, Owner per Nachlauf nach der Permission-Set-Zuweisung). `RecordType.DeveloperName` wird über ein ValueMapping mit 5 Einträgen gemappt (US: Accounting, JK America, Service, Sunlync, Zendesk Ticket Sync; EU: SF Support, Support BeNeLux, Support DE & RoW, Support General, Support SunLync). 5.511 der scheiternden Cases haben keinen Record Type.
+**Restricted Picklists:** 42 restricted Felder in der Query. Bei **sieben** fehlen genutzte US-Werte im Ziel, das lässt **6.192 Cases (14,7 %)** beim Insert scheitern (`INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST`; in FullCopy 6.120):
+`Sunlync_Case_Reason__c` 2.820 Cases, `Service_Case_Escalation__c` 1.992, `Service_Case_Type__c` 825, `SL_T__c` 578, `SunLync_Software_Build__c` 45, `Service_Resolution__c` 9, `SunLync_Software_Version__c` 2.
+Bei `Sunlync_Case_Reason__c` entstehen alle 13 Abweichungen durch angehängte geschützte Leerzeichen (NBSP) in den US-Werten, ein bereinigter Wert existiert im Ziel.
+**Nicht restricted, aber ohne Entsprechung im Ziel (Werte würden unverändert geschrieben):** `Type` 39.144 Cases (z. B. `SunLync` 6.971, `Spam` 925), `Origin` 681, `Status` 352 (`On Hold`, `In Process`), `Priority` 168, `Reason` 2.
+**Entscheidungsliste:** [Case_Picklist_Mapping_Entscheidung_EU_Prod.csv](Case_Picklist_Mapping_Entscheidung_EU_Prod.csv): je Feld und US-Wert die Anzahl Cases, die erlaubten EU-Werte, ein Vorschlag (automatisch nur bei den NBSP-Fällen) und die Spalte `Entscheidung_EU_Wert` zum Ausfüllen.
+**Aus FullCopy zusätzlich bekannt:** Validierung "Asset muss zum Account passen" (2.568 Cases), 1.809 Cases mit Asset, das fehlte. Die Automatisierung (E-Mails, Zuweisung) auf Case ist noch in Auswertung (Agent läuft).
+
+## Task und Event (140, 150)
+Das Trace-Feld `ActivityCrossOrgTraceID__c` ist in der EU Prod weiterhin nicht sichtbar (Stand 2026-12-07). Ohne das Feld können beide Objekte nicht laufen. `WhatId`/`WhoId` sind polymorph und werden nach dem Lauf per Bulk-Update gesetzt (wie in FullCopy).
+
+## Asset: Namenskürzung umgesetzt (2026-12-07)
+
+**Entscheidung:** Namen über 40 Zeichen werden auf 40 Zeichen gekürzt (`substring(0, 40).trim()`), der volle Name kommt in die `Description`: Ist sie leer, steht dort `Originalname: <voller Name>`; ist sie belegt, bleibt der vorhandene Text unverändert und `\n\nOriginalname: <voller Name>` wird angehängt.
+Umsetzung als `core:RecordsTransform` in `sfdmu/120_Asset/export.json` (die Transformation für `Description` muss **vor** der für `Name` stehen, sonst sieht sie den schon gekürzten Namen).
+**Simulation (Exit 0, 0 Fehler):** 45.331 Inserts, **0 Namen über 40 Zeichen**, längster Name 40. 9.888 Assets mit `Originalname:` in der Description: **9.449 neu befüllt, 439 an vorhandene Description angehängt**. Alle 35.443 Assets mit kurzem Namen haben unveränderte Description. Die Kürzung erzeugt keine doppelten Namen (9.888 verschiedene).
+**Bekannte Folge:** Das Ende der gekürzten Namen fehlt im Namensfeld (z. B. "... - 12min" wird "... AC Wh"), der volle Name steht in der `Description`.
+
+## Automatisierung Asset, Case, Task, Event in der EU Prod (Auswertung, 2026-12-07)
+
+Vollständige Auswertung (vom Agenten aus dem Quelltext erstellt): [technical-documentation/Case_Task_Event_Asset/Automatisierung_Auswertung.md](technical-documentation/Case_Task_Event_Asset/Automatisierung_Auswertung.md). Ein Teil der Aussagen unten wurde von mir im Quelltext nachgeprüft (markiert).
+
+**Asset:**
+- **Callout an das produktive SAP (KORRIGIERT am 2026-12-07 nach den Läufen):** Der `SC_AssetTrigger` ruft nach **jedem** Update `SC_AssetToCPI.processRequest` auf, außer der User hat das Profil `SAP Integration` oder ist AutomatedProcess ("External System Administrator" gehört nicht dazu).
+  Dort gibt es Sonderfälle (Account-Wechsel: DISMANTLETP/INSTALL, `ParentId`-Änderung: DISMANTLEEQ/INSTALL, Betriebsstunden: CHANGEHOURS). **Alle anderen Updates senden eine `CHANGEDATA`-Anfrage** (`SC_SAPTransfer.transferAsset`, `@future(callout=true)`) an das produktive SAP.
+  Die frühere Aussage in diesem Dokument, Callouts entstünden nur in den drei Sonderfällen, war falsch (ich hatte den Quelltext nur bis `parentChangeRequired` gelesen). Die Zusammenfassung des Agenten ("jedes Asset-Update löst einen Callout aus") war richtig. Der Insert löst keinen Callout aus.
+- **Aber (verifiziert):** `processRequest` fragt je Datensatz vor der Bedingung 2 bis 4 SOQL ab (Accounts und Parent-Assets). Bei Update-Chunks mit 200 Datensätzen scheitern deshalb viele Updates am Limit (`Too many SOQL queries`/Future-Limit, wie in FullCopy `Too many future calls: 51`). Unkritisch, weil die Lookups schon beim Insert stehen, aber der Update-Pass erzeugt viele Fehler.
+- **Adressfelder werden beim Insert überschrieben (verifiziert):** `beforeInsert` ruft `processAccountIdChange` auf und setzt Street, City, State, PostalCode und Country des Assets aus der Lieferadresse des Accounts. Die Adressfelder aus der Quelle (in unserer Query) gehen dabei verloren.
+- Validierung `Asset_Name_max_40_Chars` ist mit der Kürzung umgangen (siehe oben).
+- Empfehlung: Pilot mit wenigen Assets, danach prüfen, ob SAP-Aufrufe oder Apex-Jobs entstehen.
+
+**Case (Aussagen des Agenten, nicht nachgeprüft):**
+- Keine ausgehende Kundenmail im Quelltext. Die Auto-Response-Regel "Autoresponder" ist aktiv (Annahme des Agenten: bei Bulk-API-Insert nicht ausgelöst, **ungeprüft**). Keine Assignment- und Escalation-Regel für Case, keine Workflow-Regeln.
+- Intern: Der Flow `SF_Support` mailt bei Status- oder Assignee-Wechsel. Der Milestone-Prozess "de - premium" mailt bei offenen Cases (Status `New`) an `Support_DE_RoW_Management`.
+- Der Trigger vergibt automatisch ein **Entitlement**, der Milestone-Start hängt an `CreatedDate`, bei historischen Cases also sofort überfällig. Flows **kürzen den Betreff auf 40 Zeichen und überschreiben `Type` und Language**.
+- Validierung "Asset muss zum Account passen" (`Asset.AccountId <> AccountId`), kein Bypass. Rund 50 restricted Picklists.
+- **Owner nie auf die Queues `Support_DE_RoW` oder `Support_BeNeLux` setzen** (löst `routeWork` aus).
+- Empfehlung: Pilot mit 200 Cases, dabei prüfen, ob E-Mails, Entitlements oder Milestones entstehen. Nicht ohne Pilot live.
+
+**Task (Aussagen des Agenten):** Kein SMS-, RingCentral- oder Mail-Flow aktiv, nur eine interne Custom Notification, wenn der Owner eine Gruppe ist. Der Managed-Trigger `aircall.TaskTrigger` war nicht lesbar. **Event:** Ein Flow setzt nur `Location`, die Managed-Trigger `FSL.TR004_*` sind nicht lesbar. Beide unkritisch mit Vorbehalt, Pilot empfohlen.
+
+**Nicht geprüft (Agent):** Managed-Trigger (Aircall, FSL), ob der Lauf-User den SAP-Principal nutzen darf, ob SFDMU/Bulk API Auto-Response oder User-Mails auslöst, ob geschlossene Cases Milestones erzeugen, Deliverability, `SC_EmailMessageTrigger`, Limits mit echten Daten.
+
+## OrderItem 2025 (116_OrderItem_2025): Läufe vom 2026-12-07 (Studio)
+
+**Läufe (3):**
+
+| Lauf | Dauer | Inserts versucht | angelegt | Fehler |
+|---|---|---|---|---|
+| 1 | 19,5 min | 90.507 | 30.357 | 60.150 (55.594 Sperrkonflikte, 4.556 Produkt fehlt) |
+| 2 | 27,3 min | 60.150 | 33.066 | 27.084 (20.598 Sperrkonflikte, 6.486 Produkt fehlt) |
+| 3 | 24,6 min | 27.084 | 19.413 | 7.671 (alle Produkt fehlt, keine Sperrkonflikte mehr) |
+
+**Endstand Block 2025: 82.836 von 90.507** Positionen (genau die Erwartung aus der Simulation), alle USD, keine Dubletten. Die 7.671 fehlenden sind Positionen mit 593 Produkten ohne EU-Gegenstück (Produktentscheidung). Dazu kommen die 1.596 bewusst ausgelassenen negativen Mengen.
+**Geprüft (alle 82.836 gegen die Quelle):** Menge, Preis, Service-Datum, Ende-Datum, Beschreibung, Erstelldatum: 0 Abweichungen, alle Positionen haben ein Gegenstück in der Quelle. Positionen auf inaktiven Einträgen wurden wie bei 2026 ohne Aktivierung angelegt.
+**OrderItems gesamt mit Trace-ID in der EU: 156.303** (2026: 73.467, 2025: 82.836).
+**Wie bei 2026:** Die Order-Summenfelder der 2025-Orders sind jetzt ebenfalls durch DLRS überschrieben und werden am Ende mit dem letzten `100_Order`-Lauf wiederhergestellt.
+
+## Case (130_Case): Simulation und Befunde (2026-12-07, vor dem Asset-Lauf)
+
+**Reihenfolge:** Asset vor Case. Die Simulation von `130_Case` war nur ein Konfigurationstest, 8.134 Cases haben dort ein fehlendes Asset (`AssetId`), weil die Assets noch nicht in der EU sind. Case läuft erst nach Asset.
+**Simulation (Exit 0, 2:44 min, nichts geschrieben):** 42.011 Inserts, 0 Fehler. Missing Parents: `AssetId` 8.134 Cases (Asset noch nicht migriert), `Customer_Support_Agent__c` 607 Cases (4 US-User ohne EU-Gegenstück: Duston Williamson 581, Brittany Ball 12, Kristie Carter 9, Chris Escobar 5; das Feld bleibt leer), `ContactId` 1.
+
+**Config angepasst:**
+- **Ersteller-Fallback erweitert:** Die Transformation deckte nur 6 US-User ab. 17 weitere inaktive Support-User ohne EU-Gegenstück hatten **11.730 Cases** angelegt (u. a. Dustin Hayden 7.520, Brittany Ball 1.031, Chris Escobar 717, Duston Williamson 674, Bond Rouse 534, Kristie Carter 500). Die Transformation umfasst jetzt 23 User, alle `CreatedById` werden aufgelöst (Simulation: 42.011 von 42.011 auf EU-User).
+- **`Sunlync_Case_Reason__c`:** 13 Werte mit angehängten geschützten Leerzeichen sind per `ValueMapping.csv` auf den exakten EU-Wert gemappt (2.820 Cases). Die übrigen restricted Werte bleiben bis zur Entscheidung (Liste `Case_Picklist_Mapping_Entscheidung_EU_Prod.csv`, noch nichts eingetragen): `Service_Case_Escalation__c` 1.992, `Service_Case_Type__c` 825, `SL_T__c` 578, `SunLync_Software_Build__c` 45, `Service_Resolution__c` 9, `SunLync_Software_Version__c` 2. Diese rund 3.450 Cases würden beim Insert scheitern und sich später nachladen lassen.
+
+**Record Type (offen, wichtig):** Das Mapping der Record Types (US `Zendesk_Ticket_Sync`, `Accounting`, `Customer_Support`, `Service` auf `Support_General`, `Sunlync` auf `Support_SunLync`) greift laut FullCopy **nicht**: Dort haben **alle 32.427** migrierten Cases den Record Type `Support_BeNeLux` (Standard-Record-Type des Lauf-Users). In der Quelle haben 33.157 von 42.002 Cases gar keinen Record Type, der Rest verteilt sich auf fünf Typen.
+In der EU Prod ist für den Lauf-User ebenfalls `Support BeNeLux` der Standard-Record-Type (`Support General` und `Support SunLync` sind für den User nicht verfügbar). Ohne Gegenmaßnahme landen alle 42.000 Cases dort.
+Ein Record Type steuert in der EU Prod Entitlement, Milestones und Flows (Auswertung der Automatisierung). Das Ziel-Record-Type muss vor dem Lauf entschieden und im Pilot getestet werden. Voraussetzung wäre auch die Verfügbarkeit der Record Types für den Lauf-User.
+
+## Asset (120_Asset): Läufe vom 2026-12-07 (Studio, 2 Läufe)
+
+**Ergebnis:** Lauf 1 (16:29 UTC, 8,5 min): **45.331 von 45.331 Assets angelegt, Insert 0 Fehler**, 10.617 Missing Parents (Produkt). Lauf 2 (16:38 UTC, 9,6 min): keine Inserts, nur Update-Durchgänge. EU: 45.331 Assets mit Trace-ID, alle USD.
+**Alle Update-Durchgänge sind gescheitert:** Jede der 45.331 Zeilen in beiden Läufen (zusammen rund 225.000 Update-Versuche) endete mit `CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY: SC_AssetTrigger: System.LimitException: Too many future calls: 51`. Der Trigger will je Datensatz einen `@future`-Callout einreihen, bei 200er-Chunks überschreitet das das Limit von 50, die Transaktion wird zurückgerollt.
+
+**Wurde etwas an SAP gesendet? Nein (geprüft per `AsyncApexJob`):** Seit 16:20 UTC gibt es 3 Future-Jobs `SC_SAPTransfer.transferAsset`. Sie wurden von den Technikern Ralf Heidemann (zwei, 16:22 und 16:39) und Kurt Reh (16:56) ausgelöst, also vom normalen Tagesgeschäft. **Kein `transferAsset`-Job stammt von `Salesfive DevOps`** (unserem Lauf-User). Weil alle Updates zurückgerollt wurden, wurden keine Callouts eingereiht.
+**Das war Glück durch das Limit, keine Absicherung.** Ein Update-Lauf mit höchstens 50 Datensätzen je Transaktion würde echte `CHANGEDATA`-Anfragen mit US-Daten an das produktive SAP senden.
+
+**Geprüft (45.331 gegen die Quelle):** Seriennummer, Installations- und Kaufdatum, Menge, Preis, Status: 0 Abweichungen. Account und Contact bei allen gesetzt wie in der Quelle. Namen: alle 9.888 Namen über 40 Zeichen korrekt gekürzt und mit `Originalname:` in der Description. Owner sind direkt beim Insert gesetzt (Charles Lerebours 36.760, JK Admin 5.612, Lynetta Romine 1.149 ...).
+**Abweichungen:** Produkt bei 10.617 Assets nicht gesetzt (30.091 in der Quelle, 19.474 in der EU, wie vorhergesagt). Adressfelder weichen bei rund 975 Assets (2,2 %) ab (Straße 975, Stadt 946, PLZ 943, Land 946): Der Insert-Trigger überschreibt sie mit der Lieferadresse des Accounts.
+
+**Folge und Regel:**
+- **`120_Asset` nicht noch einmal laufen lassen.** Jeder Lauf besteht aus Update-Durchgängen auf allen Assets. Die Updates scheitern aktuell am Limit, würden aber bei kleinen Chunks echte SAP-Aufrufe auslösen.
+- **Das nachträgliche Setzen des Produkts bei den 10.617 Assets ist ein Update** und damit nur möglich mit einem User mit Profil `SAP Integration`, mit deaktiviertem Trigger (Org-Änderung) oder wenn der Kunde SAP-Aufrufe für diese Assets akzeptiert. Alternative: Assets löschen und nach der Produktentscheidung neu anlegen (nur Insert). Offen.
+- Für Task und Event gilt die gleiche Vorsicht: Änderungen an Assets nur über Inserts.
+
+## Case: Freigabeprüfung vor dem Lauf (2026-12-07, nach dem Asset-Lauf)
+
+**Ergebnis: Case ist noch nicht freigegeben.** Zahlen aus der Quelle (42.018 Cases):
+- **Asset/Account-Regel:** Bei **3.466 von 8.137 Cases mit Asset** passt der Account des Cases nicht zum Account des Assets. Die Regel im Ziel (`Asset.AccountId <> AccountId`, kein Bypass) lehnt diese Cases ab (FullCopy: 2.568). Option: Diese Cases ohne `AssetId` laden (Query-Filter plus zweiter Lauf mit `AssetId` leer).
+- **Record Type:** Ohne Gegenmaßnahme landen alle Cases im Standard-Record-Type des Lauf-Users, `Support_BeNeLux` (in FullCopy bei allen 32.427 so). In der Quelle haben 33.157 Cases keinen Record Type.
+- **Restricted Picklists:** Rund 3.450 Cases scheitern weiter, bis die Entscheidungsliste (`Case_Picklist_Mapping_Entscheidung_EU_Prod.csv`) ausgefüllt ist (die 2.820 Cases mit `Sunlync_Case_Reason__c` sind per Mapping gelöst).
+- **Offene Cases:** **832** Cases sind nicht geschlossen (New 437, In Process 265, On Hold 89, Escalated 41; nach Jahr: 2023: 48, 2024: 64, 2025: 167, 2026: 553). Nach der Auswertung der Automatisierung lösen offene Cases mit Status `New` interne Mails aus (Milestone-Prozess an `Support_DE_RoW_Management`), und der Entitlement-Milestone hängt am historischen `CreatedDate`.
+- **Owner:** 12.798 Cases (30 %) gehören in der Quelle Queues. `OwnerId` steht nicht in der Query. Beim späteren Nachlauf nie auf die EU-Queues `Support_DE_RoW` und `Support_BeNeLux` setzen (Routing).
+- **Flows (Aussage des Agenten):** kürzen den Betreff auf 40 Zeichen und überschreiben `Type` und Sprache.
+
+**Empfohlenes Vorgehen:** (1) Record Type und Asset/Account-Umgang entscheiden, (2) Picklist-Mapping eintragen, (3) Pilot mit 200 **geschlossenen** Cases, dabei Record Type, Betreff, Entitlement und Milestones prüfen und kontrollieren, ob Mails entstehen, (4) Gesamtlauf der geschlossenen Cases, (5) die 832 offenen Cases zuletzt und getrennt.
+
+
+## Case (130_Case): Läufe, Record Type, Nachbearbeitung (2026-12-07, Studio und Bulk-Nachläufe)
+
+**Entscheidungen (Projektverantwortlicher):** Record Type `Support_General` für alle; Cases mit Asset/Account-Abweichung werden ohne `AssetId` geladen (Liste: [Cases_ohne_Asset_wegen_Account_Abweichung.csv](Cases_ohne_Asset_wegen_Account_Abweichung.csv), 3.467 Cases, davon 3.358 geschlossen); restricted Picklists zunächst leer, später nachladen; offene Cases zuletzt.
+
+**Lauf 1 (Studio, live, gestartet 18:29, also vor der Config-Anpassung):** Studio meldete "42.025 eingefügt, 0 Fehler". Tatsächlich scheiterten laut Bulk-Job **6.531 Inserts**: Asset gehört nicht zum Account 3.108, `Service_Case_Escalation__c` 1.992, `Service_Case_Type__c` 806, `SL_T__c` 569, `SunLync_Software_Build__c` 9, `Service_Resolution__c` 9. Die Studio-Kennzahl zählt verarbeitete, nicht erfolgreiche Zeilen. Der Lauf lief ohne `IsClosed`-Filter, dadurch kamen 653 offene Cases in die EU (651 aus der US-Quelle offen). Lehre: Lauf-Ergebnis immer gegen die Org prüfen (Bulk-Job `sf data bulk results`).
+
+**Record Type:** SFDMU setzt den Record Type nicht. Getestet in Simulationen (200 Cases): `RecordType.DeveloperName` in Query/Transform (Feld wird entfernt), feste Ziel-ID per Transform (`#N/A`), ValueMapping auf `RecordTypeId` mit DeveloperName, Quell-ID, Ziel-DeveloperName und Ziel-ID (jeweils leer). Alle Cases erhielten beim Insert den Default `Support_BeNeLux`. Der Default des Migrationsusers ließ sich nicht ändern (Profil). Verfügbar ist `Support_General` nach Freigabe aller Record Types im Permission Set.
+
+**Automatisierung (Agent, [Case_Automation_RecordType_Wechsel.md](technical-documentation/Case_Task_Event_Asset/Case_Automation_RecordType_Wechsel.md)):** Der Flow `SC_Benelux_Case_Trigger` läuft nur bei `Support_BeNeLux`, kürzt den Betreff auf 40 Zeichen, überschreibt `SC_Original_Subject__c`, setzt `Language__c` (English) und `Global_Visibility__c` (false). Keine Kundenmails, Callouts, Assignment- oder Escalation-Regeln in den Szenarien. Autoresponder: beim Pilot keine `EmailMessage` entstanden (Beweis nicht möglich, kein Hinweis auf Versand). Der Wechsel BeNeLux nach General erzeugt keine Fehler.
+
+**Pilot (live, 200 zuvor fehlgeschlagene geschlossene Cases):** 200 von 200 angelegt, danach Record-Type-Update 200 von 200. Betreff bei 35 Cases gekürzt, `SC_Original_Subject__c` enthielt den vollen Text. `Language__c` und `Global_Visibility__c` gibt es in der US-Org nicht (kein Datenverlust). `Sunlync_Case_Reason__c`: NBSP entfernt (gewollt).
+
+**Lauf 2 (Studio, aktuelle Config mit Filter `IsClosed = true`) und Nachläufe:**
+- Geschlossene Cases in der EU: 41.186 von 41.189, die restlichen 3 wurden in einem Nachlauf (Filter auf die drei Ids, live) geladen, siehe unten. Damit sind alle 41.189 geschlossenen Cases in der EU.
+- Record Type: Bulk-Update (nur Trace-ID und `RecordTypeId`) für 41.637 Cases, 41.637 erfolgreich, 0 Fehler. Danach sind alle 41.837 Cases mit Trace-ID `Support_General`.
+- Betreff: 7.798 gekürzte Betreffs per Bulk-Update aus der US-Quelle wiederhergestellt (alle ein Präfix des Originals, `SC_Original_Subject__c` identisch). Danach 0 Abweichungen zur Quelle.
+- Fehlende Parents 610 (`Customer_Support_Agent__c` 603 in der Simulation, `ContactId` 1): die Felder wurden leer geladen.
+
+**Offen:**
+- Offene Cases: 188 von 839 fehlen (Stand vor dem Nachlauf der 3 geschlossenen). Die 651 vorhandenen offenen Cases hatten Flows und Milestones (Priority High bei "Kundenvorgang eskalieren"); prüfen, ob Priorität oder Daten verfälscht sind.
+- Restricted Picklists nachladen (Entscheidung zu `Case_Picklist_Mapping_Entscheidung_EU_Prod.csv` steht aus). Beim Nachladen erneut Flows und Trigger.
+- Case-Owner per Nachlauf nach der Permission-Set-Zuweisung (nie auf die Queues `Support_DE_RoW`/`Support_BeNeLux`).
+- Entitlements und Milestones auf den geladenen Cases stichprobenartig prüfen.
+
+**Nachlauf der 3 fehlenden geschlossenen Cases (Studio-Config, Filter auf die drei Ids, live):** Der erste Versuch scheiterte bei allen 3 mit `bad value for restricted picklist field: E104/#420` bzw. `E170`. Ursache: `Error_Code__c` ist in der EU ein **abhängiges** Picklist (Controlling-Feld `Service_Case_Reason__c`, gültig nur bei "Error Code"). In der US-Org stehen diese drei Cases mit `Service_Case_Reason__c` = "Other" (00013225) bzw. "Maintenance / Wear & Tear" (00014877, 00020634) und trotzdem einem Fehlercode. Die Werte selbst sind in der EU erlaubt (alle Record Types), es ist die Kombination. Dieses Feld stand nicht in meiner Liste der restricted Felder, weil ich nur fehlende Werte geprüft hatte, nicht die Abhängigkeit. Es betrifft in der ganzen Quelle nur diese 3 Cases (1.978 weitere Cases mit Fehlercode haben "Error Code" als Grund).
+Lösung: `Error_Code__c` wurde bei diesen 3 per Transform geleert. Verlorene Werte, falls später nachgetragen werden soll: `500VQ00000VTTcgYAH` (00013225) = `E104/#420`, `500VQ00000WufZJYAZ` (00014877) = `E170`, `500VQ00000dRRlgYAG` (00020634) = `E104/#420`. Danach: Insert 3 von 3, Record-Type-Update auf `Support_General` 3 von 3, Betreff unverändert (waren kürzer als 40 Zeichen). Der Transform steht nur im Nachlauf, nicht in der gespeicherten `export.json` (es gibt keine weiteren betroffenen Cases, auch nicht bei den offenen).
+
+**Prüfung der bereits geladenen offenen Cases (653 in der EU, 2026-12-07):** Alle sind `Support_General`, `Language__c` = English (vom BeNeLux-Flow beim Insert). Es gibt **keine** CaseMilestones, **keine** Entitlements und **keine** EmailMessages zu migrierten Cases. Betreff, Beschreibung, Origin, Type, Priority (Medium/High/Low wie in der Quelle) und Status stimmen mit der Quelle überein, die Priorität wurde vom Milestone-Prozess nicht verändert. Fünf Abweichungen sind Änderungen in der Quell-Org nach dem Laden (4 Cases dort inzwischen geschlossen: 00047600, 00048909, 00048911, 00048913; 00037538 von In Process auf On Hold). Von 839 offenen Cases fehlen noch 186 (nicht geladen, bewusst zuletzt).
+**Hinweis Delta:** Die US-Org wird weiter bearbeitet. Für die Cases (und alle anderen Objekte) braucht es vor dem Cut-over einen Delta-Lauf auf Basis `LastModifiedDate`; bei Cases ist zu entscheiden, ob Statusänderungen bereits geladener Cases nachgezogen werden.

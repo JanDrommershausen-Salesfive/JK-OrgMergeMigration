@@ -1,0 +1,64 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "SlaProcessId": "552Jz00000cZ7ITIA0",
+        "Name": "Entitlement DE v2",
+        "Status": "Active",
+        "c": 22912
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "SlaProcessId": "552Jz00000yolNpIAI",
+        "Name": "entitlement de and row for work orders",
+        "Status": "Active",
+        "c": 54533
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "SlaProcessId": null,
+        "Name": null,
+        "Status": "Active",
+        "c": 1
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "SlaProcessId": "552Jz00000riKJ4IAM",
+        "Name": "Entitlement DE v3",
+        "Status": "Active",
+        "c": 54391
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "SlaProcessId": "552Jz00000cQxmZIAS",
+        "Name": "Entitlement DE - Premium",
+        "Status": "Active",
+        "c": 18
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "SlaProcessId": "552Jz00000cZBtxIAG",
+        "Name": "Entitlement BeNeLux v2",
+        "Status": "Active",
+        "c": 2609
+      }
+    ],
+    "totalSize": 6,
+    "done": true
+  },
+  "warnings": []
+}

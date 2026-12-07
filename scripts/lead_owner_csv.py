@@ -39,7 +39,15 @@ def main():
     owner_map = {u['old_US_SF_ID__c'][:15]: u['Id'] for u in eu_users}
 
     # Nur Leads, die im Ziel schon existieren (z. B. fehlen konvertierte Leads); sonst wuerde der Upsert neue Leads anlegen.
-    existing = {r[a.trace_field][:15] for r in query(f'SELECT {a.trace_field} FROM {a.sobject} WHERE {a.trace_field} != null', a.target)}
+    # Seitenweise nach Id, weil die sf-CLI pro Abfrage nur 50.000 Zeilen liefert.
+    existing, last = set(), ''
+    while True:
+        where = f"AND Id > '{last}' " if last else ''
+        page = query(f'SELECT Id, {a.trace_field} FROM {a.sobject} WHERE {a.trace_field} != null {where}ORDER BY Id LIMIT 40000', a.target)
+        existing |= {r[a.trace_field][:15] for r in page}
+        if len(page) < 40000:
+            break
+        last = page[-1]['Id']
 
     # In Seiten nach Id holen, damit das 2000er-Limit der Abfrage nicht greift.
     leads, last = [], ''

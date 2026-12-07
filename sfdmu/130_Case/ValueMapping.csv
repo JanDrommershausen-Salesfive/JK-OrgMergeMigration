@@ -3,4 +3,17 @@ Case,RecordType.DeveloperName,Zendesk_Ticket_Sync,Support_General
 Case,RecordType.DeveloperName,Accounting,Support_General
 Case,RecordType.DeveloperName,Customer_Support,Support_General
 Case,RecordType.DeveloperName,Service,Support_General
-Case,RecordType.DeveloperName,Sunlync,Support_SunLync
+Case,RecordType.DeveloperName,Sunlync,Support_General
+Case,Sunlync_Case_Reason__c,T-Server – Timer Issue ,T-Server – Timer Issue
+Case,Sunlync_Case_Reason__c,Back Office – Configuration  ,Back Office – Configuration
+Case,Sunlync_Case_Reason__c,EFT – Questions and Issue ,EFT – Questions and Issue
+Case,Sunlync_Case_Reason__c,Back Office – Packages/Memberships Questions ,Back Office – Packages/Memberships Questions
+Case,Sunlync_Case_Reason__c,Desktop – Issues ,Desktop – Issues
+Case,Sunlync_Case_Reason__c,POS – Issue Processing a Sale ,POS – Issue Processing a Sale
+Case,Sunlync_Case_Reason__c,POS – Issue Connecting to Database  ,POS – Issue Connecting to Database
+Case,Sunlync_Case_Reason__c,Customers – Issue with a Specific Account  ,Customers – Issue with a Specific Account
+Case,Sunlync_Case_Reason__c,POS – Hardware Issue  ,POS – Hardware Issue
+Case,Sunlync_Case_Reason__c,POS – Receipt and Document Issue  ,POS – Receipt and Document Issue
+Case,Sunlync_Case_Reason__c,Back Office – Email & Texting  ,Back Office – Email & Texting
+Case,Sunlync_Case_Reason__c,Offline Utility – Issues  ,Offline Utility – Issues
+Case,Sunlync_Case_Reason__c,Appointments – Issue  ,Appointments – Issue

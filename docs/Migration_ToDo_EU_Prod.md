@@ -1,6 +1,6 @@
 # Migration To-Do: US → JK EU Prod
 
-Stand: 2026-12-06. Ziel `JK EU Prod`, Quelle `us-prod`. Befunde und Details zu den einzelnen Objekten stehen in
+Stand: 2026-12-07. Ziel `JK EU Prod`, Quelle `us-prod`. Befunde und Details zu den einzelnen Objekten stehen in
 [Migration_Ergebnisse_und_offene_Punkte_EU_Prod.md](Migration_Ergebnisse_und_offene_Punkte_EU_Prod.md).
 (Nicht zu verwechseln mit dem Studio-Feature in [Feature_Migration_ToDo.md](Feature_Migration_ToDo.md).)
 
@@ -16,22 +16,28 @@ Legende: ✅ erledigt · 🟡 teilweise · ➡ **hier sind wir** · ⬜ offen ·
 | 2 | 015_Lead | Lead | 4.471 | 3.397 | 🟡 | Owner gesetzt, `Industry` bereinigt. Offen: 1.073 konvertierte Leads, Dubletten (siehe unten) |
 | 3 | 020_Contact | Contact | 11.260 | 11.260 | ✅ | von Elnazar angelegt |
 | 4 | 030_Product2 | Product2 | 6.284 | 4.070 (zugeordnet) | 🟡 | **030 nicht laufen lassen** (würde SAP-Stammdaten überschreiben, Validierung blockiert). 4.070 US-Produkte sind über die Trace-ID auf bestehende EU-USD-Produkte gemappt. 2.213 US-Produkte sind nicht zugeordnet, Entscheidung offen (siehe unten) |
-| 5 | 040_Pricebook2 | Pricebook2 | 24 | 1 (Standard) | ⬜ | **vor 060**. Legt die 24 nicht-Standard-Pricebooks der US-Org zusätzlich zu den 15 EU-Pricebooks an. Das EU-Standard-Pricebook trägt bereits die US-Trace-ID |
+| 5 | 040_Pricebook2 | Pricebook2 | 24 | 24 (+ Standard) | ✅ | Live-Lauf 2026-12-06, 24 Pricebooks angelegt, 0 Fehler. Das EU-Standard-Pricebook trägt die US-Trace-ID. NASH-Pricebook wieder deaktiviert |
 | 6 | 050_PricebookEntry | PricebookEntry | 27.453 | 24.016 | 🟡 | zwei Läufe, 0 Fehler außer **2.599 Einträge ohne Produkt** (1.592 Produkte, Produktentscheidung). Standard-Einträge per Trace-ID zugeordnet (2.880) und aus dem Upsert herausgenommen. Nach Produktentscheidung erneut laufen lassen |
-| 7 | 060_Opportunity | Opportunity | 8.282 | 8.282 | ➡ | Live-Lauf 2026-12-07 ohne Fehler, geprüft. **Zweiter Lauf jetzt möglich** (`SyncedQuoteId`, 926 Opps), alle Quotes und Positionen existieren |
+| 7 | 060_Opportunity | Opportunity | 8.282 | 8.282 | ✅ | 3 Läufe, abgeschlossen. `SyncedQuoteId` bei 705 von 926, die übrigen 221 bewusst ohne Verknüpfung (40 inaktive Produkte, Aktivierung nicht anfragbar). Positionen, Beträge und Quote-Summen unverändert. NASH-Pricebook wieder deaktiviert |
 | 8 | 070_OpportunityLineItem | OpportunityLineItem | 3.137 | 3.137 | ✅ | 3 Läufe, vollständig. Beträge der Opportunities und Positionsfelder stimmen mit der Quelle überein. Die 108 dafür aktivierten Pricebook-Einträge am Ende wieder deaktivieren |
 | 9 | 080_Quote | Quote | 1.513 | 1.513 | 🟡 | 3 Läufe, vollständig und geprüft. Owner-Nachlauf: 219 gesetzt (Fallback), **1.294 offen** (die 9 Sales-User haben keinen Quote-Lesezugriff, `TRANSFER_REQUIRES_READ`) |
 | 10 | 090_QuoteLineItem | QuoteLineItem | 3.450 | 3.450 | ✅ | Ein Lauf, 0 Fehler. Felder je Position und Quote-Summen stimmen mit der Quelle überein |
-| 11 | 100_Order | Order | 148.057 | 0 | ⬜ | |
-| 12 | 111–117_OrderItem_2020–2026 | OrderItem | 550.648 (gesamt) | 0 | ⬜ | nach 100. `110_OrderItem` lief laut Lauf-Historie nur im Test (0 Inserts), die Jahresordner sind die eigentlichen Läufe |
-| 13 | 120_Asset | Asset | 45.331 | 0 | ⬜ | |
-| 14 | 130_Case | Case | 41.988 | 0 | ⬜ | Trace-Feld `CaseCrossOrgTraceID__c` ist vorhanden. `OwnerId` wird in der Config nicht migriert |
+| 11 | 100_Order | Order | 148.057 | 148.057 | ✅ | Live-Lauf 2026-12-07 ohne Insert-Fehler, alle Felder verglichen (0 Abweichungen). **Owner-Nachlauf erst nach Zuweisung der Permission Sets** (Entscheidung 2026-12-07, siehe Querschnitt). Orders nie aktivieren (SAP-Versand beim Statuswechsel) |
+| 12 | 111–117_OrderItem_2020–2026 | OrderItem | 550.648 (gesamt) | 156.303 | 🟡 | **117 (2026) und 116 (2025) abgeschlossen** (73.467 und 82.836, je 3 Läufe). Offen: 111 bis 115 (2020 bis 2024, später). Negative Mengen (11.957) ausgelassen, Positionen ohne Produkt fehlen dauerhaft (2026: 3.716, 2025: 7.671) |
+| 13 | 120_Asset | Asset | 45.331 | 45.331 | 🟡 | 2 Läufe, alle 45.331 angelegt, Felder und Namen geprüft. **Nicht wiederholen:** Update-Durchgänge scheitern am Future-Limit des `SC_AssetTrigger`, bei kleinen Chunks würden sie `CHANGEDATA` ans produktive SAP senden (geprüft: bisher kein Aufruf von uns). Offen: 10.617 Assets ohne Produkt (nur per Update mit SAP-Integration-User oder Löschen und Neuanlegen), Adressen bei 975 durch den Insert-Trigger ersetzt |
+| 14 | 130_Case | Case | 42.018 | 41.840 | 🟡 | Alle 41.189 geschlossenen Cases geladen (die letzten 3 per Nachlauf, `Error_Code__c` leer wegen abhängigem Picklist), alle `Support_General`, Betreffs wiederhergestellt. **Offen:** 188 offene Cases (651 bereits aus Lauf 1 ohne Filter), restricted Picklists nachladen, Owner-Nachlauf, 3.467 Cases ohne Asset (Liste), 610 fehlende Parents. Details im Ergebnisdokument |
 | 15 | 140_Task | Task | 49.091 | – | ⛔ | Feld `ActivityCrossOrgTraceID__c` fehlt im Ziel |
 | 16 | 150_Event | Event | 49 | – | ⛔ | Feld `ActivityCrossOrgTraceID__c` fehlt im Ziel |
 | 17 | 160_ContentVersion | ContentVersion | 1.117 | – | ➖ | nicht im Arbeitsauftrag |
 
 ## Nachläufe und querschnittliche Punkte (nicht vergessen)
 
+- [ ] **Am Ende `100_Order` erneut laufen lassen** (nach allen OrderItem-Blöcken): Das Laden der Positionen setzt vier Summenfelder der Order auf 0 (`Sales_Order_Amount__c`, `Effective_Total_Cost__c`, `Order_Level_Discount__c`, `Total_of_Discountable_Item__c`, bei 18.930 der 2026-Orders). Das Order-Update stellt die Quellwerte wieder her. Danach erneut gegen die Quelle vergleichen.
+
+- [ ] **Owner-Nachläufe nach Zuweisung der Permission Sets:** Order (148.057, 55 % der neuen Owner ohne Order-Lesezugriff, Stand 2026-12-07) und Quote (1.294 offen, Owner ohne Quote-Lesezugriff). Quote braucht dafür zusätzlich `enableQuotesWithoutOppEnabled` kurz aktiv. Vor dem Lauf Lesezugriff je Owner prüfen und die CSVs neu erzeugen.
+
+- [x] **NASH-Pricebook** war kurz aktiv (Grund: 060 `SyncedQuoteId`) und wurde am 2026-12-07 wieder deaktiviert: [Pricebooks_temporaer_aktivieren_EU_Prod.csv](Pricebooks_temporaer_aktivieren_EU_Prod.csv).
+- [x] **221 Opportunities ohne `SyncedQuoteId`** (40 inaktive Produkte, `B2B_Active`): Die Aktivierung wird nicht angefragt (Entscheidung 2026-12-07), die Opportunities bleiben bewusst ohne Verknüpfung. Quotes und Positionen sind vollständig migriert.
 - [ ] **Temporär aktivierte Pricebook-Einträge am Ende wieder deaktivieren:** Liste und Stand in [Preiseintraege_temporaer_aktivieren_EU_Prod.csv](Preiseintraege_temporaer_aktivieren_EU_Prod.csv) (1.290 Einträge, `Aktiviert_am`/`Deaktiviert_am` pflegen). Aktuell 116 aktiviert (OLI inklusive 3 SAP-Standard-Einträge, QLI 8). Vor 090 (QLI, 99 Einträge) und 100/11x (OrderItem, 1.187) jeweils aktivieren. Vorsicht: Ein erneuter 050-Lauf setzt `IsActive` zurück.
 - [x] **3 SAP-Standard-Einträge** aktiviert (in der CSV vermerkt, am Ende deaktivieren). [x] Dritter 070-Lauf für die 5 Positionen erledigt.
 - [x] **Währung:** Lauf-User `salesfive.devops@jk-group.net` steht auf USD (war EUR). Die 3.397 migrierten Leads wurden von EUR auf USD korrigiert. Nach jedem Lauf je Objekt die Währung nachzählen.

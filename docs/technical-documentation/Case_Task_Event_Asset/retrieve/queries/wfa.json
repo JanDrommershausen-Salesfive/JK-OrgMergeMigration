@@ -1,0 +1,25 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "WorkflowAlert",
+          "url": "/services/data/v68.0/tooling/sobjects/WorkflowAlert/01WJz000003HOCIMA4"
+        },
+        "Id": "01WJz000003HOCIMA4",
+        "DeveloperName": "Send_Escalation_Email",
+        "EntityDefinition": {
+          "attributes": {
+            "type": "EntityDefinition",
+            "url": "/services/data/v68.0/tooling/sobjects/EntityDefinition/Case"
+          },
+          "QualifiedApiName": "Case"
+        }
+      }
+    ],
+    "totalSize": 1,
+    "done": true
+  },
+  "warnings": []
+}

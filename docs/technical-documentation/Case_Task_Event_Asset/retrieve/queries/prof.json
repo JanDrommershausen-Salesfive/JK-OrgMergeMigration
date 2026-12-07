@@ -1,0 +1,52 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "Profile",
+          "url": "/services/data/v68.0/sobjects/Profile/00e7Q000000RlXwQAK"
+        },
+        "Name": "Minimum Access - API Only Integrations"
+      },
+      {
+        "attributes": {
+          "type": "Profile",
+          "url": "/services/data/v68.0/sobjects/Profile/00e7Q000000RlXyQAK"
+        },
+        "Name": "Analytics Cloud Integration User"
+      },
+      {
+        "attributes": {
+          "type": "Profile",
+          "url": "/services/data/v68.0/sobjects/Profile/00e7Q000000RldhQAC"
+        },
+        "Name": "SAP Integration"
+      },
+      {
+        "attributes": {
+          "type": "Profile",
+          "url": "/services/data/v68.0/sobjects/Profile/00e7Q000000mgviQAA"
+        },
+        "Name": "SalesforceIQ Integration User"
+      },
+      {
+        "attributes": {
+          "type": "Profile",
+          "url": "/services/data/v68.0/sobjects/Profile/00e7Q000000mgvjQAA"
+        },
+        "Name": "Sales Insights Integration User"
+      },
+      {
+        "attributes": {
+          "type": "Profile",
+          "url": "/services/data/v68.0/sobjects/Profile/00eJz000009IEfFIAW"
+        },
+        "Name": "Anypoint Integration"
+      }
+    ],
+    "totalSize": 6,
+    "done": true
+  },
+  "warnings": []
+}

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EntitlementProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <SObjectType>Case</SObjectType>
+    <active>true</active>
+    <businessHours>JK DE &amp; RoW</businessHours>
+    <description>Führt den standardmäßigen SLA-Prozess für den Kundenvorgang aus.
+v3 updates: JKHYP-65</description>
+    <entryStartDateField>Case.CreatedDate</entryStartDateField>
+    <exitCriteriaFilterItems>
+        <field>Case.Last_Milestone_Achieved__c</field>
+        <operation>equals</operation>
+        <value>true</value>
+    </exitCriteriaFilterItems>
+    <milestones>
+        <businessHours>JK DE &amp; RoW</businessHours>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCompletionCriteria>
+            <criteriaObjectName>Entitlement_BeNeLux_v3_Milestone_Validation_Erste_Antwort_an_den_Kunden</criteriaObjectName>
+            <criteriaObjectType>Flow</criteriaObjectType>
+        </milestoneCompletionCriteria>
+        <milestoneName>Erste Antwort an den Kunden</milestoneName>
+        <minutesToComplete>240</minutesToComplete>
+        <useCriteriaStartTime>false</useCriteriaStartTime>
+    </milestones>
+    <milestones>
+        <businessHours>JK DE &amp; RoW</businessHours>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCompletionCriteria>
+            <criteriaObjectName>Entitlement_BeNeLux_v3_Milestone_Validation_Kundenvorgang_eskalieren</criteriaObjectName>
+            <criteriaObjectType>Flow</criteriaObjectType>
+        </milestoneCompletionCriteria>
+        <milestoneCriteriaFilterItems>
+            <field>Case.Status</field>
+            <operation>equals</operation>
+            <value>New</value>
+        </milestoneCriteriaFilterItems>
+        <milestoneName>Kundenvorgang eskalieren</milestoneName>
+        <minutesToComplete>360</minutesToComplete>
+        <timeTriggers>
+            <actions>
+                <name>ChangePriorityToHigh</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>-1</timeLength>
+            <workflowTimeTriggerUnit>Minutes</workflowTimeTriggerUnit>
+        </timeTriggers>
+        <useCriteriaStartTime>true</useCriteriaStartTime>
+    </milestones>
+    <milestones>
+        <businessHours>JK DE &amp; RoW</businessHours>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCompletionCriteria>
+            <criteriaObjectName>Entitlement_BeNeLux_v3_Milestone_Validation_Kundenvorgang_schliessen</criteriaObjectName>
+            <criteriaObjectType>Flow</criteriaObjectType>
+        </milestoneCompletionCriteria>
+        <milestoneName>Kundenvorgang schließen</milestoneName>
+        <minutesToComplete>480</minutesToComplete>
+        <useCriteriaStartTime>true</useCriteriaStartTime>
+    </milestones>
+</EntitlementProcess>

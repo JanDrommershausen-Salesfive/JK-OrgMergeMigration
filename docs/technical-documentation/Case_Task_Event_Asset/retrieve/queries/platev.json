@@ -1,0 +1,4000 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OrderShare"
+        },
+        "QualifiedApiName": "OrderShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContractContactRole"
+        },
+        "QualifiedApiName": "ContractContactRole"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OpportunityStage"
+        },
+        "QualifiedApiName": "OpportunityStage"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PartnerRole"
+        },
+        "QualifiedApiName": "PartnerRole"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/RecordType"
+        },
+        "QualifiedApiName": "RecordType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MailmergeTemplate"
+        },
+        "QualifiedApiName": "MailmergeTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/EmailTemplate"
+        },
+        "QualifiedApiName": "EmailTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/BrandTemplate"
+        },
+        "QualifiedApiName": "BrandTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/Name"
+        },
+        "QualifiedApiName": "Name"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/Vote"
+        },
+        "QualifiedApiName": "Vote"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CampaignShare"
+        },
+        "QualifiedApiName": "CampaignShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AccountShare"
+        },
+        "QualifiedApiName": "AccountShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContactShare"
+        },
+        "QualifiedApiName": "ContactShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/LeadShare"
+        },
+        "QualifiedApiName": "LeadShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OpportunityShare"
+        },
+        "QualifiedApiName": "OpportunityShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OpportunityContactRole"
+        },
+        "QualifiedApiName": "OpportunityContactRole"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AssetShare"
+        },
+        "QualifiedApiName": "AssetShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/Case"
+        },
+        "QualifiedApiName": "Case"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CaseShare"
+        },
+        "QualifiedApiName": "CaseShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CaseTeamTemplate"
+        },
+        "QualifiedApiName": "CaseTeamTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CaseTeamRole"
+        },
+        "QualifiedApiName": "CaseTeamRole"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CaseContactRole"
+        },
+        "QualifiedApiName": "CaseContactRole"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CaseArticle"
+        },
+        "QualifiedApiName": "CaseArticle"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/EntitlementTemplate"
+        },
+        "QualifiedApiName": "EntitlementTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductEntitlementTemplate"
+        },
+        "QualifiedApiName": "ProductEntitlementTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MilestoneType"
+        },
+        "QualifiedApiName": "MilestoneType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CaseMilestone"
+        },
+        "QualifiedApiName": "CaseMilestone"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContentWorkspace"
+        },
+        "QualifiedApiName": "ContentWorkspace"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/Note"
+        },
+        "QualifiedApiName": "Note"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FeedTrackedChange"
+        },
+        "QualifiedApiName": "FeedTrackedChange"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FeedLike"
+        },
+        "QualifiedApiName": "FeedLike"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FeedPollChoice"
+        },
+        "QualifiedApiName": "FeedPollChoice"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FeedPollVote"
+        },
+        "QualifiedApiName": "FeedPollVote"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CurrencyType"
+        },
+        "QualifiedApiName": "CurrencyType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DatedConversionRate"
+        },
+        "QualifiedApiName": "DatedConversionRate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CustomReportType"
+        },
+        "QualifiedApiName": "CustomReportType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AssignmentRule"
+        },
+        "QualifiedApiName": "AssignmentRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProcessNode"
+        },
+        "QualifiedApiName": "ProcessNode"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProcessInstance"
+        },
+        "QualifiedApiName": "ProcessInstance"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserRole"
+        },
+        "QualifiedApiName": "UserRole"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ApexPage"
+        },
+        "QualifiedApiName": "ApexPage"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/StaticResource"
+        },
+        "QualifiedApiName": "StaticResource"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserLicense"
+        },
+        "QualifiedApiName": "UserLicense"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PackageLicense"
+        },
+        "QualifiedApiName": "PackageLicense"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserPackageLicense"
+        },
+        "QualifiedApiName": "UserPackageLicense"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/Profile"
+        },
+        "QualifiedApiName": "Profile"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CategoryNode"
+        },
+        "QualifiedApiName": "CategoryNode"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/Site"
+        },
+        "QualifiedApiName": "Site"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DomainSite"
+        },
+        "QualifiedApiName": "DomainSite"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserShare"
+        },
+        "QualifiedApiName": "UserShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserPreference"
+        },
+        "QualifiedApiName": "UserPreference"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContentNote"
+        },
+        "QualifiedApiName": "ContentNote"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AttachedContentNote"
+        },
+        "QualifiedApiName": "AttachedContentNote"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/EmailMessage"
+        },
+        "QualifiedApiName": "EmailMessage"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PermissionSetLicense"
+        },
+        "QualifiedApiName": "PermissionSetLicense"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/VoiceCallShare"
+        },
+        "QualifiedApiName": "VoiceCallShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/IndividualShare"
+        },
+        "QualifiedApiName": "IndividualShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OrderItemType"
+        },
+        "QualifiedApiName": "OrderItemType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/EngagementAttendee"
+        },
+        "QualifiedApiName": "EngagementAttendee"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/EngagementInteractionShare"
+        },
+        "QualifiedApiName": "EngagementInteractionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/EventLogFile"
+        },
+        "QualifiedApiName": "EventLogFile"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/EntityParticle"
+        },
+        "QualifiedApiName": "EntityParticle"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataType"
+        },
+        "QualifiedApiName": "DataType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SearchPromotionRule"
+        },
+        "QualifiedApiName": "SearchPromotionRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AccountContactRole"
+        },
+        "QualifiedApiName": "AccountContactRole"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ForecastingType"
+        },
+        "QualifiedApiName": "ForecastingType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ForecastingShare"
+        },
+        "QualifiedApiName": "ForecastingShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ForecastingUserPreference"
+        },
+        "QualifiedApiName": "ForecastingUserPreference"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/Quote"
+        },
+        "QualifiedApiName": "Quote"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/QuoteShare"
+        },
+        "QualifiedApiName": "QuoteShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MacroShare"
+        },
+        "QualifiedApiName": "MacroShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkOrderShare"
+        },
+        "QualifiedApiName": "WorkOrderShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ServiceAppointmentShare"
+        },
+        "QualifiedApiName": "ServiceAppointmentShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkType"
+        },
+        "QualifiedApiName": "WorkType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkTypeShare"
+        },
+        "QualifiedApiName": "WorkTypeShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ServiceResource"
+        },
+        "QualifiedApiName": "ServiceResource"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ServiceResourceShare"
+        },
+        "QualifiedApiName": "ServiceResourceShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ServiceTerritoryShare"
+        },
+        "QualifiedApiName": "ServiceTerritoryShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AssignedResource"
+        },
+        "QualifiedApiName": "AssignedResource"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OperatingHoursShare"
+        },
+        "QualifiedApiName": "OperatingHoursShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ResourceAbsence"
+        },
+        "QualifiedApiName": "ResourceAbsence"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ResourcePreference"
+        },
+        "QualifiedApiName": "ResourcePreference"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductItemShare"
+        },
+        "QualifiedApiName": "ProductItemShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DigitalSignature"
+        },
+        "QualifiedApiName": "DigitalSignature"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/EntityMilestone"
+        },
+        "QualifiedApiName": "EntityMilestone"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ServiceContractShare"
+        },
+        "QualifiedApiName": "ServiceContractShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/LinkedArticle"
+        },
+        "QualifiedApiName": "LinkedArticle"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/StreamingChannelShare"
+        },
+        "QualifiedApiName": "StreamingChannelShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MobilePushServiceDevice"
+        },
+        "QualifiedApiName": "MobilePushServiceDevice"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActionLinkGroupTemplate"
+        },
+        "QualifiedApiName": "ActionLinkGroupTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActionLinkTemplate"
+        },
+        "QualifiedApiName": "ActionLinkTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/LocationShare"
+        },
+        "QualifiedApiName": "LocationShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProcessInstanceNode"
+        },
+        "QualifiedApiName": "ProcessInstanceNode"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ApexTestSuite"
+        },
+        "QualifiedApiName": "ApexTestSuite"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/GrantedByLicense"
+        },
+        "QualifiedApiName": "GrantedByLicense"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CalendarViewShare"
+        },
+        "QualifiedApiName": "CalendarViewShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FlowInterviewShare"
+        },
+        "QualifiedApiName": "FlowInterviewShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/LiveChatTranscriptShare"
+        },
+        "QualifiedApiName": "LiveChatTranscriptShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/QuickTextShare"
+        },
+        "QualifiedApiName": "QuickTextShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/LiveAgentSessionShare"
+        },
+        "QualifiedApiName": "LiveAgentSessionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/LiveChatSensitiveDataRule"
+        },
+        "QualifiedApiName": "LiveChatSensitiveDataRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserServicePresence"
+        },
+        "QualifiedApiName": "UserServicePresence"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserServicePresenceShare"
+        },
+        "QualifiedApiName": "UserServicePresenceShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AgentWorkShare"
+        },
+        "QualifiedApiName": "AgentWorkShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PendingServiceRoutingShare"
+        },
+        "QualifiedApiName": "PendingServiceRoutingShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PresenceUserConfigProfile"
+        },
+        "QualifiedApiName": "PresenceUserConfigProfile"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/NetworkPageOverride"
+        },
+        "QualifiedApiName": "NetworkPageOverride"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ReputationPointsRule"
+        },
+        "QualifiedApiName": "ReputationPointsRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AuraDefinitionBundle"
+        },
+        "QualifiedApiName": "AuraDefinitionBundle"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CspTrustedSite"
+        },
+        "QualifiedApiName": "CspTrustedSite"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserAppMenuCustomizationShare"
+        },
+        "QualifiedApiName": "UserAppMenuCustomizationShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserProvisioningRequestShare"
+        },
+        "QualifiedApiName": "UserProvisioningRequestShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/EmailCapture"
+        },
+        "QualifiedApiName": "EmailCapture"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserCustomBadge"
+        },
+        "QualifiedApiName": "UserCustomBadge"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CustomNotificationType"
+        },
+        "QualifiedApiName": "CustomNotificationType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ListViewChartInstance"
+        },
+        "QualifiedApiName": "ListViewChartInstance"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ExternalEventMappingShare"
+        },
+        "QualifiedApiName": "ExternalEventMappingShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/TodayGoalShare"
+        },
+        "QualifiedApiName": "TodayGoalShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DuplicateRule"
+        },
+        "QualifiedApiName": "DuplicateRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MatchingRule"
+        },
+        "QualifiedApiName": "MatchingRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ExternalDataSource"
+        },
+        "QualifiedApiName": "ExternalDataSource"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActionPlanShare"
+        },
+        "QualifiedApiName": "ActionPlanShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PlatformCachePartitionType"
+        },
+        "QualifiedApiName": "PlatformCachePartitionType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SecurityCustomBaseline"
+        },
+        "QualifiedApiName": "SecurityCustomBaseline"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UiFormulaRule"
+        },
+        "QualifiedApiName": "UiFormulaRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MaintenancePlanShare"
+        },
+        "QualifiedApiName": "MaintenancePlanShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ScratchOrgInfoShare"
+        },
+        "QualifiedApiName": "ScratchOrgInfoShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductRequestShare"
+        },
+        "QualifiedApiName": "ProductRequestShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductTransferShare"
+        },
+        "QualifiedApiName": "ProductTransferShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActiveScratchOrgShare"
+        },
+        "QualifiedApiName": "ActiveScratchOrgShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ShipmentShare"
+        },
+        "QualifiedApiName": "ShipmentShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/TimeSheetShare"
+        },
+        "QualifiedApiName": "TimeSheetShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MessagingEndUserShare"
+        },
+        "QualifiedApiName": "MessagingEndUserShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/Audience"
+        },
+        "QualifiedApiName": "Audience"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OmniSupervisorConfigProfile"
+        },
+        "QualifiedApiName": "OmniSupervisorConfigProfile"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ServiceCrewShare"
+        },
+        "QualifiedApiName": "ServiceCrewShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ListEmailShare"
+        },
+        "QualifiedApiName": "ListEmailShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ListEmailRecipientSource"
+        },
+        "QualifiedApiName": "ListEmailRecipientSource"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MessagingSessionShare"
+        },
+        "QualifiedApiName": "MessagingSessionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActionPlanTemplate"
+        },
+        "QualifiedApiName": "ActionPlanTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActionPlanTemplateShare"
+        },
+        "QualifiedApiName": "ActionPlanTemplateShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActionPlanTemplateItemValue"
+        },
+        "QualifiedApiName": "ActionPlanTemplateItemValue"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ReturnOrderShare"
+        },
+        "QualifiedApiName": "ReturnOrderShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MlIntentUtterance"
+        },
+        "QualifiedApiName": "MlIntentUtterance"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/LightningExperienceTheme"
+        },
+        "QualifiedApiName": "LightningExperienceTheme"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AccountBrandShare"
+        },
+        "QualifiedApiName": "AccountBrandShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContactRequestShare"
+        },
+        "QualifiedApiName": "ContactRequestShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContactPointEmailShare"
+        },
+        "QualifiedApiName": "ContactPointEmailShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContactPointPhone"
+        },
+        "QualifiedApiName": "ContactPointPhone"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContactPointPhoneShare"
+        },
+        "QualifiedApiName": "ContactPointPhoneShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserEmailPreferredPersonShare"
+        },
+        "QualifiedApiName": "UserEmailPreferredPersonShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AIInsightValue"
+        },
+        "QualifiedApiName": "AIInsightValue"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OrderDeliveryMethodShare"
+        },
+        "QualifiedApiName": "OrderDeliveryMethodShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ServiceAppointmentCapacityUsage"
+        },
+        "QualifiedApiName": "ServiceAppointmentCapacityUsage"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkTypeGroupShare"
+        },
+        "QualifiedApiName": "WorkTypeGroupShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContactPointAddressShare"
+        },
+        "QualifiedApiName": "ContactPointAddressShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContactPointConsentShare"
+        },
+        "QualifiedApiName": "ContactPointConsentShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContactPointTypeConsentShare"
+        },
+        "QualifiedApiName": "ContactPointTypeConsentShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataUseLegalBasisShare"
+        },
+        "QualifiedApiName": "DataUseLegalBasisShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataUsePurpose"
+        },
+        "QualifiedApiName": "DataUsePurpose"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataUsePurposeShare"
+        },
+        "QualifiedApiName": "DataUsePurposeShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/Image"
+        },
+        "QualifiedApiName": "Image"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ImageShare"
+        },
+        "QualifiedApiName": "ImageShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ManagedContentSpace"
+        },
+        "QualifiedApiName": "ManagedContentSpace"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OrderSummaryShare"
+        },
+        "QualifiedApiName": "OrderSummaryShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductCatalogShare"
+        },
+        "QualifiedApiName": "ProductCatalogShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SalesStore"
+        },
+        "QualifiedApiName": "SalesStore"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WebStore"
+        },
+        "QualifiedApiName": "WebStore"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WebStoreShare"
+        },
+        "QualifiedApiName": "WebStoreShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AuthorizationFormShare"
+        },
+        "QualifiedApiName": "AuthorizationFormShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AuthorizationFormConsentShare"
+        },
+        "QualifiedApiName": "AuthorizationFormConsentShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AuthorizationFormDataUse"
+        },
+        "QualifiedApiName": "AuthorizationFormDataUse"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AuthorizationFormDataUseShare"
+        },
+        "QualifiedApiName": "AuthorizationFormDataUseShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/BuyerAccountShare"
+        },
+        "QualifiedApiName": "BuyerAccountShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/BuyerGroupShare"
+        },
+        "QualifiedApiName": "BuyerGroupShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/BuyerGroupMemberShare"
+        },
+        "QualifiedApiName": "BuyerGroupMemberShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CommerceEntitlementPolicyShare"
+        },
+        "QualifiedApiName": "CommerceEntitlementPolicyShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FulfillmentOrderShare"
+        },
+        "QualifiedApiName": "FulfillmentOrderShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/Invoice"
+        },
+        "QualifiedApiName": "Invoice"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/InvoiceShare"
+        },
+        "QualifiedApiName": "InvoiceShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/InvoiceLine"
+        },
+        "QualifiedApiName": "InvoiceLine"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MacroUsage"
+        },
+        "QualifiedApiName": "MacroUsage"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MacroUsageShare"
+        },
+        "QualifiedApiName": "MacroUsageShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OauthCustomScope"
+        },
+        "QualifiedApiName": "OauthCustomScope"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OrderPaymentSummaryShare"
+        },
+        "QualifiedApiName": "OrderPaymentSummaryShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PaymentLineInvoice"
+        },
+        "QualifiedApiName": "PaymentLineInvoice"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PriceAdjustmentSchedule"
+        },
+        "QualifiedApiName": "PriceAdjustmentSchedule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PriceAdjustmentScheduleShare"
+        },
+        "QualifiedApiName": "PriceAdjustmentScheduleShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PromotionShare"
+        },
+        "QualifiedApiName": "PromotionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PromptActionShare"
+        },
+        "QualifiedApiName": "PromptActionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/QuickTextUsage"
+        },
+        "QualifiedApiName": "QuickTextUsage"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/QuickTextUsageShare"
+        },
+        "QualifiedApiName": "QuickTextUsageShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SalesChannelShare"
+        },
+        "QualifiedApiName": "SalesChannelShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ShiftShare"
+        },
+        "QualifiedApiName": "ShiftShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WebCartShare"
+        },
+        "QualifiedApiName": "WebCartShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CreditMemoShare"
+        },
+        "QualifiedApiName": "CreditMemoShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CreditMemoLine"
+        },
+        "QualifiedApiName": "CreditMemoLine"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ElectronicMediaGroupShare"
+        },
+        "QualifiedApiName": "ElectronicMediaGroupShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ElectronicMediaUse"
+        },
+        "QualifiedApiName": "ElectronicMediaUse"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/JobProfile"
+        },
+        "QualifiedApiName": "JobProfile"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/JobProfileShare"
+        },
+        "QualifiedApiName": "JobProfileShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OrderItemSummaryChange"
+        },
+        "QualifiedApiName": "OrderItemSummaryChange"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CommSubscriptionShare"
+        },
+        "QualifiedApiName": "CommSubscriptionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CommSubscriptionChannelType"
+        },
+        "QualifiedApiName": "CommSubscriptionChannelType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CommSubscriptionChannelTypeShare"
+        },
+        "QualifiedApiName": "CommSubscriptionChannelTypeShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CommSubscriptionConsentShare"
+        },
+        "QualifiedApiName": "CommSubscriptionConsentShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DelegatedAccountShare"
+        },
+        "QualifiedApiName": "DelegatedAccountShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/EngagementChannelType"
+        },
+        "QualifiedApiName": "EngagementChannelType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/EngagementChannelTypeShare"
+        },
+        "QualifiedApiName": "EngagementChannelTypeShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FlowInterviewLogShare"
+        },
+        "QualifiedApiName": "FlowInterviewLogShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FormulaFunctionAllowedType"
+        },
+        "QualifiedApiName": "FormulaFunctionAllowedType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/LegalEntityShare"
+        },
+        "QualifiedApiName": "LegalEntityShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PartyConsentShare"
+        },
+        "QualifiedApiName": "PartyConsentShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/RegisteredExternalService"
+        },
+        "QualifiedApiName": "RegisteredExternalService"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/StoreIntegratedService"
+        },
+        "QualifiedApiName": "StoreIntegratedService"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WishlistShare"
+        },
+        "QualifiedApiName": "WishlistShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActivationTargetShare"
+        },
+        "QualifiedApiName": "ActivationTargetShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActivationTrgtIntOrgAccessShare"
+        },
+        "QualifiedApiName": "ActivationTrgtIntOrgAccessShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/BatchDataSource"
+        },
+        "QualifiedApiName": "BatchDataSource"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/BatchJobShare"
+        },
+        "QualifiedApiName": "BatchJobShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/BriefcaseRule"
+        },
+        "QualifiedApiName": "BriefcaseRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DecisionTable"
+        },
+        "QualifiedApiName": "DecisionTable"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/Expense"
+        },
+        "QualifiedApiName": "Expense"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ExpenseShare"
+        },
+        "QualifiedApiName": "ExpenseShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ForecastingTypeSource"
+        },
+        "QualifiedApiName": "ForecastingTypeSource"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/LocationTrustMeasure"
+        },
+        "QualifiedApiName": "LocationTrustMeasure"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/LocationTrustMeasureShare"
+        },
+        "QualifiedApiName": "LocationTrustMeasureShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MaintenanceWorkRule"
+        },
+        "QualifiedApiName": "MaintenanceWorkRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MaintenanceWorkRuleShare"
+        },
+        "QualifiedApiName": "MaintenanceWorkRuleShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MktSgmntActvtnAudAttribute"
+        },
+        "QualifiedApiName": "MktSgmntActvtnAudAttribute"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/RecordsetFilterCriteriaShare"
+        },
+        "QualifiedApiName": "RecordsetFilterCriteriaShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/RecordsetFilterCriteriaRule"
+        },
+        "QualifiedApiName": "RecordsetFilterCriteriaRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SchedulingConstraintShare"
+        },
+        "QualifiedApiName": "SchedulingConstraintShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SchedulingRule"
+        },
+        "QualifiedApiName": "SchedulingRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UnitOfMeasure"
+        },
+        "QualifiedApiName": "UnitOfMeasure"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UnitOfMeasureShare"
+        },
+        "QualifiedApiName": "UnitOfMeasureShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkPlanShare"
+        },
+        "QualifiedApiName": "WorkPlanShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkPlanSelectionRule"
+        },
+        "QualifiedApiName": "WorkPlanSelectionRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkPlanSelectionRuleShare"
+        },
+        "QualifiedApiName": "WorkPlanSelectionRuleShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkPlanTemplate"
+        },
+        "QualifiedApiName": "WorkPlanTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkPlanTemplateShare"
+        },
+        "QualifiedApiName": "WorkPlanTemplateShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkStepTemplate"
+        },
+        "QualifiedApiName": "WorkStepTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkStepTemplateShare"
+        },
+        "QualifiedApiName": "WorkStepTemplateShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkforceCapacityShare"
+        },
+        "QualifiedApiName": "WorkforceCapacityShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkloadShare"
+        },
+        "QualifiedApiName": "WorkloadShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ExpenseReportShare"
+        },
+        "QualifiedApiName": "ExpenseReportShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/GtwyProvPaymentMethodType"
+        },
+        "QualifiedApiName": "GtwyProvPaymentMethodType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/LocationGroupShare"
+        },
+        "QualifiedApiName": "LocationGroupShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OmniRoutingEventStore"
+        },
+        "QualifiedApiName": "OmniRoutingEventStore"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProcessExceptionShare"
+        },
+        "QualifiedApiName": "ProcessExceptionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductAttribute"
+        },
+        "QualifiedApiName": "ProductAttribute"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductServiceCampaignShare"
+        },
+        "QualifiedApiName": "ProductServiceCampaignShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SerializedProductShare"
+        },
+        "QualifiedApiName": "SerializedProductShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SharingRecordCollectionShare"
+        },
+        "QualifiedApiName": "SharingRecordCollectionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ShiftPatternShare"
+        },
+        "QualifiedApiName": "ShiftPatternShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ShiftTemplate"
+        },
+        "QualifiedApiName": "ShiftTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ShiftTemplateShare"
+        },
+        "QualifiedApiName": "ShiftTemplateShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/TaxEngine"
+        },
+        "QualifiedApiName": "TaxEngine"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WarrantyTermShare"
+        },
+        "QualifiedApiName": "WarrantyTermShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AlternativePaymentMethodShare"
+        },
+        "QualifiedApiName": "AlternativePaymentMethodShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ApptBundleAggrDurDnscale"
+        },
+        "QualifiedApiName": "ApptBundleAggrDurDnscale"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ApptBundleConfigShare"
+        },
+        "QualifiedApiName": "ApptBundleConfigShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ApptBundlePolicyShare"
+        },
+        "QualifiedApiName": "ApptBundlePolicyShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CouponShare"
+        },
+        "QualifiedApiName": "CouponShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FlowOrchestrationInstance"
+        },
+        "QualifiedApiName": "FlowOrchestrationInstance"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FlowOrchestrationInstanceShare"
+        },
+        "QualifiedApiName": "FlowOrchestrationInstanceShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FlowOrchestrationStageInstance"
+        },
+        "QualifiedApiName": "FlowOrchestrationStageInstance"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FlowOrchestrationStageInstanceShare"
+        },
+        "QualifiedApiName": "FlowOrchestrationStageInstanceShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FlowOrchestrationStepInstance"
+        },
+        "QualifiedApiName": "FlowOrchestrationStepInstance"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FlowOrchestrationStepInstanceShare"
+        },
+        "QualifiedApiName": "FlowOrchestrationStepInstanceShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FlowOrchestrationWorkItemShare"
+        },
+        "QualifiedApiName": "FlowOrchestrationWorkItemShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/GuestBuyerProfile"
+        },
+        "QualifiedApiName": "GuestBuyerProfile"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OmniDataTransformShare"
+        },
+        "QualifiedApiName": "OmniDataTransformShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OmniProcessShare"
+        },
+        "QualifiedApiName": "OmniProcessShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OmniScriptSavedSessionShare"
+        },
+        "QualifiedApiName": "OmniScriptSavedSessionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OmniUiCardShare"
+        },
+        "QualifiedApiName": "OmniUiCardShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OrderSummaryRoutingSchedule"
+        },
+        "QualifiedApiName": "OrderSummaryRoutingSchedule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OrderSummaryRoutingScheduleShare"
+        },
+        "QualifiedApiName": "OrderSummaryRoutingScheduleShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductQuantityRule"
+        },
+        "QualifiedApiName": "ProductQuantityRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PromotionSegmentShare"
+        },
+        "QualifiedApiName": "PromotionSegmentShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PromotionSegmentSalesStore"
+        },
+        "QualifiedApiName": "PromotionSegmentSalesStore"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PurchaseQuantityRule"
+        },
+        "QualifiedApiName": "PurchaseQuantityRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PurchaseQuantityRuleShare"
+        },
+        "QualifiedApiName": "PurchaseQuantityRuleShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/RecentFieldChange"
+        },
+        "QualifiedApiName": "RecentFieldChange"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/RecommendationResponse"
+        },
+        "QualifiedApiName": "RecommendationResponse"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SwarmMemberShare"
+        },
+        "QualifiedApiName": "SwarmMemberShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/TravelMode"
+        },
+        "QualifiedApiName": "TravelMode"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/TravelModeShare"
+        },
+        "QualifiedApiName": "TravelModeShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/VideoCallShare"
+        },
+        "QualifiedApiName": "VideoCallShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CalculationMatrixShare"
+        },
+        "QualifiedApiName": "CalculationMatrixShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CalculationProcedure"
+        },
+        "QualifiedApiName": "CalculationProcedure"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CalculationProcedureShare"
+        },
+        "QualifiedApiName": "CalculationProcedureShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CalculationProcedureVariable"
+        },
+        "QualifiedApiName": "CalculationProcedureVariable"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataSourceBundle"
+        },
+        "QualifiedApiName": "DataSourceBundle"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataSourceBundleShare"
+        },
+        "QualifiedApiName": "DataSourceBundleShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/IPAddressRange"
+        },
+        "QualifiedApiName": "IPAddressRange"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OmniDataPackShare"
+        },
+        "QualifiedApiName": "OmniDataPackShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OmniESignatureTemplate"
+        },
+        "QualifiedApiName": "OmniESignatureTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OmniESignatureTemplateShare"
+        },
+        "QualifiedApiName": "OmniESignatureTemplateShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OmniProcessTransientDataShare"
+        },
+        "QualifiedApiName": "OmniProcessTransientDataShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PromptErrorShare"
+        },
+        "QualifiedApiName": "PromptErrorShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/RevenueTransactionErrorLogShare"
+        },
+        "QualifiedApiName": "RevenueTransactionErrorLogShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ServiceResourcePreference"
+        },
+        "QualifiedApiName": "ServiceResourcePreference"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ServiceResourcePreferenceShare"
+        },
+        "QualifiedApiName": "ServiceResourcePreferenceShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SwarmShare"
+        },
+        "QualifiedApiName": "SwarmShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AssetAttribute"
+        },
+        "QualifiedApiName": "AssetAttribute"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/BusinessBrandShare"
+        },
+        "QualifiedApiName": "BusinessBrandShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CaseRelatedIssue"
+        },
+        "QualifiedApiName": "CaseRelatedIssue"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ChangeRequestShare"
+        },
+        "QualifiedApiName": "ChangeRequestShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ChangeRequestRelatedIssue"
+        },
+        "QualifiedApiName": "ChangeRequestRelatedIssue"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CustomerShare"
+        },
+        "QualifiedApiName": "CustomerShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataActionTargetShare"
+        },
+        "QualifiedApiName": "DataActionTargetShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataLakeObjectInstance"
+        },
+        "QualifiedApiName": "DataLakeObjectInstance"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataWeaveResource"
+        },
+        "QualifiedApiName": "DataWeaveResource"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DocumentRecipientShare"
+        },
+        "QualifiedApiName": "DocumentRecipientShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/IncidentShare"
+        },
+        "QualifiedApiName": "IncidentShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProblemShare"
+        },
+        "QualifiedApiName": "ProblemShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductConsumedState"
+        },
+        "QualifiedApiName": "ProductConsumedState"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductTransferState"
+        },
+        "QualifiedApiName": "ProductTransferState"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/RecordAlertShare"
+        },
+        "QualifiedApiName": "RecordAlertShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SchedulingObjective"
+        },
+        "QualifiedApiName": "SchedulingObjective"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SellerShare"
+        },
+        "QualifiedApiName": "SellerShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserPrioritizedRecordShare"
+        },
+        "QualifiedApiName": "UserPrioritizedRecordShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActivationTargetPlatformShare"
+        },
+        "QualifiedApiName": "ActivationTargetPlatformShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActvTgtPlatformFieldValue"
+        },
+        "QualifiedApiName": "ActvTgtPlatformFieldValue"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActvTgtPlatformFieldValueShare"
+        },
+        "QualifiedApiName": "ActvTgtPlatformFieldValueShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/GoalAssignmentShare"
+        },
+        "QualifiedApiName": "GoalAssignmentShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/GoalDefinitionShare"
+        },
+        "QualifiedApiName": "GoalDefinitionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MktDataTransformShare"
+        },
+        "QualifiedApiName": "MktDataTransformShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OmniSupervisorConfigQueue"
+        },
+        "QualifiedApiName": "OmniSupervisorConfigQueue"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/RecordAlertDataSource"
+        },
+        "QualifiedApiName": "RecordAlertDataSource"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserDefinedLabelShare"
+        },
+        "QualifiedApiName": "UserDefinedLabelShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserDefinedLabelAssignmentShare"
+        },
+        "QualifiedApiName": "UserDefinedLabelAssignmentShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AttributeCategoryShare"
+        },
+        "QualifiedApiName": "AttributeCategoryShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AttributeDefinitionShare"
+        },
+        "QualifiedApiName": "AttributeDefinitionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AttributePicklistShare"
+        },
+        "QualifiedApiName": "AttributePicklistShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AttributePicklistValue"
+        },
+        "QualifiedApiName": "AttributePicklistValue"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContractLineOutcome"
+        },
+        "QualifiedApiName": "ContractLineOutcome"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContractLineOutcomeShare"
+        },
+        "QualifiedApiName": "ContractLineOutcomeShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ExpressionSetShare"
+        },
+        "QualifiedApiName": "ExpressionSetShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ExtDataShare"
+        },
+        "QualifiedApiName": "ExtDataShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ExtDataShareTargetShare"
+        },
+        "QualifiedApiName": "ExtDataShareTargetShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FlowTestResultShare"
+        },
+        "QualifiedApiName": "FlowTestResultShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/GeoCountryShare"
+        },
+        "QualifiedApiName": "GeoCountryShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MerchantAccountShare"
+        },
+        "QualifiedApiName": "MerchantAccountShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductAttributeDefinitionShare"
+        },
+        "QualifiedApiName": "ProductAttributeDefinitionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/RecordAlertTemplate"
+        },
+        "QualifiedApiName": "RecordAlertTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkCapacityLimitShare"
+        },
+        "QualifiedApiName": "WorkCapacityLimitShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkCapacityUsage"
+        },
+        "QualifiedApiName": "WorkCapacityUsage"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkCapacityUsageShare"
+        },
+        "QualifiedApiName": "WorkCapacityUsageShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ConvIntelligenceSignalRule"
+        },
+        "QualifiedApiName": "ConvIntelligenceSignalRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ConvIntelligenceSignalSubRule"
+        },
+        "QualifiedApiName": "ConvIntelligenceSignalSubRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataSpace"
+        },
+        "QualifiedApiName": "DataSpace"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/EngagementInterface"
+        },
+        "QualifiedApiName": "EngagementInterface"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ExplainabilityMsgTemplate"
+        },
+        "QualifiedApiName": "ExplainabilityMsgTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MktMLModelShare"
+        },
+        "QualifiedApiName": "MktMLModelShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ObjectDataImportShare"
+        },
+        "QualifiedApiName": "ObjectDataImportShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ObjectDataImportReference"
+        },
+        "QualifiedApiName": "ObjectDataImportReference"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductComponentGroupShare"
+        },
+        "QualifiedApiName": "ProductComponentGroupShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/TaxRate"
+        },
+        "QualifiedApiName": "TaxRate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/TaxRateShare"
+        },
+        "QualifiedApiName": "TaxRateShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActionableListShare"
+        },
+        "QualifiedApiName": "ActionableListShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActionableListMemberShare"
+        },
+        "QualifiedApiName": "ActionableListMemberShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CouponCodeRedemptionShare"
+        },
+        "QualifiedApiName": "CouponCodeRedemptionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/GeoState"
+        },
+        "QualifiedApiName": "GeoState"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/InventoryReservationShare"
+        },
+        "QualifiedApiName": "InventoryReservationShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductRelComponentOverride"
+        },
+        "QualifiedApiName": "ProductRelComponentOverride"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductRelComponentOverrideShare"
+        },
+        "QualifiedApiName": "ProductRelComponentOverrideShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductRelationshipType"
+        },
+        "QualifiedApiName": "ProductRelationshipType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductSpecificationType"
+        },
+        "QualifiedApiName": "ProductSpecificationType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SalesforceInvoice"
+        },
+        "QualifiedApiName": "SalesforceInvoice"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SalesforceQuote"
+        },
+        "QualifiedApiName": "SalesforceQuote"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/TaxGeoConfigShare"
+        },
+        "QualifiedApiName": "TaxGeoConfigShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WebStoreInventorySource"
+        },
+        "QualifiedApiName": "WebStoreInventorySource"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AttributeCategoryAttribute"
+        },
+        "QualifiedApiName": "AttributeCategoryAttribute"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AttributeCategoryAttributeShare"
+        },
+        "QualifiedApiName": "AttributeCategoryAttributeShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AuditTrailFileExportShare"
+        },
+        "QualifiedApiName": "AuditTrailFileExportShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/BuyerCriteriaShare"
+        },
+        "QualifiedApiName": "BuyerCriteriaShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataActionJobSummaryShare"
+        },
+        "QualifiedApiName": "DataActionJobSummaryShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ExtlClntAppOauthIpRange"
+        },
+        "QualifiedApiName": "ExtlClntAppOauthIpRange"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FlowRecordShare"
+        },
+        "QualifiedApiName": "FlowRecordShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MerchAccPaymentMethodType"
+        },
+        "QualifiedApiName": "MerchAccPaymentMethodType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MktSgmtActvDataSource"
+        },
+        "QualifiedApiName": "MktSgmtActvDataSource"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OrderPaymentSummaryReference"
+        },
+        "QualifiedApiName": "OrderPaymentSummaryReference"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OrderSummaryAdditionalInfoShare"
+        },
+        "QualifiedApiName": "OrderSummaryAdditionalInfoShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PaymentLinkShare"
+        },
+        "QualifiedApiName": "PaymentLinkShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductClassificationShare"
+        },
+        "QualifiedApiName": "ProductClassificationShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductClassificationAttrShare"
+        },
+        "QualifiedApiName": "ProductClassificationAttrShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductDisqualificationShare"
+        },
+        "QualifiedApiName": "ProductDisqualificationShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductSpecificationRecType"
+        },
+        "QualifiedApiName": "ProductSpecificationRecType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PromotionLineItemRule"
+        },
+        "QualifiedApiName": "PromotionLineItemRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PromotionLineItemRuleShare"
+        },
+        "QualifiedApiName": "PromotionLineItemRuleShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ShippingConfigurationSetShare"
+        },
+        "QualifiedApiName": "ShippingConfigurationSetShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SkillType"
+        },
+        "QualifiedApiName": "SkillType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/StandardShippingRate"
+        },
+        "QualifiedApiName": "StandardShippingRate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/VoiceChnlInteractionEventShare"
+        },
+        "QualifiedApiName": "VoiceChnlInteractionEventShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkCapacityAvailabilityShare"
+        },
+        "QualifiedApiName": "WorkCapacityAvailabilityShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActionableListAssignmentShare"
+        },
+        "QualifiedApiName": "ActionableListAssignmentShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActionableListDtastClmnUsrShare"
+        },
+        "QualifiedApiName": "ActionableListDtastClmnUsrShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AsyncOperationTrackerShare"
+        },
+        "QualifiedApiName": "AsyncOperationTrackerShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CalcMatrixColumnRange"
+        },
+        "QualifiedApiName": "CalcMatrixColumnRange"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CalculatedInsightRangeBoundShare"
+        },
+        "QualifiedApiName": "CalculatedInsightRangeBoundShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/GeolocationBasedActionShare"
+        },
+        "QualifiedApiName": "GeolocationBasedActionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/GoalAssignmentRecommendationShare"
+        },
+        "QualifiedApiName": "GoalAssignmentRecommendationShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductCategoryDisqualShare"
+        },
+        "QualifiedApiName": "ProductCategoryDisqualShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductCategoryQualificationShare"
+        },
+        "QualifiedApiName": "ProductCategoryQualificationShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/TableauHostMappingShare"
+        },
+        "QualifiedApiName": "TableauHostMappingShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AITrustAttribute"
+        },
+        "QualifiedApiName": "AITrustAttribute"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ActionableListDefFltrCritShare"
+        },
+        "QualifiedApiName": "ActionableListDefFltrCritShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CommerceConfigRelatedRecordShare"
+        },
+        "QualifiedApiName": "CommerceConfigRelatedRecordShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContentTaxonomyTermRelationshipType"
+        },
+        "QualifiedApiName": "ContentTaxonomyTermRelationshipType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataQueryWorkspace"
+        },
+        "QualifiedApiName": "DataQueryWorkspace"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataQueryWorkspaceShare"
+        },
+        "QualifiedApiName": "DataQueryWorkspaceShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ExtlClntAppNotifType"
+        },
+        "QualifiedApiName": "ExtlClntAppNotifType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FlowRecordVersionOccurrence"
+        },
+        "QualifiedApiName": "FlowRecordVersionOccurrence"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/IntegrationProviderDcsnRqmtShare"
+        },
+        "QualifiedApiName": "IntegrationProviderDcsnRqmtShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/IntegrationProviderExecutionShare"
+        },
+        "QualifiedApiName": "IntegrationProviderExecutionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/MessagingChannelUsage"
+        },
+        "QualifiedApiName": "MessagingChannelUsage"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductComponentGrpOverride"
+        },
+        "QualifiedApiName": "ProductComponentGrpOverride"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ProductComponentGrpOverrideShare"
+        },
+        "QualifiedApiName": "ProductComponentGrpOverrideShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SchedulingWorkspace"
+        },
+        "QualifiedApiName": "SchedulingWorkspace"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SchedulingWorkspaceShare"
+        },
+        "QualifiedApiName": "SchedulingWorkspaceShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/StandardInvocableActionType"
+        },
+        "QualifiedApiName": "StandardInvocableActionType"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ApprovalSubmissionShare"
+        },
+        "QualifiedApiName": "ApprovalSubmissionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ApprovalWorkItemShare"
+        },
+        "QualifiedApiName": "ApprovalWorkItemShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AttrPicklistExcludedValue"
+        },
+        "QualifiedApiName": "AttrPicklistExcludedValue"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AttrPicklistExcludedValueShare"
+        },
+        "QualifiedApiName": "AttrPicklistExcludedValueShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataCommCapDataSpace"
+        },
+        "QualifiedApiName": "DataCommCapDataSpace"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataCommCapDimValue"
+        },
+        "QualifiedApiName": "DataCommCapDimValue"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataKitDeploymentLogShare"
+        },
+        "QualifiedApiName": "DataKitDeploymentLogShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DeliveryEstimationSetupShare"
+        },
+        "QualifiedApiName": "DeliveryEstimationSetupShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/LocationShippingCarrierMethodShare"
+        },
+        "QualifiedApiName": "LocationShippingCarrierMethodShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/RecordActnSelItemExtrcShare"
+        },
+        "QualifiedApiName": "RecordActnSelItemExtrcShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SetupDataSynchronizationShare"
+        },
+        "QualifiedApiName": "SetupDataSynchronizationShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ShippingCarrierShare"
+        },
+        "QualifiedApiName": "ShippingCarrierShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ShippingCarrierMethodShare"
+        },
+        "QualifiedApiName": "ShippingCarrierMethodShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SvcProcProdCatgProdExtrcShare"
+        },
+        "QualifiedApiName": "SvcProcProdCatgProdExtrcShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AccountPlanShare"
+        },
+        "QualifiedApiName": "AccountPlanShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AccountPlanObjective"
+        },
+        "QualifiedApiName": "AccountPlanObjective"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AccountPlanObjectiveShare"
+        },
+        "QualifiedApiName": "AccountPlanObjectiveShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AccountPlanObjectiveMeasure"
+        },
+        "QualifiedApiName": "AccountPlanObjectiveMeasure"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DynamicDataCapture"
+        },
+        "QualifiedApiName": "DynamicDataCapture"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DynamicDataCaptureShare"
+        },
+        "QualifiedApiName": "DynamicDataCaptureShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/EngagementSignalCmpndMetricShare"
+        },
+        "QualifiedApiName": "EngagementSignalCmpndMetricShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FlowRecordElementOccurrence"
+        },
+        "QualifiedApiName": "FlowRecordElementOccurrence"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserLocalWebServerIdentityShare"
+        },
+        "QualifiedApiName": "UserLocalWebServerIdentityShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AnalyticsUserAttrFuncTknShare"
+        },
+        "QualifiedApiName": "AnalyticsUserAttrFuncTknShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ConversationApiLogShare"
+        },
+        "QualifiedApiName": "ConversationApiLogShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CustomFieldDisplayValue"
+        },
+        "QualifiedApiName": "CustomFieldDisplayValue"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsEnvironmentShare"
+        },
+        "QualifiedApiName": "DevopsEnvironmentShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsPipeline"
+        },
+        "QualifiedApiName": "DevopsPipeline"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsPipelineShare"
+        },
+        "QualifiedApiName": "DevopsPipelineShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsPipelineStage"
+        },
+        "QualifiedApiName": "DevopsPipelineStage"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsProjectShare"
+        },
+        "QualifiedApiName": "DevopsProjectShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsProjectPipeline"
+        },
+        "QualifiedApiName": "DevopsProjectPipeline"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OmniGlobalAutoNumberShare"
+        },
+        "QualifiedApiName": "OmniGlobalAutoNumberShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OutboundEngmtContentRsrcShare"
+        },
+        "QualifiedApiName": "OutboundEngmtContentRsrcShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PaymentInitiationSource"
+        },
+        "QualifiedApiName": "PaymentInitiationSource"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SenderEmailAddressShare"
+        },
+        "QualifiedApiName": "SenderEmailAddressShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SourceCodeRepositoryShare"
+        },
+        "QualifiedApiName": "SourceCodeRepositoryShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/TenantConsumptionAlertShare"
+        },
+        "QualifiedApiName": "TenantConsumptionAlertShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UnstructuredStorageSpace"
+        },
+        "QualifiedApiName": "UnstructuredStorageSpace"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UnstructuredStorageSpaceShare"
+        },
+        "QualifiedApiName": "UnstructuredStorageSpaceShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/UserSharedFeature"
+        },
+        "QualifiedApiName": "UserSharedFeature"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/WorkItemShare"
+        },
+        "QualifiedApiName": "WorkItemShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AiJobRunShare"
+        },
+        "QualifiedApiName": "AiJobRunShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataContentLensSource"
+        },
+        "QualifiedApiName": "DataContentLensSource"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OmniComponentErrorLogShare"
+        },
+        "QualifiedApiName": "OmniComponentErrorLogShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PersnlExperience"
+        },
+        "QualifiedApiName": "PersnlExperience"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/CommunicationChannelLine"
+        },
+        "QualifiedApiName": "CommunicationChannelLine"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataKnowledgeSpace"
+        },
+        "QualifiedApiName": "DataKnowledgeSpace"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataKnowledgeSpaceShare"
+        },
+        "QualifiedApiName": "DataKnowledgeSpaceShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataKnowledgeSrcFileRefShare"
+        },
+        "QualifiedApiName": "DataKnowledgeSrcFileRefShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataQuickAttribute"
+        },
+        "QualifiedApiName": "DataQuickAttribute"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsActivityLogShare"
+        },
+        "QualifiedApiName": "DevopsActivityLogShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsRequestInfoShare"
+        },
+        "QualifiedApiName": "DevopsRequestInfoShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ObjectMilestonePauseTime"
+        },
+        "QualifiedApiName": "ObjectMilestonePauseTime"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OrderChgReasonCategMapShare"
+        },
+        "QualifiedApiName": "OrderChgReasonCategMapShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SourceCodeRepoProviderShare"
+        },
+        "QualifiedApiName": "SourceCodeRepoProviderShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/VideoCallRecordingStructure"
+        },
+        "QualifiedApiName": "VideoCallRecordingStructure"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/VoiceCallRecordingStructure"
+        },
+        "QualifiedApiName": "VoiceCallRecordingStructure"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ConvEntryRelatedRecordCopyShare"
+        },
+        "QualifiedApiName": "ConvEntryRelatedRecordCopyShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ConversationEntryCopyShare"
+        },
+        "QualifiedApiName": "ConversationEntryCopyShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataKnowledgeRsrchRptShare"
+        },
+        "QualifiedApiName": "DataKnowledgeRsrchRptShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DataKnowledgeSpcJobRunShare"
+        },
+        "QualifiedApiName": "DataKnowledgeSpcJobRunShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ExtlClntAppOauthSecurityTokenIpRange"
+        },
+        "QualifiedApiName": "ExtlClntAppOauthSecurityTokenIpRange"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PayGroupShare"
+        },
+        "QualifiedApiName": "PayGroupShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/PayPeriodShare"
+        },
+        "QualifiedApiName": "PayPeriodShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SfdcPartnerSbscrOfferShare"
+        },
+        "QualifiedApiName": "SfdcPartnerSbscrOfferShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/StagedInviteeEmailShare"
+        },
+        "QualifiedApiName": "StagedInviteeEmailShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/AiSkillShare"
+        },
+        "QualifiedApiName": "AiSkillShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsPipelineStageTriggerShare"
+        },
+        "QualifiedApiName": "DevopsPipelineStageTriggerShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsQualityGate"
+        },
+        "QualifiedApiName": "DevopsQualityGate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsQualityGateShare"
+        },
+        "QualifiedApiName": "DevopsQualityGateShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsQualityGateRule"
+        },
+        "QualifiedApiName": "DevopsQualityGateRule"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsTestShare"
+        },
+        "QualifiedApiName": "DevopsTestShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsTestExecutionShare"
+        },
+        "QualifiedApiName": "DevopsTestExecutionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsTestProviderSyncLogShare"
+        },
+        "QualifiedApiName": "DevopsTestProviderSyncLogShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsTestSuite"
+        },
+        "QualifiedApiName": "DevopsTestSuite"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsTestSuiteShare"
+        },
+        "QualifiedApiName": "DevopsTestSuiteShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsTestSuiteExecutionShare"
+        },
+        "QualifiedApiName": "DevopsTestSuiteExecutionShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsTestSuiteGroupExecShare"
+        },
+        "QualifiedApiName": "DevopsTestSuiteGroupExecShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsTestSuiteStage"
+        },
+        "QualifiedApiName": "DevopsTestSuiteStage"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsTestSuiteStageShare"
+        },
+        "QualifiedApiName": "DevopsTestSuiteStageShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/DevopsWkItmTstSteGrpExecShare"
+        },
+        "QualifiedApiName": "DevopsWkItmTstSteGrpExecShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/SelfSvcPortalTopicProfile"
+        },
+        "QualifiedApiName": "SelfSvcPortalTopicProfile"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ContactPointOttSvcShare"
+        },
+        "QualifiedApiName": "ContactPointOttSvcShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/FlowOrchestrationInstanceLinkShare"
+        },
+        "QualifiedApiName": "FlowOrchestrationInstanceLinkShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/NtfcnChannelUserPreference"
+        },
+        "QualifiedApiName": "NtfcnChannelUserPreference"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OutboundEngagementTemplate"
+        },
+        "QualifiedApiName": "OutboundEngagementTemplate"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/OutboundEngagementTemplateShare"
+        },
+        "QualifiedApiName": "OutboundEngagementTemplateShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/ServiceRequestRelatedRecordShare"
+        },
+        "QualifiedApiName": "ServiceRequestRelatedRecordShare"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJ70000008eZC.Share"
+        },
+        "QualifiedApiName": "Log__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJ70000008eZI.Share"
+        },
+        "QualifiedApiName": "LoggerScenario__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJ70000008eZK.Share"
+        },
+        "QualifiedApiName": "LoggerTag__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgSe.Share"
+        },
+        "QualifiedApiName": "FSL__FSL_Operation__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgSi.Share"
+        },
+        "QualifiedApiName": "FSL__GanttPalette__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgSj.Share"
+        },
+        "QualifiedApiName": "FSL__Gantt_Filter__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgSu.Share"
+        },
+        "QualifiedApiName": "FSL__Optimization_Data__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgSv.Share"
+        },
+        "QualifiedApiName": "FSL__Optimization_Request_Queue__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgSw.Share"
+        },
+        "QualifiedApiName": "FSL__Optimization_Request__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgSz.Share"
+        },
+        "QualifiedApiName": "FSL__Polygon__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgT0.Share"
+        },
+        "QualifiedApiName": "FSL__SLR_Cache__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgT2.Share"
+        },
+        "QualifiedApiName": "FSL__SchedulingRecipe__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgT5.Share"
+        },
+        "QualifiedApiName": "FSL__Scheduling_Policy__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgT7.Share"
+        },
+        "QualifiedApiName": "FSL__Service_Goal__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgTE.Share"
+        },
+        "QualifiedApiName": "FSL__UserSetting__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgTI.Share"
+        },
+        "QualifiedApiName": "FSL__Work_Rule__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WldN.Share"
+        },
+        "QualifiedApiName": "SC_Linked_Knowledge__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000001Nt01.Share"
+        },
+        "QualifiedApiName": "FlowPersonalConfiguration__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000001Nt02.Share"
+        },
+        "QualifiedApiName": "FlowTableViewDefinition__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000001NtCv.Share"
+        },
+        "QualifiedApiName": "ers_datatableConfig__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000001Nwp7.Share"
+        },
+        "QualifiedApiName": "aircall__Aircall_AI__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000002wc5N.Share"
+        },
+        "QualifiedApiName": "B2B_Store_Registration_Form__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000002x8tG.Share"
+        },
+        "QualifiedApiName": "Commerce_Maintenance__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000003F7M5.Share"
+        },
+        "QualifiedApiName": "Calendly__CalendlyAction__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000003F7M6.Share"
+        },
+        "QualifiedApiName": "Calendly__CalendlyExternalEvent__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000003F7M7.Share"
+        },
+        "QualifiedApiName": "Calendly__CalendlyLink__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000003F7M8.Share"
+        },
+        "QualifiedApiName": "Calendly__CalendlyMeetingRecap__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000003F7MA.Share"
+        },
+        "QualifiedApiName": "Calendly__CalendlyRoutingFormSubmission__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000004i2tR.Share"
+        },
+        "QualifiedApiName": "Invoice__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000004i2tS.Share"
+        },
+        "QualifiedApiName": "SAP_Document__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000004iJO1.Share"
+        },
+        "QualifiedApiName": "Project__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRhe.Share"
+        },
+        "QualifiedApiName": "dlrs__LookupChild__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRhf.Share"
+        },
+        "QualifiedApiName": "dlrs__LookupParent__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRhg.Share"
+        },
+        "QualifiedApiName": "dlrs__LookupRollupCalculateJob__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRhi.Share"
+        },
+        "QualifiedApiName": "dlrs__LookupRollupSummaryLog__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRhj.Share"
+        },
+        "QualifiedApiName": "dlrs__LookupRollupSummaryScheduleItems__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRhk.Share"
+        },
+        "QualifiedApiName": "dlrs__LookupRollupSummary__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRrM.Share"
+        },
+        "QualifiedApiName": "dfsle__BulkList__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRrN.Share"
+        },
+        "QualifiedApiName": "dfsle__BulkStatus__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRrX.Share"
+        },
+        "QualifiedApiName": "dfsle__EnvelopeConfiguration__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRrY.Share"
+        },
+        "QualifiedApiName": "dfsle__EnvelopeLocalization__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRra.Share"
+        },
+        "QualifiedApiName": "dfsle__EnvelopeStatus__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRrb.Share"
+        },
+        "QualifiedApiName": "dfsle__Envelope__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRrf.Share"
+        },
+        "QualifiedApiName": "dfsle__Jobs__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRri.Share"
+        },
+        "QualifiedApiName": "dfsle__Log__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004EIFh.Share"
+        },
+        "QualifiedApiName": "SC_ProductItemBatch__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004FHJB.Share"
+        },
+        "QualifiedApiName": "rcsfl__AI_Notes__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004FHJD.Share"
+        },
+        "QualifiedApiName": "rcsfl__AdminUISetting__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004FHJG.Share"
+        },
+        "QualifiedApiName": "rcsfl__RingCentral_Webinar_Token__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01I7Q00000271EM.Share"
+        },
+        "QualifiedApiName": "Knowledge__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJ70000008eZ7"
+        },
+        "QualifiedApiName": "LogEntryEvent__e"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgSQ"
+        },
+        "QualifiedApiName": "FSL__Bundle_Event__e"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgSS"
+        },
+        "QualifiedApiName": "FSL__CreateFilterEvent__e"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgSd"
+        },
+        "QualifiedApiName": "FSL__FSLHealth_Event__e"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000000WgSy"
+        },
+        "QualifiedApiName": "FSL__Overlap_Event__e"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000001cCkL"
+        },
+        "QualifiedApiName": "SalesC_AccountContactChangeEvent__e"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01ITy000004DRhl"
+        },
+        "QualifiedApiName": "dlrs__UserNotification__e"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/KnowledgeArticle"
+        },
+        "QualifiedApiName": "KnowledgeArticle"
+      }
+    ],
+    "totalSize": 570,
+    "done": true
+  },
+  "warnings": []
+}

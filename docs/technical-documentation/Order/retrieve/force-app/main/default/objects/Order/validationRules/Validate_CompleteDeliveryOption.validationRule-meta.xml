@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_CompleteDeliveryOption</fullName>
+    <active>true</active>
+    <description>Because picklist is not used due to platform OTTB feature limitations, validate the selected value.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(SAP_CompleteDeliveryOption__c)),
+    SAP_CompleteDeliveryOption__c &lt;&gt; &quot;0&quot;,
+    SAP_CompleteDeliveryOption__c &lt;&gt; &quot;1&quot;
+)</errorConditionFormula>
+    <errorDisplayField>SAP_CompleteDeliveryOption__c</errorDisplayField>
+    <errorMessage>Acceptable Values are: blank, 1 or 0.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,106 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000ajmdIAA"
+        },
+        "Name": "SC_AssetTrigger",
+        "TableEnumOrId": "Asset",
+        "Status": "Active",
+        "UsageBeforeInsert": true,
+        "UsageAfterInsert": true,
+        "UsageBeforeUpdate": true,
+        "UsageAfterUpdate": true,
+        "UsageBeforeDelete": true,
+        "UsageAfterDelete": true,
+        "UsageAfterUndelete": false
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000ajmeIAA"
+        },
+        "Name": "SC_CaseTrigger",
+        "TableEnumOrId": "Case",
+        "Status": "Active",
+        "UsageBeforeInsert": true,
+        "UsageAfterInsert": true,
+        "UsageBeforeUpdate": true,
+        "UsageAfterUpdate": true,
+        "UsageBeforeDelete": true,
+        "UsageAfterDelete": true,
+        "UsageAfterUndelete": false
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000a8fGIAQ"
+        },
+        "Name": "TR004_Event_BeforeDelete",
+        "TableEnumOrId": "Event",
+        "Status": "Active",
+        "UsageBeforeInsert": false,
+        "UsageAfterInsert": false,
+        "UsageBeforeUpdate": false,
+        "UsageAfterUpdate": false,
+        "UsageBeforeDelete": false,
+        "UsageAfterDelete": true,
+        "UsageAfterUndelete": false
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000a8fHIAQ"
+        },
+        "Name": "TR004_Event_BeforeInsert",
+        "TableEnumOrId": "Event",
+        "Status": "Active",
+        "UsageBeforeInsert": true,
+        "UsageAfterInsert": false,
+        "UsageBeforeUpdate": false,
+        "UsageAfterUpdate": false,
+        "UsageBeforeDelete": false,
+        "UsageAfterDelete": false,
+        "UsageAfterUndelete": false
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000a8fIIAQ"
+        },
+        "Name": "TR004_Event_BeforeUpdate",
+        "TableEnumOrId": "Event",
+        "Status": "Active",
+        "UsageBeforeInsert": false,
+        "UsageAfterInsert": false,
+        "UsageBeforeUpdate": false,
+        "UsageAfterUpdate": true,
+        "UsageBeforeDelete": false,
+        "UsageAfterDelete": false,
+        "UsageAfterUndelete": false
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000005SSBOIA4"
+        },
+        "Name": "TaskTrigger",
+        "TableEnumOrId": "Task",
+        "Status": "Active",
+        "UsageBeforeInsert": true,
+        "UsageAfterInsert": true,
+        "UsageBeforeUpdate": true,
+        "UsageAfterUpdate": true,
+        "UsageBeforeDelete": false,
+        "UsageAfterDelete": false,
+        "UsageAfterUndelete": false
+      }
+    ],
+    "totalSize": 6,
+    "done": true
+  },
+  "warnings": []
+}
