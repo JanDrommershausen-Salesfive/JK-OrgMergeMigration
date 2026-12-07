@@ -18,9 +18,9 @@ Legende: ✅ erledigt · 🟡 teilweise · ➡ **hier sind wir** · ⬜ offen ·
 | 4 | 030_Product2 | Product2 | 6.284 | 4.070 (zugeordnet) | 🟡 | **030 nicht laufen lassen** (würde SAP-Stammdaten überschreiben, Validierung blockiert). 4.070 US-Produkte sind über die Trace-ID auf bestehende EU-USD-Produkte gemappt. 2.213 US-Produkte sind nicht zugeordnet, Entscheidung offen (siehe unten) |
 | 5 | 040_Pricebook2 | Pricebook2 | 24 | 1 (Standard) | ⬜ | **vor 060**. Legt die 24 nicht-Standard-Pricebooks der US-Org zusätzlich zu den 15 EU-Pricebooks an. Das EU-Standard-Pricebook trägt bereits die US-Trace-ID |
 | 6 | 050_PricebookEntry | PricebookEntry | 27.453 | 24.016 | 🟡 | zwei Läufe, 0 Fehler außer **2.599 Einträge ohne Produkt** (1.592 Produkte, Produktentscheidung). Standard-Einträge per Trace-ID zugeordnet (2.880) und aus dem Upsert herausgenommen. Nach Produktentscheidung erneut laufen lassen |
-| 7 | 060_Opportunity | Opportunity | 8.282 | 0 | ➡ | Config angepasst, Simulation ok (0 Fehler, alle Owner und Pricebooks aufgelöst), **bereit für den Live-Lauf**. 926 Opps brauchen danach einen zweiten Lauf (`SyncedQuoteId`) |
+| 7 | 060_Opportunity | Opportunity | 8.282 | 8.282 | 🟡 | Live-Lauf 2026-12-07 ohne Fehler, geprüft. **Zweiter Lauf nach 080_Quote** nötig (`SyncedQuoteId`, 926 Opps) |
 | 8 | 070_OpportunityLineItem | OpportunityLineItem | 3.137 | 0 | ⬜ | nach 030, 050, 060. Trace-Feld in der EU: `OpportunityProductCrossOrgTraceID__c` (Config angepasst) |
-| 9 | 080_Quote | Quote | 1.513 | 0 | ⬜ | Config angepasst (Ersteller-Fallback), Simulation ok. Läuft erst nach 060 live (alle Quotes brauchen ihre Opportunity). **Danach Owner-Nachlauf** (OwnerId ist polymorph, geht nicht in die Query) |
+| 9 | 080_Quote | Quote | 1.513 | 0 | ➡ | Config angepasst (Ersteller-Fallback), Simulation ok, Opportunities sind jetzt live: **bereit für den Live-Lauf**. Danach Owner-Nachlauf (OwnerId ist polymorph) |
 | 10 | 090_QuoteLineItem | QuoteLineItem | 3.450 | 0 | ⬜ | nach 070 und 080 |
 | 11 | 100_Order | Order | 148.057 | 0 | ⬜ | |
 | 12 | 111–117_OrderItem_2020–2026 | OrderItem | 550.648 (gesamt) | 0 | ⬜ | nach 100. `110_OrderItem` lief laut Lauf-Historie nur im Test (0 Inserts), die Jahresordner sind die eigentlichen Läufe |
@@ -70,5 +70,6 @@ Aus dem Lauf-Archiv (`runs/`, 106 Läufe) und den Befunden dieser Arbeit.
 | 2026-12-06 | JK EU Prod | Datenpflege (kein SFDMU-Lauf) | Lead-Währung auf USD (3.397), Lead-Owner-Nachlauf, `Industry`-Bereinigung (63), Standard-Pricebook-Trace-ID, Produkt-Trace-IDs (4.070) |
 | 2026-12-06 | JK EU Prod | 1 live | `040_Pricebook2`: 24 Pricebooks angelegt, 0 Fehler |
 | 2026-12-07 | JK EU Prod | 2 live | `050_PricebookEntry`: Lauf 1 19.461 angelegt (7.911 Fehler: 2.599 Produkt fehlt, 2.799 Duplikate Standard, 2.513 Sperrkonflikte), Trace-IDs auf 2.799 EU-Standard-Einträge, Lauf 2 nur nicht-Standard (1.675 nachgelegt, 1.007 Produkt fehlt) |
+| 2026-12-07 | JK EU Prod | 1 live (Studio) | `060_Opportunity`: 8.282 angelegt, 0 Fehler, 926 `SyncedQuoteId` offen |
 | 2026-12-07 | JK EU Prod | 2 live (eingeschränkte Query) | `030_Product2`: 81 USD-Produkte angelegt (Test mit 3, dann 78), Standard-PBE-Trace-IDs (81) |
 | 2026-12-06 | JK EU Prod | Simulation (nicht im Archiv-Zähler) | Opportunity: 8.282 Datensätze, alle Owner aufgelöst, 2.405 Missing-Parent-Zeilen (Pricebook 1.479 Opps, `SyncedQuoteId` 926 Opps) |

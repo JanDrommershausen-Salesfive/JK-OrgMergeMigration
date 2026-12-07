@@ -256,3 +256,17 @@ das erst nach `080_Quote` aufgelöst werden kann (zweiter Lauf von 060).
   Bis dahin gehören die Quotes dem Lauf-User. Das Skript berücksichtigt nur bereits angelegte Quotes und setzt für die vier fehlenden User den Fallback.
 
 **Reihenfolge:** 060 live, dann 080 live, danach 060 erneut (`SyncedQuoteId`, 926 Opps). Opportunity- und Quote-Positionen (070, 090) folgen danach.
+
+## Opportunity (060_Opportunity): Live-Lauf vom 2026-12-07 (Studio)
+
+**Ergebnis:** Studio-Lauf `ok`, Exit 0. 8.282 von 8.282 Opportunities angelegt, 0 Fehler (die "16.564 updated" sind zwei Folgeläufe). 926 Missing Parents, alle `SyncedQuoteId`. Die EU hat jetzt 8.541 Opportunities (vorher 259), davon 8.282 mit Trace-ID.
+
+**Geprüft (alles wie erwartet):**
+- Währung: alle 8.282 in USD.
+- Pricebook: bei 1.479 gesetzt (Soll 1.479), `SyncedQuoteId` bei 0 (bis die Quotes live sind).
+- Owner: Fallback `US Data Migration` bei 1.369 (Soll 1.369), Ersteller-Fallback bei 1.388 (Soll 1.388). Der Lauf-User ist bei keiner Opportunity Owner. `Opportunity.OwnerId` ist nicht polymorph, die Owner liefen direkt im Lauf.
+- Inhalt pro Datensatz (8.282 verglichen): Betrag, Close Date, Name, Wahrscheinlichkeit und `CreatedDate` identisch zur Quelle. Einzige Abweichung ist `Type` bei 2.078 Opportunities: `Repeat Business` → `Existing Business` (gewolltes ValueMapping).
+- Phasen: Anzahl je Phase entspricht der Quelle nach ValueMapping (Closed Won 4.013, Closed Lost 3.757, Offer 234, Needs Analysis 170, Prospecting 94, Negotiate 14).
+- Hinweis zu Summen: `SUM(Amount)` als Aggregatabfrage zeigt in der EU **umgerechnete** Werte (Quelle 143.911.405,09 gegenüber 124.061.556,13 in der EU, Faktor 1,16 = Kurs USD→EUR). Die Rohwerte je Datensatz sind identisch (Summe beider Seiten 143.911.405,09). Für Abgleiche je Datensatz vergleichen, nicht die Aggregatsumme.
+
+**Offen:** `SyncedQuoteId` bei 926 Opportunities, zweiter Lauf von 060 nach `080_Quote`. `LeadSource` wurde ohne Mapping geladen (bewusste Entscheidung, siehe oben): Werte kommen unverändert an.
