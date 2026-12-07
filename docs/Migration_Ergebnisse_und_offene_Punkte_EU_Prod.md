@@ -304,3 +304,138 @@ Die 5 offenen Positionen kommen mit einem dritten 070-Lauf nach.
 **Lauf 3 (Studio, nach Aktivierung der 3 SAP-Standard-Einträge):** `ok`, Exit 0. 5 Inserts, 5 angelegt, 0 Fehler.
 **Endstand OpportunityLineItem: 3.137 von 3.137** mit Trace-ID, alle USD. Positionsweise Vergleich mit der Quelle (3.137): Menge, Preis, Rabatt und Beschreibung ohne Abweichung.
 **Beträge der Opportunities:** 0 Abweichungen zur Quelle (Rohwerte-Summe auf beiden Seiten 143.911.405,09).
+
+## Quote (080_Quote): Adresskorrekturen JOM-125 (2026-12-07)
+
+**Problem:** Die EU Prod prüft Land und Bundesstaat als Picklist (`BillingCountryCode`/`BillingStateCode`). In FullCopy scheiterten im letzten Quote-Lauf 126 Quotes
+(`A country/territory must be specified before specifying a state` 79 und 23, `problem with this state` 20, `problem with this country` 4; Liste: `Quotes_Adressfehler_126.csv`).
+Die 126 Quotes haben in der US-Quelle weiterhin dieselben, ungültigen Adressen (z. B. Shipping Country "Overland Park" oder "53965").
+
+**Entscheidung:** Die Korrekturen aus `JOM-125_Quote_Address_Fixes_JK_US.xlsx` werden **in der Migration angewendet**, die US-Org bleibt unverändert.
+Umsetzung: `core:RecordsTransform` in `sfdmu/080_Quote/export.json` mit je einer Zuordnung Quote-ID auf korrigierten Wert für `BillingCountry` (86 Quotes), `BillingState` (9), `ShippingCountry` (62) und `ShippingState` (21).
+Alle anderen Quotes behalten ihren Originalwert.
+
+**Prüfung:**
+- Alle 126 korrigierten Land/Bundesstaat-Paare gegen die EU-Picklists geprüft (Land aktiv, Bundesstaat gültig für das Land): 0 ungültige.
+- Simulation: 1.513 Inserts, 0 Fehler, 0 Missing Parents. Alle 126 korrigierten Quotes kommen mit den Werten aus der Excel-Datei heraus (126 von 126).
+- Die Simulation prüft die Adressregeln der EU Prod nicht. Ob alle 126 beim echten Insert durchgehen, zeigt erst der Live-Lauf.
+
+**Hinweis:** Die gespeicherte Config enthält jetzt eine Zuordnung für 126 Quote-IDs. Bei erneuter Verwendung in einer anderen Org oder mit einer korrigierten US-Quelle ist sie wirkungslos bzw. redundant (die Werte werden nur ersetzt, wenn die Quote-ID in der Liste steht).
+
+## Quote (080_Quote): Live-Lauf Nr. 1 vom 2026-12-07 (Studio)
+
+**Ergebnis:** `ok`, Exit 0. 1.513 Inserts: **1.507 angelegt, 6 fehlgeschlagen**, 0 Missing Parents. Alle 1.507 in USD, Pricebook bei 1.505, Ersteller-Fallback `US Data Migration` bei 219 (Soll 219), Status wie in der Quelle (Accepted 781, Rejected 603, Presented 104, Approved 16, Draft 3).
+Von den 126 Quotes mit bekannten Adressfehlern (JOM-125) sind 123 durchgegangen.
+
+**Die 6 Fehler (alle `There's a problem with this state`):**
+
+| Quote | Problem | Korrektur |
+|---|---|---|
+| `0Q0Dn000000rTtNKAU`, `0Q0VQ000000BzD30AK`, `0Q0VQ000000BzHt0AK` (JOM-125) | Mexiko, Bundesstaat `CH` (Quelle "Juarez") | `CHH` |
+| `0Q0VQ00000D29Fp0AJ` (nicht in JOM-125) | Mexiko, Bundesstaat `Jal.` | `JAL` |
+| `0Q0VQ00000Cv0KY0AZ` (nicht in JOM-125) | Shipping State `Wisconsin` (ausgeschrieben) | `WI` |
+| `0Q0VQ00000DFCRB0A5` (nicht in JOM-125) | Shipping State `Ohio` (ausgeschrieben) | `OH` |
+
+**Erkenntnis:** Die EU Prod nimmt im Textfeld für den Bundesstaat **ISO-Kürzel**, keine ausgeschriebenen Namen und nicht die Salesforce-Codes. USA: `WI`/`OH` gehen, `Wisconsin`/`Ohio` nicht.
+Mexiko: In den vorhandenen EU-Accounts stehen `JAL` (ergibt Code `JA`) und `PUE` (ergibt `PB`), also ISO-3166-2-Kürzel. Chihuahua ist deshalb `CHH`. Das hat die JOM-125-Datei mit `CH` nicht getroffen.
+**Meine Picklist-Prüfung vor dem Lauf war zu großzügig:** Sie hat `CH` für Mexiko als gültig bewertet (der Salesforce-Code stimmt), die tatsächliche Annahme beim Insert folgt aber den ISO-Kürzeln. Dasselbe gilt für das Prüfergebnis "0 ungültige". Künftig die Schreibweise an bestehenden EU-Daten gegenprüfen und nicht nur an der Picklist.
+
+**Korrektur (umgesetzt, nicht live):** Die Zuordnung in `sfdmu/080_Quote/export.json` enthält jetzt die ISO-Kürzel für diese 6 Quotes (`CHH` ersetzt `CH`, dazu `JAL`, `WI`, `OH`). Simulation: nur noch diese 6 Inserts, mit den neuen Werten.
+**Der Wert `CHH` ist nicht an einem vorhandenen EU-Datensatz bestätigt** (es gibt in der EU keinen Datensatz mit Chihuahua). Er folgt dem ISO-Muster der anderen Mexiko-Staaten. Ob die 3 Ambella-Quotes damit durchgehen, zeigt erst der zweite Lauf.
+
+**Offen:** Zweiter 080-Lauf für die 6 Quotes. Danach Quote-Owner-Nachlauf (alle gehören bisher `Salesfive DevOps`), dann `090_QuoteLineItem` und der zweite 060-Lauf (`SyncedQuoteId`).
+
+**Quote-Lauf Nr. 2 (Studio):** `ok`, Exit 0. 6 Inserts: **3 angelegt** (Wisconsin → `WI`, `Jal.` → `JAL`, Ohio → `OH`), **3 fehlgeschlagen** (die drei Ambella-Quotes mit Mexiko/Chihuahua, `CHH` wurde nicht akzeptiert). EU Quotes: **1.510 von 1.513**, alle USD.
+
+**Ursache Chihuahua:** Die Schreibweise `CHH` (ISO) war geraten. Getestet in **FullCopy** (Kopie der EU Prod mit gleicher Länder-/Staatenkonfiguration) mit Testkonten, die sofort wieder gelöscht wurden:
+`CHH`, `CHIH`, `Chihuahua`, `CH`, `Chih.` im Textfeld wurden alle abgelehnt. Der Code `CH` im Feld `BillingStateCode` (Land `MX`) wird akzeptiert, und die Org gibt dann im Textfeld `BillingState` den **Integrationswert `CHI`** aus.
+Gleiches Muster für Jalisco (Code `JA` ergibt `JAL`) und Puebla (`PB` ergibt `PUE`). Der Text `CHI` für Billing und Shipping wurde als gültig bestätigt.
+**Methode für künftige Fälle:** Den Integrationswert bekommt man, indem man den Code (`...StateCode` und `...CountryCode`) setzt und das Textfeld ausliest. Ausgeschriebene Namen und ISO-Kürzel sind nicht verlässlich.
+Aufräumen: Die Testkonten in FullCopy hingen an automatisch erzeugten Entitlements. Beides wurde gelöscht (0 übrig).
+
+**Korrektur (umgesetzt, nicht live):** In `sfdmu/080_Quote/export.json` steht für die drei Ambella-Quotes jetzt `CHI`. Simulation: nur noch diese 3 Inserts, `BillingState`/`ShippingState` = `CHI`.
+**Offen:** Dritter 080-Lauf für die 3 Quotes, danach Quote-Owner-Nachlauf.
+
+## Quote (080_Quote): Lauf Nr. 3 und Owner-Nachlauf (2026-12-07)
+
+**Lauf 3 (Studio):** `ok`, Exit 0. 3 Inserts, 3 angelegt, 0 Fehler (Ambella-Quotes mit Bundesstaat `CHI`). **Endstand Quote: 1.513 von 1.513** mit Trace-ID, alle USD. Name, Status, Ablaufdatum, Steuer, Versand und Städte aller 1.513 Quotes ohne Abweichung zur Quelle.
+
+**Owner-Nachlauf: blockiert.** CSV mit 1.513 Quotes erzeugt (1.294 gemappt, 219 Fallback, keine Queue-Owner), `sf data upsert bulk` auf `QuoteCrossOrgTraceID__c`: **1.513 von 1.513 fehlgeschlagen**, nichts geschrieben (alle Quotes gehören weiter `Salesfive DevOps`).
+Fehler: `FIELD_INTEGRITY_EXCEPTION: Can't change quote owner. Enable quotes without parent opportunities.`
+Ursache: Die Org-Einstellung `enableQuotesWithoutOppEnabled` ist in US, FullCopy und EU Prod `false`. Der Quote-Owner folgt beim Insert dem Ersteller (in der US-Quelle bei 1.513 von 1.513, in FullCopy bei 1.461 von 1.461 gleich dem Ersteller). In der EU Prod stimmt das bei keiner Quote, weil der Owner dort beim Anlegen nicht dem gesetzten `CreatedById` folgte.
+**Verfahren aus dem FullCopy-Durchgang** (steht in `Uebergabe_Import_Fehlerzusammenfassung.md`, Zeilen 44 bis 46 und 190, das hatte ich vorab nicht gelesen): Einstellung per Metadaten-Deploy kurz auf `true`, Besitzer per Bulk-Update setzen, danach wieder auf `false` und prüfen.
+**Das ist eine Org-Konfigurationsänderung in der Produktivorg und wurde noch nicht durchgeführt (Freigabe offen).**
+
+**Weitere Hinweise aus der Übergabe-Doku, die für Quote relevant waren:** Der Wert `CHI` für Chihuahua und das Muster "Code setzen, Text auslesen" standen dort schon. Im FullCopy-Durchgang wurden die 126 Quotes ohne Adresse angelegt und die Adressen nachgeschrieben (hier stattdessen per Transformation korrigiert, das hat funktioniert). Dort verwies außerdem 1 Quote auf einen fehlenden Contact (`003VQ00001GjMttYAF`); in der EU Prod gab es dazu keinen Fehler.
+
+**Offen:** Freigabe für die kurze Aktivierung von `enableQuotesWithoutOppEnabled`, Owner-Nachlauf (1.513), Einstellung wieder auf `false`.
+
+## Quote-Owner: Einstellung `enableQuotesWithoutOppEnabled` (Entscheidung und Audit-Trail, 2026-12-07)
+
+**Entscheidung:** Die Org-Einstellung `enableQuotesWithoutOppEnabled` in der **EU Prod darf von uns nicht geändert werden** (auch nicht kurz für den Owner-Nachlauf). Es wurde nichts geändert (Setup Audit Trail der EU Prod enthält keine Änderung der Einstellung).
+Damit bleibt der Owner-Nachlauf für die 1.513 Quotes offen: Alle Quotes gehören vorerst `Salesfive DevOps`. Die CSV liegt bereit, der Bulk-Upsert scheitert ohne die Einstellung mit `Can't change quote owner. Enable quotes without parent opportunities.`
+
+**Stand der Einstellung (per Metadaten-Abruf `Settings:Quote` am 2026-12-07):** `enableQuote` = `true`, `enableQuotesWithoutOppEnabled` = `false` in **us-prod, FullCopy und JK EU Prod**. Aktuell ist sie also in keiner der drei Orgs aktiviert.
+
+**Wurde sie in FullCopy aktiviert? Ja, kurzzeitig.** Setup Audit Trail der FullCopy (lückenlos ab 2026-11-02 08:45, Sandbox-Refresh):
+
+| Zeitpunkt (UTC) | Benutzer | Aktion |
+|---|---|---|
+| 2026-11-12 19:43:51 | Salesfive DevOps | `quotesWithoutOppEnabledOffOn` (Einstellung an) |
+| 2026-11-12 19:45:00 | Salesfive DevOps | `quotesWithoutOppEnabledOnOff` (Einstellung wieder aus) |
+
+Das Zeitfenster betrug **1 Minute 9 Sekunden**, es gab in diesen Minuten keine weiteren Einträge im Audit Trail. Das passt zum dokumentierten Vorgehen in `Uebergabe_Import_Fehlerzusammenfassung.md` (Einstellung kurz an, Besitzer per Bulk-Update, danach wieder aus).
+Nach dem Fenster steht sie in FullCopy wieder auf `false` (Metadaten geprüft). In FullCopy gehören die Quotes den echten Ownern (Owner gleich Ersteller bei 1.461 von 1.461).
+In **us-prod** und der **EU Prod** gibt es keine Änderung der Einstellung im Audit Trail (US abgefragt ab 2026-09-01, EU ab 2026-12-01). Der Audit Trail hält nur etwa 180 Tage, davor ist nichts auswertbar.
+
+**Offen / Optionen für den Owner-Nachlauf:**
+1. Die Einstellung wird von jemandem mit Berechtigung in der EU Prod kurz umgestellt (z. B. Kunden-Admin), danach führen wir das Bulk-Update und die Prüfung aus und die Einstellung wird wieder auf `false` gesetzt.
+2. Die Quotes bleiben beim Lauf-User (kein Owner-Nachlauf). Dann fehlt die Zuordnung zu den Vertriebsmitarbeitern, und Berechtigungen oder Berichte nach Owner stimmen nicht mit der Quelle überein.
+3. Entscheidung über den Weg liegt beim Projekt. Bis dahin ist `090_QuoteLineItem` nicht blockiert, die Quote-Owner sind unabhängig davon.
+
+## Quote-Owner: Durchführung wie in FullCopy (2026-12-07, Freigabe durch den Projektverantwortlichen)
+
+**Vorgehen:** Die Einstellung `enableQuotesWithoutOppEnabled` wurde per Metadaten-Deploy (`Settings:Quote`) kurz auf `true` gestellt, die Owner per Bulk-Upsert geschrieben und die Einstellung wieder auf `false` zurückgesetzt (Zurücksetzen als `finally` abgesichert).
+Vorab Check-only-Deploy (Validierung `Succeeded`). Laut Setup Audit Trail der EU Prod: **an um 09:50:45, aus um 09:51:23 UTC, Fenster 38 Sekunden**, Benutzer `Salesfive DevOps` (`quotesWithoutOppEnabledOffOn`, `quotesWithoutOppEnabledOnOff`).
+Danach per Metadaten-Abruf geprüft: `enableQuote` = `true`, `enableQuotesWithoutOppEnabled` = `false` (Ausgangszustand wiederhergestellt).
+
+**Ergebnis Owner-Upsert (1.513 Quotes):**
+- **219 erfolgreich:** die Quotes mit Fallback-Owner `US Data Migration` (Quote-Owner jetzt `US Data Migration` 219).
+- **1.294 fehlgeschlagen:** `TRANSFER_REQUIRES_READ: The new owner must have read permission`. Die Meldung `Can't change quote owner` ist durch die Einstellung verschwunden, jetzt blockiert die Berechtigung der neuen Owner.
+- Die 1.294 gehören weiter `Salesfive DevOps`.
+
+**Ursache:** Die 9 betroffenen EU-User (Charles Lerebours, Hans Both, Jorgen Larsen, Marie Merrill, Terah Shear, Andy Dunn, Courtney Chamberlin, Edwin Russell, Jen Mink; alle aktiv, Profil `JK Sales User`) haben **keinen Lesezugriff auf das Objekt Quote**.
+Per Abfrage der Objektberechtigungen (Profile und Permission Sets, die diesen Usern zugewiesen sind): kein Profil und kein Permission Set mit Quote-Lesen. Der Fallback-User hat ihn, deshalb gingen die 219 durch. In der EU Prod haben 84 Profile bzw. Permission Sets Quote-Lesezugriff, keines davon gehört diesen Usern.
+In FullCopy haben dieselben Sales-User aktuell ebenfalls keinen Quote-Lesezugriff, dort wurden die Owner am 2026-11-12 trotzdem gesetzt. Wie das dort zustande kam, lässt sich aus dem Audit Trail nicht rekonstruieren (die Sales-User `Jorgen Larsen` und `Terah Shear` wurden dort am 2026-11-09 und am 2026-11-25 neu angelegt). Eine Vermutung ist, dass die User-Berechtigungen damals anders waren, das ist nicht belegt.
+
+**Offen / Optionen für die 1.294 Quotes (Entscheidung beim Projekt):**
+1. Den 9 Usern vorübergehend Quote-Lesezugriff geben (bestehendes Permission Set mit Quote-Lesen zuweisen oder ein temporäres Permission Set), danach erneut `sf data upsert bulk` (die Einstellung muss dafür wieder kurz an sein), danach Berechtigung und Einstellung zurücknehmen. Das sind Berechtigungsänderungen an Produktivusern: nicht durchgeführt, Freigabe offen.
+2. Die 1.294 Quotes bleiben beim Lauf-User. Dann stimmen Owner-Berichte und Sharing nicht mit der Quelle überein.
+3. Die Quote-Owner werden später im Zuge der Berechtigungsvergabe der Vertriebsmitarbeiter gesetzt (die Nutzer brauchen Quote-Lesezugriff ohnehin, wenn sie ihre Quotes bearbeiten sollen).
+Die CSV mit den Owner-Zuordnungen liegt bereit (1.513 Zeilen, davon 219 bereits gesetzt).
+
+## QuoteLineItem (090): Vorbereitung (2026-12-07)
+
+**Inaktive Pricebook-Einträge (Liste `Preiseintraege_temporaer_aktivieren_EU_Prod.csv`):** Von den 99 für QLI relevanten Einträgen waren 91 schon durch den OLI-Schritt aktiv. Die fehlenden **8** (alle nicht-Standard, von uns angelegt, 11 Positionen) wurden aktiviert, 8 von 8 erfolgreich, in der CSV mit `Aktiviert_am` vermerkt. Damit sind **116 Einträge** als aktiviert vermerkt (105 + 3 SAP-Standard + 8). Alle am Ende wieder deaktivieren.
+
+**Standard-Einträge ohne Trace-ID (die 838 aus den Sperrkonflikten von 050 Lauf 1):** Es waren existierende SAP-Standard-Einträge der zugeordneten Produkte, die im ersten Lauf an Sperrkonflikten scheiterten, bevor sie als Duplikate erkannt wurden.
+Alle 838 hatten genau einen USD-Standard-Eintrag in der EU, bei 827 weicht der EU-Preis vom US-Preis ab (11 gleich). Gesetzt wurde nur die Trace-ID (`PriceBookEntryCrossOrgTraceID__c`), mit Vorher-Snapshot: 838 von 838, Preis, `IsActive` und Währung unverändert.
+Damit haben **3.718 von 5.310** US-Standard-Einträgen eine Trace-ID in der EU. Die übrigen 1.592 warten auf fehlende Produkte (Produktentscheidung).
+
+**Config 090:** Ersteller-Fallback ergänzt. 4 inaktive US-User ohne EU-Gegenstück (Bill Niesciur, Natalie Owens, Andy Hubbard, Eric Matras) hatten 416 Positionen angelegt (Missing Parent `CreatedById`). `core:RecordsTransform` auf `005Dn000008FyWSIA0` (im Ziel Fallback-User `005Ty00000fi8bnIAA`), analog zu Quote.
+
+**Simulation (Exit 0, nichts geschrieben):** 3.450 Inserts, 0 Fehler, **0 Missing Parents**. Produkt, Pricebook-Eintrag und Quote lösen sich bei allen 3.450 auf, die Opportunity-Position bei 2.737 (die übrigen haben in der Quelle keine). `CreatedById` bei allen 3.450 auf einen EU-User aufgelöst.
+Zum Vergleich FullCopy: Dort scheiterten 3 bis 7 Positionen an fehlenden Quotes (`QuoteId`), das tritt hier nicht auf (alle 1.513 Quotes existieren).
+
+**Offen:** Live-Lauf von `090_QuoteLineItem`, danach Vergleich der Positionen mit der Quelle und der Quote-Beträge. Danach zweiter Lauf von `060_Opportunity` für `SyncedQuoteId` (926 Opportunities).
+
+## QuoteLineItem (090_QuoteLineItem): Live-Lauf vom 2026-12-07 (Studio)
+
+**Ergebnis:** `ok`, Exit 0. **3.450 von 3.450** Quote-Positionen angelegt, **0 Fehler, 0 Missing Parents** (die "6.900 updated" sind zwei Folgeläufe). Alle in USD.
+Positionsweise Vergleich mit der Quelle (3.450): Menge, Preis, Rabatt, Beschreibung, Sortierung und Service-Datum ohne Abweichung. Verknüpfung zur Opportunity-Position bei 2.737 gesetzt (wie in der Simulation, die übrigen haben in der Quelle keine).
+Ersteller: Fallback `US Data Migration` für die 416 Positionen der vier inaktiven User, sonst die gemappten EU-User.
+**Quote-Summen** (`Subtotal`, `TotalPrice`, `GrandTotal`, `Discount`, `LineItemCount`): bei allen 1.513 Quotes identisch zur Quelle.
+**Unverändert nach dem Lauf:** Opportunity-Positionen 3.137, Opportunity-Beträge 0 Abweichungen, `SyncedQuoteId` bei 0 Opportunities (noch nicht gesetzt).
+Mit den vorab aktivierten Pricebook-Einträgen (8) und den 838 zugeordneten Standard-Einträgen ging der Lauf ohne die Fehler aus FullCopy durch (dort 3 bis 7 Positionen wegen fehlender Quotes).
+
+**Offen:** Zweiter Lauf von `060_Opportunity` für `SyncedQuoteId` (926 Opportunities). Beobachten: Opportunity-Positionen (3.137) und Opportunity-Beträge dürfen sich dadurch nicht ändern (in FullCopy blieb die Zahl der Positionen nach diesem Lauf unverändert).
