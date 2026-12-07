@@ -19,7 +19,7 @@ Legende: ✅ erledigt · 🟡 teilweise · ➡ **hier sind wir** · ⬜ offen ·
 | 5 | 040_Pricebook2 | Pricebook2 | 24 | 1 (Standard) | ⬜ | **vor 060**. Legt die 24 nicht-Standard-Pricebooks der US-Org zusätzlich zu den 15 EU-Pricebooks an. Das EU-Standard-Pricebook trägt bereits die US-Trace-ID |
 | 6 | 050_PricebookEntry | PricebookEntry | 27.453 | 24.016 | 🟡 | zwei Läufe, 0 Fehler außer **2.599 Einträge ohne Produkt** (1.592 Produkte, Produktentscheidung). Standard-Einträge per Trace-ID zugeordnet (2.880) und aus dem Upsert herausgenommen. Nach Produktentscheidung erneut laufen lassen |
 | 7 | 060_Opportunity | Opportunity | 8.282 | 8.282 | 🟡 | Live-Lauf 2026-12-07 ohne Fehler, geprüft. **Zweiter Lauf nach 080_Quote** nötig (`SyncedQuoteId`, 926 Opps) |
-| 8 | 070_OpportunityLineItem | OpportunityLineItem | 3.137 | 0 | ⬜ | nach 030, 050, 060. Trace-Feld in der EU: `OpportunityProductCrossOrgTraceID__c` (Config angepasst) |
+| 8 | 070_OpportunityLineItem | OpportunityLineItem | 3.137 | 3.137 | ✅ | 3 Läufe, vollständig. Beträge der Opportunities und Positionsfelder stimmen mit der Quelle überein. Die 108 dafür aktivierten Pricebook-Einträge am Ende wieder deaktivieren |
 | 9 | 080_Quote | Quote | 1.513 | 0 | ➡ | Config angepasst (Ersteller-Fallback), Simulation ok, Opportunities sind jetzt live: **bereit für den Live-Lauf**. Danach Owner-Nachlauf (OwnerId ist polymorph) |
 | 10 | 090_QuoteLineItem | QuoteLineItem | 3.450 | 0 | ⬜ | nach 070 und 080 |
 | 11 | 100_Order | Order | 148.057 | 0 | ⬜ | |
@@ -32,6 +32,8 @@ Legende: ✅ erledigt · 🟡 teilweise · ➡ **hier sind wir** · ⬜ offen ·
 
 ## Nachläufe und querschnittliche Punkte (nicht vergessen)
 
+- [ ] **Temporär aktivierte Pricebook-Einträge am Ende wieder deaktivieren:** Liste und Stand in [Preiseintraege_temporaer_aktivieren_EU_Prod.csv](Preiseintraege_temporaer_aktivieren_EU_Prod.csv) (1.290 Einträge, `Aktiviert_am`/`Deaktiviert_am` pflegen). Aktuell 108 aktiviert (OLI, inklusive 3 SAP-Standard-Einträge). Vor 090 (QLI, 99 Einträge) und 100/11x (OrderItem, 1.187) jeweils aktivieren. Vorsicht: Ein erneuter 050-Lauf setzt `IsActive` zurück.
+- [x] **3 SAP-Standard-Einträge** aktiviert (in der CSV vermerkt, am Ende deaktivieren). [x] Dritter 070-Lauf für die 5 Positionen erledigt.
 - [x] **Währung:** Lauf-User `salesfive.devops@jk-group.net` steht auf USD (war EUR). Die 3.397 migrierten Leads wurden von EUR auf USD korrigiert. Nach jedem Lauf je Objekt die Währung nachzählen.
 - [ ] **Am Ende: Standardwährung des Lauf-Users wieder auf EUR zurückstellen.**
 - [x] **Standard-Pricebook:** Trace-ID `01sDn000005iM1XIAU` auf dem EU-Standard-Pricebook `01s7Q00000JZzeHQAT` gesetzt (wie in FullCopy).

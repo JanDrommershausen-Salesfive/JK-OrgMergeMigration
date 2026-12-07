@@ -270,3 +270,37 @@ das erst nach `080_Quote` aufgelöst werden kann (zweiter Lauf von 060).
 - Hinweis zu Summen: `SUM(Amount)` als Aggregatabfrage zeigt in der EU **umgerechnete** Werte (Quelle 143.911.405,09 gegenüber 124.061.556,13 in der EU, Faktor 1,16 = Kurs USD→EUR). Die Rohwerte je Datensatz sind identisch (Summe beider Seiten 143.911.405,09). Für Abgleiche je Datensatz vergleichen, nicht die Aggregatsumme.
 
 **Offen:** `SyncedQuoteId` bei 926 Opportunities, zweiter Lauf von 060 nach `080_Quote`. `LeadSource` wurde ohne Mapping geladen (bewusste Entscheidung, siehe oben): Werte kommen unverändert an.
+
+## OpportunityLineItem (070): Live-Lauf vom 2026-12-07 und inaktive Pricebook-Einträge
+
+**Ergebnis Lauf 1 (Studio):** `ok`, Exit 0. 3.137 Inserts: **2.632 angelegt (alle USD), 505 fehlgeschlagen**, 0 Missing Parents.
+Alle 505 Fehler: `FIELD_INTEGRITY_EXCEPTION ... (pricebook entry is inactive)`. Sie hängen an **108 Pricebook-Einträgen, die schon in der US-Quelle inaktiv sind**. Salesforce legt auf inaktiven Einträgen keine neuen Positionen an.
+Folge: Bei 395 Opportunities fehlt mindestens eine Position, bei 186 davon weicht der Betrag von der Quelle ab (zusammen rund 5,85 Mio. USD, z. B. 77.475 in der Quelle gegenüber 11.495), weil Salesforce den Betrag aus den Positionen neu berechnet.
+
+**Gleiches Bild in FullCopy:** Dort gab es im ersten 070-Lauf dieselben 505 Fehler (494 + 11), ein zweiter Lauf legte sie ohne Fehler an. Die 108 Einträge stehen dort heute alle auf aktiv (zwischen den Läufen aktiviert, nicht zurückgesetzt).
+
+**Entscheidung (Verfahren):** Die betroffenen Einträge werden **kurzzeitig aktiviert, die Positionen migriert und die Einträge erst zum Schluss wieder deaktiviert**, wenn alle Läufe durch sind (anders als in FullCopy, wo sie aktiv blieben). Das trifft auch Quote- und Order-Positionen.
+Die Liste steht in [Preiseintraege_temporaer_aktivieren_EU_Prod.csv](Preiseintraege_temporaer_aktivieren_EU_Prod.csv):
+- **1.290 in der Quelle inaktive Einträge, die von Positionen genutzt werden** (von insgesamt 5.638 inaktiven Einträgen): OpportunityLineItem 108 Einträge (505 Positionen), QuoteLineItem 99 (543), OrderItem 1.187 (33.054).
+- Spalten: EU-Eintrag, US-Eintrag, Pricebook, Produkt, Gruppe, benötigt von, Zeilen je Objekt, `IsActive` in Quelle und EU vor der Änderung, `Aktiviert_am`, `Deaktiviert_am` (leer, wird am Ende gefüllt).
+- Gruppen: nicht-Standard von uns angelegt 103, Standard der 81 neuen Produkte 36, SAP-Standard vorhanden 559, noch nicht in der EU (Produkt fehlt) 592. Für die 592 gibt es noch keinen EU-Eintrag, sie werden erst nach der Produktentscheidung zuordenbar.
+- **Stand:** Am 2026-12-07 wurden die 105 für OLI nötigen Einträge von uns aktiviert (95 nicht-Standard plus 10 Standard der 81 neuen Produkte), 105 von 105 erfolgreich (`Aktiviert_am` gesetzt). Die 3 vorhandenen SAP-Standard-Einträge (5 Positionen) wurden **nicht** aktiviert, Entscheidung offen (SAP-Bestand).
+  Weitere Einträge für QLI und OrderItem werden vor dem jeweiligen Lauf aktiviert.
+
+**Stolperstein:** `050_PricebookEntry` schreibt `IsActive` aus der Quelle. Ein erneuter 050-Lauf (z. B. nach der Produktentscheidung) setzt aktivierte nicht-Standard-Einträge wieder auf inaktiv. Danach neu aktivieren, oder 050 erst nach allen Positionsläufen wiederholen.
+
+**Offen:** Zweiter 070-Lauf für die 505 Positionen (nach der Aktivierung), danach Vergleich der Opportunity-Beträge mit der Quelle (186 Abweichungen sollten verschwinden). Entscheidung zu den 3 SAP-Standard-Einträgen (5 Positionen).
+
+**Lauf 2 (Studio, nach Aktivierung der 105 Einträge):** `ok`, Exit 0. 505 Inserts: **500 angelegt, 5 fehlgeschlagen**, 0 Missing Parents.
+Die 5 Fehler sind die Positionen auf den **3 SAP-Standard-Einträgen**, die bewusst nicht aktiviert wurden (`pricebook entry is inactive`).
+**Stand OpportunityLineItem:** 3.132 von 3.137 mit Trace-ID, alle USD.
+**Beträge der Opportunities:** Abweichungen zur Quelle von 186 auf **1** gesunken. Dieser eine (`006VQ000008WwnSYAS`, 81.480 in der Quelle gegenüber 64.785, Differenz 16.695) gehört zu den 5 fehlenden Positionen.
+**Offen:** Entscheidung zu den 3 SAP-Standard-Einträgen (aktivieren und die 5 Positionen nachziehen, oder auslassen).
+
+**Entscheidung 3 SAP-Standard-Einträge (2026-12-07):** Aktiviert (100003490 "Sunrise 6200 PLT", 100003602 "Inspiration 550 PLT", 500001519 "Affinity 900", alle im Standard Price Book, Preis 0 USD, vorher inaktiv).
+3 von 3 erfolgreich, Preis und Währung unverändert. In der CSV mit `Aktiviert_am` vermerkt (damit sind 108 Einträge für OLI aktiviert). Sie müssen am Ende wie die übrigen wieder deaktiviert werden.
+Die 5 offenen Positionen kommen mit einem dritten 070-Lauf nach.
+
+**Lauf 3 (Studio, nach Aktivierung der 3 SAP-Standard-Einträge):** `ok`, Exit 0. 5 Inserts, 5 angelegt, 0 Fehler.
+**Endstand OpportunityLineItem: 3.137 von 3.137** mit Trace-ID, alle USD. Positionsweise Vergleich mit der Quelle (3.137): Menge, Preis, Rabatt und Beschreibung ohne Abweichung.
+**Beträge der Opportunities:** 0 Abweichungen zur Quelle (Rohwerte-Summe auf beiden Seiten 143.911.405,09).
