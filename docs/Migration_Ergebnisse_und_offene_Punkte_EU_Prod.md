@@ -832,3 +832,9 @@ Läufe aus den Bulk-Jobs rekonstruiert (jeder Studio-Lauf endet mit zwei Update-
 | 2020 | 0 | 64.737 | 0 | – | – | – |
 
 **2024 und 2023 sind abgeschlossen** (alle Fehlenden haben kein Produkt in der EU). **2022 braucht einen weiteren Lauf:** Im letzten Insert-Job scheiterten 964 Positionen an `UNABLE_TO_LOCK_ROW` (die übrigen 13.670 an fehlendem Produkt); 946 davon sind in der EU noch nicht vorhanden. In den Update-Durchgängen gab es einzelne Fehler (200 bis 1.000 je Job), der Abgleich zeigt aber keine fehlenden oder falschen `Product_Invoiced__c`. Nach 2020 bis 2024 folgt `100_Order` für diese Jahre.
+
+## OrderItem 2022 und 2021: Läufe in Studio (2026-12-08) und Abgleich
+
+**2022:** Ein weiterer Lauf (insgesamt 3): Insert 14.634, davon 946 geladen (die 964 Lock-Fehler aus Lauf 2 sind bis auf diese gelöst), 13.688 ohne Produkt. **EU 64.647 von 78.335** (davon 1.324 negativ), fehlen 13.688, **alle ohne Produkt in der EU**, 0 Abweichungen. In den Update-Durchgängen je 200 Fehler, der Abgleich zeigt keine fehlenden oder falschen `Product_Invoiced__c`. **2022 ist abgeschlossen.**
+**2021:** 2 Läufe: Lauf 1 Insert 61.880 (33.520 geladen), Lauf 2 Insert 28.360 (18.813 geladen, 9.547 gescheitert). **EU 52.333 von 61.880** (davon 1.157 negativ), fehlen 9.547, **alle ohne Produkt in der EU**, 0 Abweichungen. **2021 ist abgeschlossen.**
+**Offen:** 2020 (64.737 Positionen, 2.495 negativ). Danach `100_Order` für 2020 bis 2024.
