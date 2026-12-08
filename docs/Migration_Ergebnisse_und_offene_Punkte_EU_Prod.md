@@ -818,3 +818,17 @@ Alle Positionen mit `Order.EffectiveDate` 2025 (positive und negative Mengen), s
 **Umfang (Quelle):** 2020: 64.737 (negativ 2.495), 2021: 61.880 (2.064), 2022: 78.335 (1.743), 2023: 87.274 (1.571), 2024: 88.045 (1.305), zusammen 380.271.
 **Simulation 2024:** 88.045 Inserts, 0 Fehler, **10.197 Positionen mit fehlendem Produkt** (11,6 %, Produkte ohne EU-Gegenstück, kein anderer fehlender Parent). Ladbar daher etwa 77.800. Im Ziel stehen im Datumsbereich 56 EU-eigene Positionen, die nicht berührt werden.
 **Hinweise für die Läufe:** Je Block mehrere Läufe wegen `UNABLE_TO_LOCK_ROW` (DLRS), bis "Successful" nicht mehr steigt. Studio zeigt "0 Fehler" auch bei fehlgeschlagenen Inserts (bei Case beobachtet), die Fehler stehen im Bulk-Job. Nach jedem Block Abgleich mit der Quelle. Danach `100_Order` für 2020 bis 2024 (Summenfelder), wie entschieden erst nach den Positionsläufen.
+
+## OrderItem 2022, 2023, 2024: Läufe in Studio (2026-12-07/08) und Abgleich
+
+Läufe aus den Bulk-Jobs rekonstruiert (jeder Studio-Lauf endet mit zwei Update-Jobs gleicher Größe; der Zuwachs passt zu den Insert-Zahlen). Abgleich je Jahr mit der Quelle (Menge, Preis, Start/Ende, Beschreibung, Total Cost, SAP-Order, Invoice, Item, SAP-Status, Item Category, Billing Type, Produktname, CreatedDate, `Product_Invoiced__c`).
+
+| Jahr | Läufe | Quelle | EU | Fehlen | davon Produkt ohne EU-Gegenstück | Abweichungen |
+|---|---|---|---|---|---|---|
+| 2024 | 3 | 88.045 | 77.848 | 10.197 | 10.197 | 0 |
+| 2023 | 3 | 87.274 | 72.644 | 14.630 | 14.630 | 0 |
+| 2022 | 2 | 78.335 | 63.701 | 14.634 | 13.688 | 0 |
+| 2021 | 0 | 61.880 | 0 | – | – | – |
+| 2020 | 0 | 64.737 | 0 | – | – | – |
+
+**2024 und 2023 sind abgeschlossen** (alle Fehlenden haben kein Produkt in der EU). **2022 braucht einen weiteren Lauf:** Im letzten Insert-Job scheiterten 964 Positionen an `UNABLE_TO_LOCK_ROW` (die übrigen 13.670 an fehlendem Produkt); 946 davon sind in der EU noch nicht vorhanden. In den Update-Durchgängen gab es einzelne Fehler (200 bis 1.000 je Job), der Abgleich zeigt aber keine fehlenden oder falschen `Product_Invoiced__c`. Nach 2020 bis 2024 folgt `100_Order` für diese Jahre.
