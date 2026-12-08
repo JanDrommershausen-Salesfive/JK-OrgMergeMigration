@@ -8,8 +8,8 @@ Files (`160_ContentVersion`) sind nicht Teil dieses Laufs: Die Config dort ist n
 
 | Job | Datei | Inhalt | Letzter Lauf (Fullcopy) |
 |---|---|---|---|
-| `010_Account` | `export.json`, `ValueMapping.csv` (174 Zeilen) | Upsert auf `AccountCrossOrgTraceID__c`, Owner/CreatedBy über `Legacy_User_id__c`, Audit-Felder, Industry 0010/0030/0040/0120, State-Integration-Values (DB, PUE, JAL), `CurrencyIsoCode` = USD | 2026-11-11, 18.946/18.946 ohne Fehler |
-| `020_Contact` | `export.json`, `ValueMapping.csv` (80 Zeilen) | Upsert auf `ContactCrossOrgTraceID__c`, Account über `AccountCrossOrgTraceID__c`, Owner/CreatedBy über `Legacy_User_id__c` mit Fallback-User "US Data Migration" (`005Dn000008FyWS`), MailingState BS → BCS | 2026-11-11, 11.092/11.092 ohne Fehler |
+| `010_Account` | `export.json`, `ValueMapping.csv` (174 Zeilen) | Upsert auf `AccountCrossOrgTraceID__c`, Owner/CreatedBy über `old_US_SF_ID__c`, Audit-Felder, Industry 0010/0030/0040/0120, State-Integration-Values (DB, PUE, JAL), `CurrencyIsoCode` = USD | 2026-11-11, 18.946/18.946 ohne Fehler |
+| `020_Contact` | `export.json`, `ValueMapping.csv` (80 Zeilen) | Upsert auf `ContactCrossOrgTraceID__c`, Account über `AccountCrossOrgTraceID__c`, Owner/CreatedBy über `old_US_SF_ID__c` mit Fallback-User "US Data Migration" (`005Dn000008FyWS`), MailingState BS → BCS | 2026-11-11, 11.092/11.092 ohne Fehler |
 
 `#N/A` in `ValueMapping.csv` (Industry Other/Others, Devoted_Price_List__c Level 1/2) ist der SFDMU-Nullwert, kein Excel-Fehler. Die Felder werden geleert.
 
@@ -24,7 +24,7 @@ Alles, was im Fullcopy vor dem fehlerfreien Lauf eingerichtet war, muss in Prod 
    (Domain abgeleitet aus `jk-group--fullcopy`, bitte prüfen; sonst `https://login.salesforce.com`.) Alternativ in Migration Studio über "Neue Org anmelden" → Produktion.
 2. **Migrationsuser in Prod** braucht: API Enabled, *Set Audit Fields upon Record Creation*, *Update Records with Inactive Owners*, Lesen/Bearbeiten auf alle Felder beider Jobs (im Fullcopy waren 22 Contact-Felder per FLS unsichtbar, gelöst über `Temp_FieldCheck_Read`).
 3. **Org-Einstellungen**: "Enable Set Audit Fields upon Record Creation and Update Records with Inactive Owners" (Setup → User Interface).
-4. **Users**: Alle US-Owner und -Ersteller brauchen in Prod einen User mit `Legacy_User_id__c` (im Fullcopy 115 User, 9 aktiv), dazu der Fallback-User "US Data Migration".
+4. **Users**: Alle US-Owner und -Ersteller brauchen in Prod einen User mit `old_US_SF_ID__c` (im Fullcopy 115 User, 9 aktiv), dazu der Fallback-User "US Data Migration".
 5. **Duplicate Rules** `Standard_Account_Duplicate_Rule` und `Standard_Contact_Duplicate_Rule` für den Lauf deaktivieren. Der erste Fullcopy-Lauf scheiterte sonst mit 199 bzw. 1.846 `DUPLICATES_DETECTED`.
 6. **State/Country Integration Values**: MX Jalisco = JAL, Puebla = PUE, Baja California Sur = BCS, IE Dublin = DB.
 7. **Währung USD** aktiv.

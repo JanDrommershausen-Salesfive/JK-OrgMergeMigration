@@ -5,7 +5,7 @@ Writes nothing. Checks what broke or would break a live run:
   - target fields of each job exist and are writable for the running user (incl. audit fields)
   - trace ID fields are External ID / unique
   - value mapping targets exist as picklist values in the target
-  - every source OwnerId / CreatedById resolves to a target user via Legacy_User_id__c
+  - every source OwnerId / CreatedById resolves to a target user via old_US_SF_ID__c
   - active duplicate rules, validation rules, triggers and record-triggered flows (info)
   - USD active, records that already carry a trace ID
 
@@ -165,7 +165,15 @@ def check_job(folder, src, tgt, tgt_user):
         elif not (d["createable"] and d["updateable"]):
             readonly.append(t)
     if missing:
-        bad(f"{sobject}: {len(missing)} Zielfelder fehlen/unsichtbar (FLS?): {', '.join(missing)}")
+        known = {r["QualifiedApiName"] for r in query(
+            tgt, "SELECT QualifiedApiName FROM FieldDefinition WHERE EntityDefinition.QualifiedApiName = "
+                 f"'{sobject}'")}
+        absent = [m for m in missing if m not in known]
+        hidden = [m for m in missing if m in known]
+        if absent:
+            bad(f"{sobject}: {len(absent)} Zielfelder EXISTIEREN NICHT: {', '.join(absent)}")
+        if hidden:
+            bad(f"{sobject}: {len(hidden)} Zielfelder existieren, sind aber per Feldsicherheit unsichtbar: {', '.join(hidden)}")
     if readonly:
         bad(f"{sobject}: nicht beschreibbar: {', '.join(readonly)}")
     if not missing and not readonly:
@@ -213,7 +221,7 @@ def check_job(folder, src, tgt, tgt_user):
         if not gaps and not soft:
             ok(f"Value Mapping: alle Zielwerte ({len(rows)} Zeilen) im Ziel vorhanden")
 
-    # 4. users via Legacy_User_id__c
+    # 4. users via old_US_SF_ID__c
     if "OwnerId" in fields or "CreatedById" in fields:
         fb_ids, fb_user = set(), None
         for addon in export.get("dataRetrievedAddons", []):
@@ -222,19 +230,23 @@ def check_job(folder, src, tgt, tgt_user):
                 if m:
                     fb_ids = {k15(x.strip().strip('"')) for x in m.group(1).split(",")}
                     fb_user = k15(m.group(2))
-        tusers = query(tgt, "SELECT Id, Name, IsActive, Legacy_User_id__c FROM User WHERE Legacy_User_id__c != null")
+        if "old_US_SF_ID__c" not in describe(tgt, "User"):
+            bad("User.old_US_SF_ID__c existiert im Ziel nicht: Owner/CreatedBy-Mapping kann nicht laufen")
+            info(f"Quelle: {count(src, f'SELECT COUNT() FROM {sobject}')} {sobject}")
+            return sobject
+        tusers = query(tgt, "SELECT Id, Name, IsActive, old_US_SF_ID__c FROM User WHERE old_US_SF_ID__c != null")
         legacy = {}
         for u in tusers:
-            legacy.setdefault(k15(u["Legacy_User_id__c"]), []).append(u)
+            legacy.setdefault(k15(u["old_US_SF_ID__c"]), []).append(u)
         dupes = [k for k, v in legacy.items() if len(v) > 1]
-        info(f"Ziel: {len(tusers)} User mit Legacy_User_id__c ({sum(u['IsActive'] for u in tusers)} aktiv)")
+        info(f"Ziel: {len(tusers)} User mit old_US_SF_ID__c ({sum(u['IsActive'] for u in tusers)} aktiv)")
         if dupes:
-            bad(f"Legacy_User_id__c mehrfach vergeben: {', '.join(dupes)}")
+            bad(f"old_US_SF_ID__c mehrfach vergeben: {', '.join(dupes)}")
         if fb_user:
             if fb_user in legacy:
                 ok(f"Fallback-User {fb_user} -> {legacy[fb_user][0]['Name']} (aktiv={legacy[fb_user][0]['IsActive']})")
             else:
-                bad(f"Fallback-User {fb_user} hat im Ziel keinen User mit Legacy_User_id__c")
+                bad(f"Fallback-User {fb_user} hat im Ziel keinen User mit old_US_SF_ID__c")
         for fld in ("OwnerId", "CreatedById"):
             if fld not in fields:
                 continue
