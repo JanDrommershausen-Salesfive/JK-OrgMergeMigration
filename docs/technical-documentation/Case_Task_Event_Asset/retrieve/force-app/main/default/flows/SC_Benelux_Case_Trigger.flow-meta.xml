@@ -1,0 +1,977 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Route_Case_by_Case_Type</name>
+        <label>Route Case by Case Type</label>
+        <locationX>512</locationX>
+        <locationY>1823</locationY>
+        <actionName>routeWork</actionName>
+        <actionType>routeWork</actionType>
+        <connector>
+            <targetReference>Check_If_Language_is_Empty_2</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>serviceChannelId</name>
+            <value>
+                <stringValue>0N9Jz00000002ZhKAI</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>serviceChannelLabel</name>
+            <value>
+                <stringValue>SC Case</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>serviceChannelDevName</name>
+            <value>
+                <stringValue>SC_Case</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>routingType</name>
+            <value>
+                <stringValue>QueueBased</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>routingConfigId</name>
+        </inputParameters>
+        <inputParameters>
+            <name>routingConfigLabel</name>
+        </inputParameters>
+        <inputParameters>
+            <name>queueId</name>
+            <value>
+                <elementReference>target_queue_id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>agentId</name>
+        </inputParameters>
+        <inputParameters>
+            <name>agentLabel</name>
+        </inputParameters>
+        <inputParameters>
+            <name>queueLabel</name>
+        </inputParameters>
+        <inputParameters>
+            <name>skillOption</name>
+        </inputParameters>
+        <inputParameters>
+            <name>skillRequirementsResourceItem</name>
+        </inputParameters>
+        <inputParameters>
+            <name>botId</name>
+        </inputParameters>
+        <inputParameters>
+            <name>botLabel</name>
+        </inputParameters>
+        <inputParameters>
+            <name>externalConversationBotId</name>
+        </inputParameters>
+        <inputParameters>
+            <name>externalConversationBotLabel</name>
+        </inputParameters>
+        <inputParameters>
+            <name>copilotId</name>
+        </inputParameters>
+        <inputParameters>
+            <name>copilotLabel</name>
+        </inputParameters>
+        <inputParameters>
+            <name>agentforceEmployeeAgentId</name>
+        </inputParameters>
+        <inputParameters>
+            <name>agentforceEmployeeAgentLabel</name>
+        </inputParameters>
+        <inputParameters>
+            <name>isQueueVariable</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>routeWork</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Assign Case to commercial Sub-Queue</description>
+        <name>Assign_Commercial</name>
+        <label>Assign Commercial</label>
+        <locationX>50</locationX>
+        <locationY>1331</locationY>
+        <assignmentItems>
+            <assignToReference>target_queue_id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Commercial_Queue.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>target_type</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Commercial</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Language</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Current_Language</name>
+        <label>Assign Current Language</label>
+        <locationX>644</locationX>
+        <locationY>2039</locationY>
+        <assignmentItems>
+            <assignToReference>ContactLanguage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Language__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Case_Owner_Type</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Language_When_Empty</name>
+        <label>Assign Language When Empty</label>
+        <locationX>380</locationX>
+        <locationY>2039</locationY>
+        <assignmentItems>
+            <assignToReference>ContactLanguage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>case_language</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Case_Owner_Type</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Case to commercial Sub-Queue</description>
+        <name>Assign_Other</name>
+        <label>Assign Other</label>
+        <locationX>578</locationX>
+        <locationY>1331</locationY>
+        <assignmentItems>
+            <assignToReference>target_queue_id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Other_Queue.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>target_type</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Other</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Language</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Case to technical Sub-Queue</description>
+        <name>Assign_Technical</name>
+        <label>Assign Technical</label>
+        <locationX>314</locationX>
+        <locationY>1331</locationY>
+        <assignmentItems>
+            <assignToReference>target_queue_id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Technical_Queue.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>target_type</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Technical Problem</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Language</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>If the case is in the dispatching queue (Support D + RoW), it shall be moved to the correct sub-queue</description>
+        <name>Assign_Case_to_correct_Queue</name>
+        <label>Assign Case to correct Queue</label>
+        <locationX>512</locationX>
+        <locationY>1115</locationY>
+        <defaultConnector>
+            <targetReference>Check_If_Language_is_Empty</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Commerical</name>
+            <conditionLogic>(1 OR 2 OR 3) AND 4</conditionLogic>
+            <conditions>
+                <leftValueReference>Case_Is_Commercial_EN_DE</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Case_Is_Commercial_NL</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Case_Is_Commercial_FR</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Owner:Group.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Support_BeNeLux</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Commercial_Queue</targetReference>
+            </connector>
+            <label>Commerical</label>
+        </rules>
+        <rules>
+            <name>Technical</name>
+            <conditionLogic>(1 OR 2 OR 3) AND 4</conditionLogic>
+            <conditions>
+                <leftValueReference>Case_Is_Technical_EN_DE</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Case_Is_Technichal_NL</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Case_Is_Technical_FR</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Owner:Group.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Support_BeNeLux</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Technical_Queue</targetReference>
+            </connector>
+            <label>Technical</label>
+        </rules>
+        <rules>
+            <name>Other</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Owner:Group.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Support_BeNeLux</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Other_Queue</targetReference>
+            </connector>
+            <label>Other</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Account_Global_Visibility</name>
+        <label>Check Account Global Visibility</label>
+        <locationX>358</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Check_Subject</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Global</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Global_Visibility__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Global_Visibility</targetReference>
+            </connector>
+            <label>Is Global</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_is_New</name>
+        <label>Check if is New</label>
+        <locationX>512</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Check_Subject</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Is Updated</defaultConnectorLabel>
+        <rules>
+            <name>Is_New</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ISNEW</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Support_BeNeLux</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Account_Global_Visibility</targetReference>
+            </connector>
+            <label>Is New</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_If_Language_is_Empty</name>
+        <label>Check If Language is Empty</label>
+        <locationX>974</locationX>
+        <locationY>1223</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Language_is_Empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Language__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Language1</targetReference>
+            </connector>
+            <label>Language is Empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_If_Language_is_Empty_2</name>
+        <label>Check If Language is Empty 2</label>
+        <locationX>512</locationX>
+        <locationY>1931</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Current_Language</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Language_is_Empty_2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Language__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Language_When_Empty</targetReference>
+            </connector>
+            <label>Language is Empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Length of subject must not be longer than 40 chars. If longer, we have to shorten it.</description>
+        <name>Check_Subject</name>
+        <label>Check Subject Length</label>
+        <locationX>512</locationX>
+        <locationY>815</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Case_to_correct_Queue</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Okay</defaultConnectorLabel>
+        <rules>
+            <name>too_long</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>len_subject</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>40.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Subject</targetReference>
+            </connector>
+            <label>Too long</label>
+        </rules>
+    </decisions>
+    <description>Changed routing to Queue base</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Case_Is_Commercial_EN_DE</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+  CONTAINS({!$Record.Description}, &quot;account&quot;),
+  CONTAINS({!$Record.Description}, &quot;admin&quot;),
+  CONTAINS({!$Record.Description}, &quot;Admin-Point&quot;),
+  CONTAINS({!$Record.Description}, &quot;AdminPoint&quot;),
+  CONTAINS({!$Record.Description}, &quot;Angebot&quot;),
+  CONTAINS({!$Record.Description}, &quot;Bestellung&quot;),
+  CONTAINS({!$Record.Description}, &quot;Bestellnummer&quot;),
+  CONTAINS({!$Record.Description}, &quot;contract&quot;),
+  CONTAINS({!$Record.Description}, &quot;debit note&quot;),
+  CONTAINS({!$Record.Description}, &quot;deliver date&quot;),
+  CONTAINS({!$Record.Description}, &quot;delivery&quot;),
+  CONTAINS({!$Record.Description}, &quot;discount&quot;),
+  CONTAINS({!$Record.Description}, &quot;freight costs&quot;),
+  CONTAINS({!$Record.Description}, &quot;Gutschrift&quot;),
+  CONTAINS({!$Record.Description}, &quot;invoice&quot;),
+  CONTAINS({!$Record.Description}, &quot;JK-Point&quot;),
+  CONTAINS({!$Record.Description}, &quot;Lieferdatum&quot;),
+  CONTAINS({!$Record.Description}, &quot;Liefertermin&quot;),
+  CONTAINS({!$Record.Description}, &quot;Lieferung&quot;),
+  CONTAINS({!$Record.Description}, &quot;Mahnung&quot;),
+  CONTAINS({!$Record.Description}, &quot;Office-Point&quot;),
+  CONTAINS({!$Record.Description}, &quot;OfficePoint&quot;),
+  CONTAINS({!$Record.Description}, &quot;order&quot;),
+  CONTAINS({!$Record.Description}, &quot;order number&quot;),
+  CONTAINS({!$Record.Description}, &quot;payment&quot;),
+  CONTAINS({!$Record.Description}, &quot;payment term&quot;),
+  CONTAINS({!$Record.Description}, &quot;posts&quot;),
+  CONTAINS({!$Record.Description}, &quot;quote&quot;),
+  CONTAINS({!$Record.Description}, &quot;Rabatt&quot;),
+  CONTAINS({!$Record.Description}, &quot;Rechnung&quot;),
+  CONTAINS({!$Record.Description}, &quot;reminder&quot;),
+  CONTAINS({!$Record.Description}, &quot;return&quot;),
+  CONTAINS({!$Record.Description}, &quot;Rücksendung&quot;),
+  CONTAINS({!$Record.Description}, &quot;shipping&quot;),
+  CONTAINS({!$Record.Description}, &quot;Transportschaden&quot;),
+  CONTAINS({!$Record.Description}, &quot;Vertrag&quot;),
+  CONTAINS({!$Record.Description}, &quot;Versand&quot;),
+  CONTAINS({!$Record.Description}, &quot;Versandkosten&quot;),
+  CONTAINS({!$Record.Description}, &quot;Vorkasse&quot;),
+  CONTAINS({!$Record.Description}, &quot;Zahlung&quot;),
+  CONTAINS({!$Record.Description}, &quot;Zahlungsfrist&quot;),
+  CONTAINS({!$Record.Description}, &quot;preisanfrage&quot;)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Case_Is_Commercial_FR</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+  CONTAINS({!$Record.Description}, &quot;compte&quot;),
+  CONTAINS({!$Record.Description}, &quot;administration&quot;),
+  CONTAINS({!$Record.Description}, &quot;Admin-Point&quot;),
+  CONTAINS({!$Record.Description}, &quot;AdminPoint&quot;),
+  CONTAINS({!$Record.Description}, &quot;offre&quot;),
+  CONTAINS({!$Record.Description}, &quot;commande&quot;),
+  CONTAINS({!$Record.Description}, &quot;numéro de commande&quot;),
+  CONTAINS({!$Record.Description}, &quot;contrat&quot;),
+  CONTAINS({!$Record.Description}, &quot;note de débit&quot;),
+  CONTAINS({!$Record.Description}, &quot;date de livraison&quot;),
+  CONTAINS({!$Record.Description}, &quot;livraison&quot;),
+  CONTAINS({!$Record.Description}, &quot;remise&quot;),
+  CONTAINS({!$Record.Description}, &quot;frais de transport&quot;),
+  CONTAINS({!$Record.Description}, &quot;note de crédit&quot;),
+  CONTAINS({!$Record.Description}, &quot;facture&quot;),
+  CONTAINS({!$Record.Description}, &quot;JK-Point&quot;),
+  CONTAINS({!$Record.Description}, &quot;date de livraison&quot;),
+  CONTAINS({!$Record.Description}, &quot;délai de livraison&quot;),
+  CONTAINS({!$Record.Description}, &quot;livraison&quot;),
+  CONTAINS({!$Record.Description}, &quot;rappel&quot;),
+  CONTAINS({!$Record.Description}, &quot;Office-Point&quot;),
+  CONTAINS({!$Record.Description}, &quot;OfficePoint&quot;),
+  CONTAINS({!$Record.Description}, &quot;commande&quot;),
+  CONTAINS({!$Record.Description}, &quot;numéro de commande&quot;),
+  CONTAINS({!$Record.Description}, &quot;paiement&quot;),
+  CONTAINS({!$Record.Description}, &quot;délai de paiement&quot;),
+  CONTAINS({!$Record.Description}, &quot;écritures&quot;),
+  CONTAINS({!$Record.Description}, &quot;devis&quot;),
+  CONTAINS({!$Record.Description}, &quot;remise&quot;),
+  CONTAINS({!$Record.Description}, &quot;facture&quot;),
+  CONTAINS({!$Record.Description}, &quot;rappel&quot;),
+  CONTAINS({!$Record.Description}, &quot;retour&quot;),
+  CONTAINS({!$Record.Description}, &quot;renvoi / retour&quot;),
+  CONTAINS({!$Record.Description}, &quot;expédition&quot;),
+  CONTAINS({!$Record.Description}, &quot;dommage de transport&quot;),
+  CONTAINS({!$Record.Description}, &quot;contrat&quot;),
+  CONTAINS({!$Record.Description}, &quot;expédition&quot;),
+  CONTAINS({!$Record.Description}, &quot;frais d’expédition&quot;),
+  CONTAINS({!$Record.Description}, &quot;paiement anticipé&quot;),
+  CONTAINS({!$Record.Description}, &quot;paiement&quot;),
+  CONTAINS({!$Record.Description}, &quot;délai de paiement&quot;),
+  CONTAINS({!$Record.Description}, &quot;demande de prix&quot;)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Case_Is_Commercial_NL</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+  CONTAINS({!$Record.Description}, &quot;account&quot;),
+  CONTAINS({!$Record.Description}, &quot;administratie&quot;),
+  CONTAINS({!$Record.Description}, &quot;Admin-Point&quot;),
+  CONTAINS({!$Record.Description}, &quot;AdminPoint&quot;),
+  CONTAINS({!$Record.Description}, &quot;offerte&quot;),
+  CONTAINS({!$Record.Description}, &quot;bestelling&quot;),
+  CONTAINS({!$Record.Description}, &quot;bestelnummer&quot;),
+  CONTAINS({!$Record.Description}, &quot;contract&quot;),
+  CONTAINS({!$Record.Description}, &quot;debetnota&quot;),
+  CONTAINS({!$Record.Description}, &quot;leverdatum&quot;),
+  CONTAINS({!$Record.Description}, &quot;levering&quot;),
+  CONTAINS({!$Record.Description}, &quot;korting&quot;),
+  CONTAINS({!$Record.Description}, &quot;vrachtkosten&quot;),
+  CONTAINS({!$Record.Description}, &quot;creditnota&quot;),
+  CONTAINS({!$Record.Description}, &quot;factuur&quot;),
+  CONTAINS({!$Record.Description}, &quot;JK-Point&quot;),
+  CONTAINS({!$Record.Description}, &quot;leverdatum&quot;),
+  CONTAINS({!$Record.Description}, &quot;levertermijn&quot;),
+  CONTAINS({!$Record.Description}, &quot;levering&quot;),
+  CONTAINS({!$Record.Description}, &quot;aanmaning&quot;),
+  CONTAINS({!$Record.Description}, &quot;Office-Point&quot;),
+  CONTAINS({!$Record.Description}, &quot;OfficePoint&quot;),
+  CONTAINS({!$Record.Description}, &quot;bestelling&quot;),
+  CONTAINS({!$Record.Description}, &quot;ordernummer&quot;),
+  CONTAINS({!$Record.Description}, &quot;betaling&quot;),
+  CONTAINS({!$Record.Description}, &quot;betalingstermijn&quot;),
+  CONTAINS({!$Record.Description}, &quot;boekingen&quot;),
+  CONTAINS({!$Record.Description}, &quot;offerte&quot;),
+  CONTAINS({!$Record.Description}, &quot;korting&quot;),
+  CONTAINS({!$Record.Description}, &quot;factuur&quot;),
+  CONTAINS({!$Record.Description}, &quot;herinnering&quot;),
+  CONTAINS({!$Record.Description}, &quot;retour&quot;),
+  CONTAINS({!$Record.Description}, &quot;retourzending&quot;),
+  CONTAINS({!$Record.Description}, &quot;verzending&quot;),
+  CONTAINS({!$Record.Description}, &quot;transportschade&quot;),
+  CONTAINS({!$Record.Description}, &quot;contract&quot;),
+  CONTAINS({!$Record.Description}, &quot;verzending&quot;),
+  CONTAINS({!$Record.Description}, &quot;verzendkosten&quot;),
+  CONTAINS({!$Record.Description}, &quot;vooruitbetaling&quot;),
+  CONTAINS({!$Record.Description}, &quot;betaling&quot;),
+  CONTAINS({!$Record.Description}, &quot;betalingstermijn&quot;),
+  CONTAINS({!$Record.Description}, &quot;prijsaanvraag&quot;),
+  CONTAINS({!$Record.Description}, &quot;klantaccount&quot;),
+  CONTAINS({!$Record.Description}, &quot;aanbod&quot;),
+  CONTAINS({!$Record.Description}, &quot;leverdatum&quot;),
+  CONTAINS({!$Record.Description}, &quot;order&quot;),
+  CONTAINS({!$Record.Description}, &quot;posten&quot;),
+  CONTAINS({!$Record.Description}, &quot;aanmaning&quot;),
+  CONTAINS({!$Record.Description}, &quot;retournering&quot;)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Case_Is_Technical_EN_DE</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+  CONTAINS({!$Record.Description}, &quot;Absturz&quot;),
+  CONTAINS({!$Record.Description}, &quot;assembly&quot;),
+  CONTAINS({!$Record.Description}, &quot;Beschwerde&quot;),
+  CONTAINS({!$Record.Description}, &quot;complaint&quot;),
+  CONTAINS({!$Record.Description}, &quot;crack&quot;),
+  CONTAINS({!$Record.Description}, &quot;damage&quot;),
+  CONTAINS({!$Record.Description}, &quot;Demontage&quot;),
+  CONTAINS({!$Record.Description}, &quot;Dokumentation&quot;),
+  CONTAINS({!$Record.Description}, &quot;documentation&quot;),
+  CONTAINS({!$Record.Description}, &quot;disassembly&quot;),
+  CONTAINS({!$Record.Description}, &quot;Display&quot;),
+  CONTAINS({!$Record.Description}, &quot;display&quot;),
+  CONTAINS({!$Record.Description}, &quot;electric&quot;),
+  CONTAINS({!$Record.Description}, &quot;Elektrik&quot;),
+  CONTAINS({!$Record.Description}, &quot;Error&quot;),
+  CONTAINS({!$Record.Description}, &quot;error&quot;),
+  CONTAINS({!$Record.Description}, &quot;Fehler&quot;),
+  CONTAINS({!$Record.Description}, &quot;Fall&quot;),
+  CONTAINS({!$Record.Description}, &quot;fault&quot;),
+  CONTAINS({!$Record.Description}, &quot;Installation&quot;),
+  CONTAINS({!$Record.Description}, &quot;installation&quot;),
+  CONTAINS({!$Record.Description}, &quot;Meldung&quot;),
+  CONTAINS({!$Record.Description}, &quot;Mechanik&quot;),
+  CONTAINS({!$Record.Description}, &quot;maintenance&quot;),
+  CONTAINS({!$Record.Description}, &quot;Montage&quot;),
+  CONTAINS({!$Record.Description}, &quot;Riss&quot;),
+  CONTAINS({!$Record.Description}, &quot;Schaden&quot;),
+  CONTAINS({!$Record.Description}, &quot;Software&quot;),
+  CONTAINS({!$Record.Description}, &quot;software&quot;),
+  CONTAINS({!$Record.Description}, &quot;Störung&quot;),
+  CONTAINS({!$Record.Description}, &quot;TechDok&quot;),
+  CONTAINS({!$Record.Description}, &quot;Transport&quot;),
+  CONTAINS({!$Record.Description}, &quot;transport&quot;),
+  CONTAINS({!$Record.Description}, &quot;Wartung&quot;),
+  CONTAINS({!$Record.Description}, &quot;Lampen wechsel&quot;),
+  CONTAINS({!$Record.Description}, &quot;kaput&quot;),
+  CONTAINS({!$Record.Description}, &quot;ersetzen&quot;),
+  CONTAINS({!$Record.Description}, &quot;inspektion&quot;)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Case_Is_Technical_FR</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+  CONTAINS({!$Record.Description}, &quot;panne&quot;),
+  CONTAINS({!$Record.Description}, &quot;plantage&quot;),
+  CONTAINS({!$Record.Description}, &quot;montage&quot;),
+  CONTAINS({!$Record.Description}, &quot;plainte&quot;),
+  CONTAINS({!$Record.Description}, &quot;fissure&quot;),
+  CONTAINS({!$Record.Description}, &quot;dommage&quot;),
+  CONTAINS({!$Record.Description}, &quot;démontage&quot;),
+  CONTAINS({!$Record.Description}, &quot;documentation&quot;),
+  CONTAINS({!$Record.Description}, &quot;documentation&quot;),
+  CONTAINS({!$Record.Description}, &quot;démontage&quot;),
+  CONTAINS({!$Record.Description}, &quot;écran&quot;),
+  CONTAINS({!$Record.Description}, &quot;écran&quot;),
+  CONTAINS({!$Record.Description}, &quot;électrique&quot;),
+  CONTAINS({!$Record.Description}, &quot;installation&quot;),
+  CONTAINS({!$Record.Description}, &quot;erreur&quot;),
+  CONTAINS({!$Record.Description}, &quot;défaut&quot;),
+  CONTAINS({!$Record.Description}, &quot;notification&quot;),
+  CONTAINS({!$Record.Description}, &quot;signalement&quot;),
+  CONTAINS({!$Record.Description}, &quot;mécanique&quot;),
+  CONTAINS({!$Record.Description}, &quot;maintenance&quot;),
+  CONTAINS({!$Record.Description}, &quot;fissure&quot;),
+  CONTAINS({!$Record.Description}, &quot;dommage&quot;),
+  CONTAINS({!$Record.Description}, &quot;logiciel&quot;),
+  CONTAINS({!$Record.Description}, &quot;logiciel&quot;),
+  CONTAINS({!$Record.Description}, &quot;dysfonctionnement&quot;),
+  CONTAINS({!$Record.Description}, &quot;documentation technique&quot;),
+  CONTAINS({!$Record.Description}, &quot;transport&quot;),
+  CONTAINS({!$Record.Description}, &quot;entretien&quot;),
+  CONTAINS({!$Record.Description}, &quot;remplacement de lampe&quot;),
+  CONTAINS({!$Record.Description}, &quot;cassé / en panne&quot;),
+  CONTAINS({!$Record.Description}, &quot;remplacer&quot;),
+  CONTAINS({!$Record.Description}, &quot;inspection&quot;)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Case_Is_Technichal_NL</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+  CONTAINS({!$Record.Description}, &quot;crash&quot;),
+  CONTAINS({!$Record.Description}, &quot;montage&quot;),
+  CONTAINS({!$Record.Description}, &quot;klacht&quot;),
+  CONTAINS({!$Record.Description}, &quot;klacht&quot;),
+  CONTAINS({!$Record.Description}, &quot;scheur&quot;),
+  CONTAINS({!$Record.Description}, &quot;schade&quot;),
+  CONTAINS({!$Record.Description}, &quot;demontage&quot;),
+  CONTAINS({!$Record.Description}, &quot;Documentatie&quot;),
+  CONTAINS({!$Record.Description}, &quot;documentatie&quot;),
+  CONTAINS({!$Record.Description}, &quot;demontage&quot;),
+  CONTAINS({!$Record.Description}, &quot;Display &quot;),
+  CONTAINS({!$Record.Description}, &quot;display &quot;),
+  CONTAINS({!$Record.Description}, &quot;elektrisch&quot;),
+  CONTAINS({!$Record.Description}, &quot;elektra &quot;),
+  CONTAINS({!$Record.Description}, &quot;Fout&quot;),
+  CONTAINS({!$Record.Description}, &quot;fout&quot;),
+  CONTAINS({!$Record.Description}, &quot;fout&quot;),
+  CONTAINS({!$Record.Description}, &quot;geval&quot;),
+  CONTAINS({!$Record.Description}, &quot;storing&quot;),
+  CONTAINS({!$Record.Description}, &quot;Installatie&quot;),
+  CONTAINS({!$Record.Description}, &quot;installatie&quot;),
+  CONTAINS({!$Record.Description}, &quot;melding&quot;),
+  CONTAINS({!$Record.Description}, &quot;mechanica&quot;),
+  CONTAINS({!$Record.Description}, &quot;onderhoud&quot;),
+  CONTAINS({!$Record.Description}, &quot;montage&quot;),
+  CONTAINS({!$Record.Description}, &quot;scheur&quot;),
+  CONTAINS({!$Record.Description}, &quot;schade&quot;),
+  CONTAINS({!$Record.Description}, &quot;software&quot;),
+  CONTAINS({!$Record.Description}, &quot;storing&quot;),
+  CONTAINS({!$Record.Description}, &quot;technische documentatie&quot;),
+  CONTAINS({!$Record.Description}, &quot;Transport&quot;),
+  CONTAINS({!$Record.Description}, &quot;transport&quot;),
+  CONTAINS({!$Record.Description}, &quot;onderhoud&quot;),
+  CONTAINS({!$Record.Description}, &quot;Lampenwissel&quot;),
+  CONTAINS({!$Record.Description}, &quot;kapot&quot;),
+  CONTAINS({!$Record.Description}, &quot;vervangen&quot;),
+  CONTAINS({!$Record.Description}, &quot;inspectie&quot;),
+  CONTAINS({!$Record.Description}, &quot;gestopt&quot;),
+  CONTAINS({!$Record.Description}, &quot;installatie&quot;),
+  CONTAINS({!$Record.Description}, &quot;bezwaar&quot;),
+  CONTAINS({!$Record.Description}, &quot;afbreken&quot;),
+  CONTAINS({!$Record.Description}, &quot;de-installeren&quot;),
+  CONTAINS({!$Record.Description}, &quot;Scherm&quot;),
+  CONTAINS({!$Record.Description}, &quot;scherm&quot;),
+  CONTAINS({!$Record.Description}, &quot;elektronisch&quot;),
+  CONTAINS({!$Record.Description}, &quot;elektrische installatie&quot;),
+  CONTAINS({!$Record.Description}, &quot;Error&quot;),
+  CONTAINS({!$Record.Description}, &quot;error&quot;),
+  CONTAINS({!$Record.Description}, &quot;defect&quot;),
+  CONTAINS({!$Record.Description}, &quot;nazicht&quot;)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>case_language</name>
+        <dataType>String</dataType>
+        <expression>IF ( {!$Record.RecordType.DeveloperName}=&quot;Support_BeNeLux&quot;,
+IF (ISBLANK(TEXT({!$Record.Contact.SC_Language__c)}),&quot;English&quot;,TEXT({!$Record.Contact.SC_Language__c})),
+IF (ISBLANK(TEXT({!$Record.Contact.SC_Language__c)}),&quot;&quot;,TEXT({!$Record.Contact.SC_Language__c}))
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ISNEW</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>len_subject</name>
+        <dataType>Number</dataType>
+        <expression>LEN({!$Record.Subject})</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>subject_short</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Record.Subject}, 40)</expression>
+    </formulas>
+    <interviewLabel>SC Benelux Case Trigger {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SC Benelux Case Trigger</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Commercial_Queue</name>
+        <label>Get Commercial Queue</label>
+        <locationX>50</locationX>
+        <locationY>1223</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Commercial</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Support_Benelux_Commercial</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Other_Queue</name>
+        <label>Get Other Queue</label>
+        <locationX>578</locationX>
+        <locationY>1223</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Other</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Support_Benelux_Other</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Technical_Queue</name>
+        <label>Get Technical Queue</label>
+        <locationX>314</locationX>
+        <locationY>1223</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Technical</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Support_Benelux_Technical</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Update Case Owner with target queue (sub-queue) id, update case type depending on sub-queue, update language with related contact&apos;s language</description>
+        <name>Update_Case_Owner_Type</name>
+        <label>Update Case Owner, Type, Language</label>
+        <locationX>512</locationX>
+        <locationY>2231</locationY>
+        <inputAssignments>
+            <field>Language__c</field>
+            <value>
+                <elementReference>ContactLanguage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>target_queue_id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <elementReference>target_type</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Global_Visibility</name>
+        <label>Update Global Visibility</label>
+        <locationX>226</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>Check_Subject</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Global_Visibility__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update Case Language</description>
+        <name>Update_Language</name>
+        <label>Update Language</label>
+        <locationX>512</locationX>
+        <locationY>1715</locationY>
+        <connector>
+            <targetReference>Route_Case_by_Case_Type</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Language__c</field>
+            <value>
+                <elementReference>case_language</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update Case Language</description>
+        <name>Update_Language1</name>
+        <label>Update Language</label>
+        <locationX>842</locationX>
+        <locationY>1331</locationY>
+        <inputAssignments>
+            <field>Language__c</field>
+            <value>
+                <elementReference>case_language</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Shorten subject, write original subject into separate field</description>
+        <name>Update_Subject</name>
+        <label>Update Subject</label>
+        <locationX>380</locationX>
+        <locationY>923</locationY>
+        <connector>
+            <targetReference>Assign_Case_to_correct_Queue</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>SC_Original_Subject__c</field>
+            <value>
+                <elementReference>$Record.Subject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>subject_short</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>386</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_if_is_New</targetReference>
+        </connector>
+        <filterFormula>{!$Record.RecordType.DeveloperName}=  &quot;Support_BeNeLux&quot;</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>ContactLanguage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>currentItem_Filter_Dispatching_Queue</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Group</objectType>
+    </variables>
+    <variables>
+        <name>target_queue_id</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>target_type</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

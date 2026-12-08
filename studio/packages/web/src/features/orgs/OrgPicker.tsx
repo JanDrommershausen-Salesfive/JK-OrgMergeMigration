@@ -32,7 +32,6 @@ export function OrgPicker({ open, onClose, current }: Props) {
     const [source, setSource] = useState<string | null>(current.source || null);
     const [target, setTarget] = useState<string | null>(current.target || null);
     const [confirming, setConfirming] = useState(false);
-    const [typedAlias, setTypedAlias] = useState('');
 
     const orgs = available.data?.orgs ?? [];
     const byAlias = (alias: string | null) => orgs.find((o) => o.alias === alias);
@@ -42,7 +41,6 @@ export function OrgPicker({ open, onClose, current }: Props) {
         src && tgt && src.orgId === tgt.orgId ? 'Quelle und Ziel sind dieselbe Org.' : null;
     const close = () => {
         setConfirming(false);
-        setTypedAlias('');
         select.reset();
         onClose();
     };
@@ -105,19 +103,10 @@ export function OrgPicker({ open, onClose, current }: Props) {
                         {!src.isSandbox && ' Die Produktivquelle wird als Ziel gesperrt.'}
                     </p>
                     {!tgt.isSandbox && (
-                        <div className="mt-3 rounded-xl border border-bad p-3">
-                            <p role="alert" className="text-[13px] font-bold text-bad">
-                                Achtung: Das Ziel ist eine PRODUKTIVORG. Live-Läufe schreiben echte
-                                Daten. Zur Bestätigung den Alias des Ziels eintippen:
-                            </p>
-                            <input
-                                aria-label="Alias des Produktivziels zur Bestätigung"
-                                className="mt-2 w-full rounded-lg border border-grey-line px-3 py-2 font-mono text-sm"
-                                placeholder={tgt.alias ?? ''}
-                                value={typedAlias}
-                                onChange={(e) => setTypedAlias(e.target.value)}
-                            />
-                        </div>
+                        <p role="alert" className="mt-3 text-[13px] font-bold text-bad">
+                            Achtung: Das Ziel ist eine Produktivorg. Live-Läufe schreiben echte
+                            Daten.
+                        </p>
                     )}
                     {select.isError && (
                         <p role="alert" className="mt-3 text-[13px] text-bad">
@@ -133,17 +122,12 @@ export function OrgPicker({ open, onClose, current }: Props) {
                             Zurück
                         </Button>
                         <Button
-                            disabled={
-                                select.isPending || (!tgt.isSandbox && typedAlias !== tgt.alias)
-                            }
+                            disabled={select.isPending}
                             onClick={() =>
                                 select.mutate(
                                     {
                                         sourceAlias: source as string,
-                                        targetAlias: target as string,
-                                        ...(tgt.isSandbox
-                                            ? {}
-                                            : { confirmProductionTarget: typedAlias })
+                                        targetAlias: target as string
                                     },
                                     { onSuccess: close }
                                 )

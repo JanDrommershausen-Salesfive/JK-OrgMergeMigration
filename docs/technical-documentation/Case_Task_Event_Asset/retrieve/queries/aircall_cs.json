@@ -1,0 +1,59 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000001Nwp7"
+        },
+        "QualifiedApiName": "aircall__Aircall_AI__c"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000001Nwp7.Share"
+        },
+        "QualifiedApiName": "aircall__Aircall_AI__Share"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000001Nwp7.Tag"
+        },
+        "QualifiedApiName": "aircall__Aircall_AI__Tag"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000001Nwp7.ChangeEvent"
+        },
+        "QualifiedApiName": "aircall__Aircall_AI__ChangeEvent"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000001Nv6g"
+        },
+        "QualifiedApiName": "aircall2gp__OmnichannelSyncWebhook__c"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000001Nv6g.Tag"
+        },
+        "QualifiedApiName": "aircall2gp__OmnichannelSyncWebhook__Tag"
+      },
+      {
+        "attributes": {
+          "type": "EntityDefinition",
+          "url": "/services/data/v68.0/sobjects/EntityDefinition/01IJz000001Nv6g.ChangeEvent"
+        },
+        "QualifiedApiName": "aircall2gp__OmnichannelSyncWebhook__ChangeEvent"
+      }
+    ],
+    "totalSize": 7,
+    "done": true
+  },
+  "warnings": []
+}

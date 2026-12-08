@@ -1,0 +1,82 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000ajmdIAA"
+        },
+        "Name": "SC_AssetTrigger",
+        "NamespacePrefix": null,
+        "TableEnumOrId": "Asset",
+        "LengthWithoutComments": 165,
+        "ApiVersion": 61,
+        "IsValid": true
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000ajmeIAA"
+        },
+        "Name": "SC_CaseTrigger",
+        "NamespacePrefix": null,
+        "TableEnumOrId": "Case",
+        "LengthWithoutComments": 162,
+        "ApiVersion": 61,
+        "IsValid": true
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000a8fGIAQ"
+        },
+        "Name": "TR004_Event_BeforeDelete",
+        "NamespacePrefix": "FSL",
+        "TableEnumOrId": "Event",
+        "LengthWithoutComments": 124,
+        "ApiVersion": 66,
+        "IsValid": true
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000a8fHIAQ"
+        },
+        "Name": "TR004_Event_BeforeInsert",
+        "NamespacePrefix": "FSL",
+        "TableEnumOrId": "Event",
+        "LengthWithoutComments": 125,
+        "ApiVersion": 66,
+        "IsValid": true
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000a8fIIAQ"
+        },
+        "Name": "TR004_Event_BeforeUpdate",
+        "NamespacePrefix": "FSL",
+        "TableEnumOrId": "Event",
+        "LengthWithoutComments": 143,
+        "ApiVersion": 66,
+        "IsValid": true
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000005SSBOIA4"
+        },
+        "Name": "TaskTrigger",
+        "NamespacePrefix": "aircall",
+        "TableEnumOrId": "Task",
+        "LengthWithoutComments": 679,
+        "ApiVersion": 65,
+        "IsValid": true
+      }
+    ],
+    "totalSize": 6,
+    "done": true
+  },
+  "warnings": []
+}

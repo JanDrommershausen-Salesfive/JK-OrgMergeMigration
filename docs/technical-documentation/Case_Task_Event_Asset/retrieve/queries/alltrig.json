@@ -1,0 +1,289 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJ7000000CgVvIAK"
+        },
+        "Name": "Log",
+        "TableEnumOrId": "Log__c",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJ7000000CgVwIAK"
+        },
+        "Name": "LogEntry",
+        "TableEnumOrId": "LogEntry__c",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJ7000000CgVxIAK"
+        },
+        "Name": "LogEntryEvent",
+        "TableEnumOrId": "LogEntryEvent__e",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJ7000000CgVyIAK"
+        },
+        "Name": "LogEntryTag",
+        "TableEnumOrId": "LogEntryTag__c",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJ7000000CgVzIAK"
+        },
+        "Name": "LoggerScenario",
+        "TableEnumOrId": "LoggerScenario__c",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJ7000000CgW0IAK"
+        },
+        "Name": "LoggerTag",
+        "TableEnumOrId": "LoggerTag__c",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000aY6PIAU"
+        },
+        "Name": "B2B_ProductTranslationTrigger",
+        "TableEnumOrId": "B2B_ProductTranslation__c",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000aY6QIAU"
+        },
+        "Name": "OrderTrigger",
+        "TableEnumOrId": "Order",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000ajmcIAA"
+        },
+        "Name": "SC_AccountTrigger",
+        "TableEnumOrId": "Account",
+        "Status": "Inactive"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000ajmdIAA"
+        },
+        "Name": "SC_AssetTrigger",
+        "TableEnumOrId": "Asset",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000ajmeIAA"
+        },
+        "Name": "SC_CaseTrigger",
+        "TableEnumOrId": "Case",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000ajmfIAA"
+        },
+        "Name": "SC_ContactTrigger",
+        "TableEnumOrId": "Contact",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000ajmgIAA"
+        },
+        "Name": "SC_EmailMessageTrigger",
+        "TableEnumOrId": "EmailMessage",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000ajmhIAA"
+        },
+        "Name": "SC_ServiceAppointmentTrigger",
+        "TableEnumOrId": "ServiceAppointment",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000000ajmiIAA"
+        },
+        "Name": "SC_WorkOrderTrigger",
+        "TableEnumOrId": "WorkOrder",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000001KRQ5IAO"
+        },
+        "Name": "UserTrigger",
+        "TableEnumOrId": "User",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000002o0gPIAQ"
+        },
+        "Name": "ProductCategoryScheduleTrigger",
+        "TableEnumOrId": "ProductCategorySchedule__c",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000003rz0lIAA"
+        },
+        "Name": "ProductTrigger",
+        "TableEnumOrId": "Product2",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000004IYTxIAO"
+        },
+        "Name": "CartItemTrigger",
+        "TableEnumOrId": "CartItem",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000005Am3hIAC"
+        },
+        "Name": "B2B_PaymentSessionTrigger",
+        "TableEnumOrId": "B2B_PaymentSession__c",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000005DD1NIAW"
+        },
+        "Name": "EntitlementProductTrigger",
+        "TableEnumOrId": "CommerceEntitlementProduct",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000005DD1OIAW"
+        },
+        "Name": "ProductCategoryProductTrigger",
+        "TableEnumOrId": "ProductCategoryProduct",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000005DD1PIAW"
+        },
+        "Name": "ProductMediaTrigger",
+        "TableEnumOrId": "ProductMedia",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000006DmeTIAS"
+        },
+        "Name": "InvoiceTrigger",
+        "TableEnumOrId": "Invoice__c",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qJz000006DmeUIAS"
+        },
+        "Name": "SAPDocumentTrigger",
+        "TableEnumOrId": "SAP_Document__c",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qTy00000OyOcjIAF"
+        },
+        "Name": "SC_WorkStepTrigger",
+        "TableEnumOrId": "WorkStep",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qTy00000PZDX3IAP"
+        },
+        "Name": "CommerceMaintenanceTrigger",
+        "TableEnumOrId": "Commerce_Maintenance__c",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qTy00000UpBQ1IAN"
+        },
+        "Name": "SC_ServiceReportTrigger",
+        "TableEnumOrId": "ServiceReport",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qTy00000W3Ru5IAF"
+        },
+        "Name": "SC_ProductConsumedTrigger",
+        "TableEnumOrId": "ProductConsumed",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qTy00000WOkbyIAD"
+        },
+        "Name": "dlrs_OrderItemTrigger",
+        "TableEnumOrId": "OrderItem",
+        "Status": "Active"
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qTy00000WOkbzIAD"
+        },
+        "Name": "dlrs_QuoteLineItemTrigger",
+        "TableEnumOrId": "QuoteLineItem",
+        "Status": "Active"
+      }
+    ],
+    "totalSize": 31,
+    "done": true
+  },
+  "warnings": []
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Avoid_Payment_Received_Cancelation</fullName>
+    <active>true</active>
+    <description>Prevents inconsistent cancellations: blocks updates where Status changes from Payment Received → Order Cancelled while Cancellation Reason is set to Payment Not Received in the same save.</description>
+    <errorConditionFormula>AND(
+ISCHANGED(Status),
+ISPICKVAL(PRIORVALUE(Status), &quot;Payment Received&quot;),
+ISPICKVAL(Status, &quot;Order Cancelled&quot;),
+ISPICKVAL(Cancellation_Reason__c, &quot;Payment Not Received&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>Cancellation_Reason__c</errorDisplayField>
+    <errorMessage>Invalid combination: If the order was Payment Received and is now being set to Order Cancelled, the Cancellation Reason cannot be Payment Not Received.</errorMessage>
+</ValidationRule>

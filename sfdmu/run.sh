@@ -32,12 +32,13 @@ read_project() {
     console.log(need(p.source && p.source.orgId, "source.orgId"));
     console.log(need(p.target && p.target.orgId, "target.orgId"));
     console.log(p.projectPath || "");
+    console.log((p.allowedProductionTargetOrgIds || []).join(","));
     for (const id of p.protectedOrgIds || []) console.log(id);
   ' "$PROJECT_FILE"
 }
 PROJECT_VALUES=()
 while IFS= read -r line; do PROJECT_VALUES+=("$line"); done < <(read_project)
-if [[ ${#PROJECT_VALUES[@]} -lt 5 ]]; then
+if [[ ${#PROJECT_VALUES[@]} -lt 6 ]]; then
   echo "ABORT: could not read ${PROJECT_FILE}." >&2
   exit 1
 fi
@@ -46,6 +47,8 @@ TARGET_ALIAS="${PROJECT_VALUES[1]}"
 EXPECTED_SOURCE_ID="${PROJECT_VALUES[2]}"
 EXPECTED_TARGET_ID="${PROJECT_VALUES[3]}"
 PROJECT_PATH="${PROJECT_VALUES[4]}"
+# Production orgs the project explicitly allows as migration target (comma separated, set by hand in the file).
+ALLOWED_PROD_TARGET_IDS="${PROJECT_VALUES[5]}"
 
 # A copied project folder may carry a migration.project.json from somewhere else: refuse it.
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd -P)"
@@ -57,7 +60,7 @@ fi
 
 # Known production org IDs. The target must never resolve to one of these.
 PROD_ORG_IDS=()
-if [[ ${#PROJECT_VALUES[@]} -gt 5 ]]; then PROD_ORG_IDS=("${PROJECT_VALUES[@]:5}"); fi
+if [[ ${#PROJECT_VALUES[@]} -gt 6 ]]; then PROD_ORG_IDS=("${PROJECT_VALUES[@]:6}"); fi
 
 OBJECT_DIR_NAME="${1:-}"
 if [[ -z "$OBJECT_DIR_NAME" || ! -f "${SCRIPT_DIR}/${OBJECT_DIR_NAME}/export.json" ]]; then
@@ -116,8 +119,14 @@ if [[ "$TARGET_ID" != "$EXPECTED_TARGET_ID"* ]]; then
   exit 1
 fi
 
+TARGET_IS_ALLOWED_PROD=0
+IFS=',' read -r -a ALLOWED_IDS <<< "$ALLOWED_PROD_TARGET_IDS"
+for allowed_id in ${ALLOWED_IDS[@]+"${ALLOWED_IDS[@]}"}; do
+  if [[ -n "$allowed_id" && "${TARGET_ID:0:15}" == "${allowed_id:0:15}" ]]; then TARGET_IS_ALLOWED_PROD=1; fi
+done
+
 for prod_id in ${PROD_ORG_IDS[@]+"${PROD_ORG_IDS[@]}"}; do
-  if [[ "$TARGET_ID" == "$prod_id"* ]]; then
+  if [[ "$TARGET_IS_ALLOWED_PROD" == "0" && "$TARGET_ID" == "$prod_id"* ]]; then
     echo "ABORT: target org ID ${TARGET_ID} matches a known production org. Refusing to write." >&2
     exit 1
   fi
@@ -133,6 +142,9 @@ if [[ "$LIVE" == "1" ]]; then
   MODE_LABEL="live"
   echo ""
   echo "LIVE RUN — this will write to ${TARGET_ALIAS} (${TARGET_DOMAIN})."
+  if [[ "$TARGET_IS_ALLOWED_PROD" == "1" ]]; then
+    echo "WARNING: ${TARGET_ALIAS} is a PRODUCTION org, explicitly allowed in migration.project.json."
+  fi
   read -r -p "Type the target alias '${TARGET_ALIAS}' to confirm: " CONFIRM
   if [[ "$CONFIRM" != "$TARGET_ALIAS" ]]; then
     echo "Confirmation did not match. Aborting." >&2

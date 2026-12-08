@@ -43,7 +43,7 @@ Erwartung: 0 Fehler. Warnungen zu inaktiven Ownern sind ok, wenn die Rechte aus 
 Studio sperrt Produktivorgs als Ziel. Seit diesem Branch gibt es dafür eine bewusste Freigabe in `migration.project.json` (lokal, nicht im Git):
 
 1. Org-ID holen: `sf org display -o jk-eu-production` → `Org Id`.
-2. In `migration.project.json` von Hand ergänzen: `"productionTargetOrgId": "<EU-Prod-Org-ID>"`. `protectedOrgIds` behält die US-Prod-ID `00DDn000006CppDMAS`.
+2. In `migration.project.json` von Hand ergänzen: `"allowedProductionTargetOrgIds": ["<EU-Prod-Org-ID>"]`. `protectedOrgIds` behält die US-Prod-ID `00DDn000006CppDMAS`.
 3. `npm run studio`, dann "Orgs auswählen": Quelle `jk-us-production`, Ziel `jk-eu-production`. Nur genau diese Produktivorg ist als Ziel wählbar. Die Bestätigung zeigt einen roten Produktiv-Hinweis.
 4. Optional `"name"` in `migration.project.json` auf "jk-us-production → jk-eu-production" ändern. Der alte Name nennt noch CDEV5.
 

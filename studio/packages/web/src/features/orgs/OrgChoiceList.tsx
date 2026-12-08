@@ -15,7 +15,7 @@ export function OrgChoiceList({ role, title, orgs, value, onChange }: Props) {
             <legend className="mb-2 text-xs font-bold text-digital-blue">{title}</legend>
             <ul className="m-0 max-h-72 list-none overflow-auto rounded-xl border border-grey-line p-1">
                 {orgs.map((o) => {
-                    const reason = disabledReason(o);
+                    const reason = disabledReason(o, role);
                     const selected = !!o.alias && o.alias === value;
                     return (
                         <li key={o.username}>

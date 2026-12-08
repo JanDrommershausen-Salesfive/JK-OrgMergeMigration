@@ -1,0 +1,26 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "NamedCredential",
+          "url": "/services/data/v68.0/tooling/sobjects/NamedCredential/0XAJz0000000dxROAQ"
+        },
+        "DeveloperName": "Generic_Payment_Named_Credential",
+        "Endpoint": "https://localhost.com"
+      },
+      {
+        "attributes": {
+          "type": "NamedCredential",
+          "url": "/services/data/v68.0/tooling/sobjects/NamedCredential/0XAJz0000000dxSOAQ"
+        },
+        "DeveloperName": "SAP_Services",
+        "Endpoint": null
+      }
+    ],
+    "totalSize": 2,
+    "done": true
+  },
+  "warnings": []
+}

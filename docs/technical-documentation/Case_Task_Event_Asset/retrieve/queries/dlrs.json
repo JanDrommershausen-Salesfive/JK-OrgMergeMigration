@@ -1,0 +1,28 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qTy00000WOkbyIAD"
+        },
+        "Name": "dlrs_OrderItemTrigger",
+        "TableEnumOrId": "OrderItem",
+        "NamespacePrefix": null
+      },
+      {
+        "attributes": {
+          "type": "ApexTrigger",
+          "url": "/services/data/v68.0/tooling/sobjects/ApexTrigger/01qTy00000WOkbzIAD"
+        },
+        "Name": "dlrs_QuoteLineItemTrigger",
+        "TableEnumOrId": "QuoteLineItem",
+        "NamespacePrefix": null
+      }
+    ],
+    "totalSize": 2,
+    "done": true
+  },
+  "warnings": []
+}

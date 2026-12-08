@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Edit_When_SAP_Id_Set</fullName>
+    <active>false</active>
+    <description>Prevents updates when SC_SAP_Notification_Id__c is set, except for System Administrators.</description>
+    <errorConditionFormula>AND(NOT(ISNEW()), NOT(ISBLANK(SC_SAP_Notification_Id__c)), $Profile.Name &lt;&gt; &quot;System Administrator&quot;)</errorConditionFormula>
+    <errorDisplayField>SC_SAP_Notification_Id__c</errorDisplayField>
+    <errorMessage>This Case cannot be edited because it has already been transferred to SAP.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,316 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GTy00000ai7tuMAA"
+        },
+        "Id": "00GTy00000ai7tuMAA",
+        "DeveloperName": "JK_Accounting",
+        "Name": "Accounting"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GTy00000ai7tvMAA"
+        },
+        "Id": "00GTy00000ai7tvMAA",
+        "DeveloperName": "JK_Advanced_Service_Queue",
+        "Name": "Advanced Service Queue"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GTy00000UiedBMAR"
+        },
+        "Id": "00GTy00000UiedBMAR",
+        "DeveloperName": "JK_CS_Commercial",
+        "Name": "JK CS Commercial"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GTy00000VgmJKMAZ"
+        },
+        "Id": "00GTy00000VgmJKMAZ",
+        "DeveloperName": "JK_CS_Complete",
+        "Name": "JK CS Complete"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GTy00000VglVJMAZ"
+        },
+        "Id": "00GTy00000VglVJMAZ",
+        "DeveloperName": "JK_CS_Technical",
+        "Name": "JK CS Technical"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GTy00000ai7twMAA"
+        },
+        "Id": "00GTy00000ai7twMAA",
+        "DeveloperName": "JK_Enhancement_Request",
+        "Name": "Enhancement Request"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GTy00000ai7txMAA"
+        },
+        "Id": "00GTy00000ai7txMAA",
+        "DeveloperName": "JK_Implementation",
+        "Name": "Implementation"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz00000HZbSjMAL"
+        },
+        "Id": "00GJz00000HZbSjMAL",
+        "DeveloperName": "JK_Sales_BackOffice",
+        "Name": "JK Sales Back-Office"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz00000HZbSkMAL"
+        },
+        "Id": "00GJz00000HZbSkMAL",
+        "DeveloperName": "JK_Sales_BeNeLux",
+        "Name": "JK Sales BeNeLux"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GTy00000YS5dtMAD"
+        },
+        "Id": "00GTy00000YS5dtMAD",
+        "DeveloperName": "JK_Sales_Benelux_Inside_Sales",
+        "Name": "JK Sales Benelux Inside Sales"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GTy00000YS5duMAD"
+        },
+        "Id": "00GTy00000YS5duMAD",
+        "DeveloperName": "JK_Sales_DE_Inside_Sales",
+        "Name": "JK Sales DE Inside Sales"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz00000HZbSlMAL"
+        },
+        "Id": "00GJz00000HZbSlMAL",
+        "DeveloperName": "JK_Sales_Germany",
+        "Name": "JK Sales Germany"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz00000SShrVMAT"
+        },
+        "Id": "00GJz00000SShrVMAT",
+        "DeveloperName": "JK_Sales_Homepage_BE",
+        "Name": "JK Sales Homepage BE"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz00000SShrWMAT"
+        },
+        "Id": "00GJz00000SShrWMAT",
+        "DeveloperName": "JK_Sales_Homepage_DE",
+        "Name": "JK Sales Homepage DE"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz00000SShrXMAT"
+        },
+        "Id": "00GJz00000SShrXMAT",
+        "DeveloperName": "JK_Sales_Homepage_LU",
+        "Name": "JK Sales Homepage LU"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz00000SShrYMAT"
+        },
+        "Id": "00GJz00000SShrYMAT",
+        "DeveloperName": "JK_Sales_Homepage_NL",
+        "Name": "JK Sales Homepage NL"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz00000SShrZMAT"
+        },
+        "Id": "00GJz00000SShrZMAT",
+        "DeveloperName": "JK_Sales_Homepage_UK",
+        "Name": "JK Sales Homepage UK"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz00000SShraMAD"
+        },
+        "Id": "00GJz00000SShraMAD",
+        "DeveloperName": "JK_Sales_Homepage_US",
+        "Name": "JK Sales Homepage US"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GTy00000ai7tyMAA"
+        },
+        "Id": "00GTy00000ai7tyMAA",
+        "DeveloperName": "JK_SunLync_Level_2",
+        "Name": "SunLync Level 2"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GTy00000ai7tzMAA"
+        },
+        "Id": "00GTy00000ai7tzMAA",
+        "DeveloperName": "JK_SunLync_Level_3",
+        "Name": "SunLync Level 3"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GTy00000ai7u0MAA"
+        },
+        "Id": "00GTy00000ai7u0MAA",
+        "DeveloperName": "JK_Technician",
+        "Name": "Technician"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz00000HqEI1MAN"
+        },
+        "Id": "00GJz00000HqEI1MAN",
+        "DeveloperName": "Knowledge_Translation_EN",
+        "Name": "Knowledge Translation - EN"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz00000NPpyAMAT"
+        },
+        "Id": "00GJz00000NPpyAMAT",
+        "DeveloperName": "Knowledge_Translation_NL",
+        "Name": "Knowledge Translation - NL"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00G7Q000004pKwFUAU"
+        },
+        "Id": "00G7Q000004pKwFUAU",
+        "DeveloperName": "service_case",
+        "Name": "Service-Kundenvorgang"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GTy00000ai7u1MAA"
+        },
+        "Id": "00GTy00000ai7u1MAA",
+        "DeveloperName": "SunLync_Level_1",
+        "Name": "SunLync Level 1"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz000005aNpdMAE"
+        },
+        "Id": "00GJz000005aNpdMAE",
+        "DeveloperName": "Support_BeNeLux",
+        "Name": "Support BeNeLux"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz00000PT3U1MAL"
+        },
+        "Id": "00GJz00000PT3U1MAL",
+        "DeveloperName": "Support_Benelux_Commercial",
+        "Name": "Support Benelux - Commercial"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz00000PT3U2MAL"
+        },
+        "Id": "00GJz00000PT3U2MAL",
+        "DeveloperName": "Support_Benelux_Other",
+        "Name": "Support Benelux - Other"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz00000PT3U3MAL"
+        },
+        "Id": "00GJz00000PT3U3MAL",
+        "DeveloperName": "Support_Benelux_Technical",
+        "Name": "Support Benelux - Technical"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz000006n3HVMAY"
+        },
+        "Id": "00GJz000006n3HVMAY",
+        "DeveloperName": "Support_DE_Commercial",
+        "Name": "Support DE - Commercial"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz000006n4qEMAQ"
+        },
+        "Id": "00GJz000006n4qEMAQ",
+        "DeveloperName": "Support_DE_Other",
+        "Name": "Support DE - Other"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz000005aNpeMAE"
+        },
+        "Id": "00GJz000005aNpeMAE",
+        "DeveloperName": "Support_DE_RoW",
+        "Name": "Support DE & RoW"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GJz000006nBy9MAE"
+        },
+        "Id": "00GJz000006nBy9MAE",
+        "DeveloperName": "Support_DE_Technical",
+        "Name": "Support DE - Technical"
+      },
+      {
+        "attributes": {
+          "type": "Group",
+          "url": "/services/data/v68.0/sobjects/Group/00GTy00000ai7u2MAA"
+        },
+        "Id": "00GTy00000ai7u2MAA",
+        "DeveloperName": "Support_Level_1",
+        "Name": "Support Level 1"
+      }
+    ],
+    "totalSize": 34,
+    "done": true
+  },
+  "warnings": []
+}

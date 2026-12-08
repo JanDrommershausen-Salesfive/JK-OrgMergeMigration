@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Asset_Name_max_40_Chars</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF( LEN( Name )&gt;40 , true, false)</errorConditionFormula>
+    <errorMessage>The maximum allowed characters for the Asset Name are set to 40 due to SAP limitations.
+Please check the entered value and make sure it does not exceed the limit.</errorMessage>
+</ValidationRule>

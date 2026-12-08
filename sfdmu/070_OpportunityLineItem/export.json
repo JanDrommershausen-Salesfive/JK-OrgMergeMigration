@@ -25,7 +25,7 @@
       "externalId": "Id",
       "useFieldMapping": true,
       "fieldMapping": [
-        { "sourceField": "Id", "targetField": "OpportunityLineItemCrossOrgTraceID__c" }
+        { "sourceField": "Id", "targetField": "OpportunityProductCrossOrgTraceID__c" }
       ]
     }
   ]

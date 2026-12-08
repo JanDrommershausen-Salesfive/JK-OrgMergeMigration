@@ -1,0 +1,78 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "ValidationRule",
+          "url": "/services/data/v68.0/tooling/sobjects/ValidationRule/03dJz0000003bcXIAQ"
+        },
+        "Id": "03dJz0000003bcXIAQ",
+        "ValidationName": "Asset_Name_max_40_Chars",
+        "Active": true,
+        "EntityDefinition": {
+          "attributes": {
+            "type": "EntityDefinition",
+            "url": "/services/data/v68.0/tooling/sobjects/EntityDefinition/Asset"
+          },
+          "QualifiedApiName": "Asset"
+        },
+        "ErrorMessage": "The maximum allowed characters for the Asset Name are set to 40 due to SAP limitations.\nPlease check the entered value and make sure it does not exceed the limit."
+      },
+      {
+        "attributes": {
+          "type": "ValidationRule",
+          "url": "/services/data/v68.0/tooling/sobjects/ValidationRule/03dJz0000004DBZIA2"
+        },
+        "Id": "03dJz0000004DBZIA2",
+        "ValidationName": "Ensure_Asset_Belongs_To_Account",
+        "Active": true,
+        "EntityDefinition": {
+          "attributes": {
+            "type": "EntityDefinition",
+            "url": "/services/data/v68.0/tooling/sobjects/EntityDefinition/Case"
+          },
+          "QualifiedApiName": "Case"
+        },
+        "ErrorMessage": "The selected Asset must be related to the specified Account. Please choose an Asset that belongs to the selected Account."
+      },
+      {
+        "attributes": {
+          "type": "ValidationRule",
+          "url": "/services/data/v68.0/tooling/sobjects/ValidationRule/03dJz0000004DBaIAM"
+        },
+        "Id": "03dJz0000004DBaIAM",
+        "ValidationName": "Validate_Point_of_Contact",
+        "Active": false,
+        "EntityDefinition": {
+          "attributes": {
+            "type": "EntityDefinition",
+            "url": "/services/data/v68.0/tooling/sobjects/EntityDefinition/Case"
+          },
+          "QualifiedApiName": "Case"
+        },
+        "ErrorMessage": "You must provide either an Account or a Service Partner Contact. Please ensure the required fields are correctly filled before saving the record."
+      },
+      {
+        "attributes": {
+          "type": "ValidationRule",
+          "url": "/services/data/v68.0/tooling/sobjects/ValidationRule/03dJz000000BfZJIA0"
+        },
+        "Id": "03dJz000000BfZJIA0",
+        "ValidationName": "Prevent_Edit_When_SAP_Id_Set",
+        "Active": false,
+        "EntityDefinition": {
+          "attributes": {
+            "type": "EntityDefinition",
+            "url": "/services/data/v68.0/tooling/sobjects/EntityDefinition/Case"
+          },
+          "QualifiedApiName": "Case"
+        },
+        "ErrorMessage": "This Case cannot be edited because it has already been transferred to SAP."
+      }
+    ],
+    "totalSize": 4,
+    "done": true
+  },
+  "warnings": []
+}

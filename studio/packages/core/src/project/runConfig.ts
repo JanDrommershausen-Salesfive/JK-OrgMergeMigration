@@ -16,7 +16,7 @@ export interface RunConfig {
     source: OrgPin | null; // null: Orgs noch nicht ausgewählt
     target: OrgPin | null;
     protectedOrgIds: string[];
-    productionTargetOrgId: string | null; // bewusst freigegebene Produktivorg als Ziel
+    allowedProductionTargetOrgIds: string[];
     // Gesetzt, wenn eine migration.project.json aus einem anderen Ordner vorliegt (wird ignoriert).
     staleProjectPath: string | null;
 }
@@ -51,7 +51,7 @@ export function fromProject(projectDir: string, project: ProjectConfig): RunConf
         source: project.source,
         target: project.target,
         protectedOrgIds: project.protectedOrgIds,
-        productionTargetOrgId: project.productionTargetOrgId ?? null,
+        allowedProductionTargetOrgIds: project.allowedProductionTargetOrgIds,
         staleProjectPath: null
     };
 }
@@ -65,7 +65,7 @@ function unconfigured(projectDir: string): RunConfig {
         source: null,
         target: null,
         protectedOrgIds: [],
-        productionTargetOrgId: null,
+        allowedProductionTargetOrgIds: [],
         staleProjectPath: null
     };
 }

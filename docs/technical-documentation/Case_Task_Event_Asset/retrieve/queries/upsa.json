@@ -1,0 +1,206 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "PermissionSetAssignment",
+          "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaTy00000dag0gKAA"
+        },
+        "PermissionSet": {
+          "attributes": {
+            "type": "PermissionSet",
+            "url": "/services/data/v68.0/sobjects/PermissionSet/0PSJz000000CTPdOAO"
+          },
+          "Name": "JK_Bypass_Validation_Rule",
+          "Profile": null
+        }
+      },
+      {
+        "attributes": {
+          "type": "PermissionSetAssignment",
+          "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaJz00000W4ayYKAR"
+        },
+        "PermissionSet": {
+          "attributes": {
+            "type": "PermissionSet",
+            "url": "/services/data/v68.0/sobjects/PermissionSet/0PSJz000000CTftOAG"
+          },
+          "Name": "JK_Sales_Delete",
+          "Profile": null
+        }
+      },
+      {
+        "attributes": {
+          "type": "PermissionSetAssignment",
+          "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaJz00000V5ne9KAB"
+        },
+        "PermissionSet": {
+          "attributes": {
+            "type": "PermissionSet",
+            "url": "/services/data/v68.0/sobjects/PermissionSet/0PSJz000000CTnpOAG"
+          },
+          "Name": "JK_Sales_PSG_Sales_Manager",
+          "Profile": null
+        }
+      },
+      {
+        "attributes": {
+          "type": "PermissionSetAssignment",
+          "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaJz00000V5neAKAR"
+        },
+        "PermissionSet": {
+          "attributes": {
+            "type": "PermissionSet",
+            "url": "/services/data/v68.0/sobjects/PermissionSet/0PSJz000000CTpROAW"
+          },
+          "Name": "JK_Sales_PSG_Inside_Sales_Rep",
+          "Profile": null
+        }
+      },
+      {
+        "attributes": {
+          "type": "PermissionSetAssignment",
+          "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaJz00000WsxQTKAZ"
+        },
+        "PermissionSet": {
+          "attributes": {
+            "type": "PermissionSet",
+            "url": "/services/data/v68.0/sobjects/PermissionSet/0PSJz000000CZgLOAW"
+          },
+          "Name": "Create_Audit_Fields",
+          "Profile": null
+        }
+      },
+      {
+        "attributes": {
+          "type": "PermissionSetAssignment",
+          "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaJz00000eUXsMKAW"
+        },
+        "PermissionSet": {
+          "attributes": {
+            "type": "PermissionSet",
+            "url": "/services/data/v68.0/sobjects/PermissionSet/0PSJz000000HA6DOAW"
+          },
+          "Name": "Set_Audit_Fields_upon_Record_Creation",
+          "Profile": null
+        }
+      },
+      {
+        "attributes": {
+          "type": "PermissionSetAssignment",
+          "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaTy00000dMab3KAC"
+        },
+        "PermissionSet": {
+          "attributes": {
+            "type": "PermissionSet",
+            "url": "/services/data/v68.0/sobjects/PermissionSet/0PSTy000000GCGXOA4"
+          },
+          "Name": "CLM_Administrator",
+          "Profile": null
+        }
+      },
+      {
+        "attributes": {
+          "type": "PermissionSetAssignment",
+          "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaTy00000dMab4KAC"
+        },
+        "PermissionSet": {
+          "attributes": {
+            "type": "PermissionSet",
+            "url": "/services/data/v68.0/sobjects/PermissionSet/0PSTy000000GCGbOAO"
+          },
+          "Name": "DocuSign_Administrator",
+          "Profile": null
+        }
+      },
+      {
+        "attributes": {
+          "type": "PermissionSetAssignment",
+          "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaTy00000dMab5KAC"
+        },
+        "PermissionSet": {
+          "attributes": {
+            "type": "PermissionSet",
+            "url": "/services/data/v68.0/sobjects/PermissionSet/0PSTy000000GCGgOAO"
+          },
+          "Name": "DocuSign_User",
+          "Profile": null
+        }
+      },
+      {
+        "attributes": {
+          "type": "PermissionSetAssignment",
+          "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaTy00000dW3fTKAS"
+        },
+        "PermissionSet": {
+          "attributes": {
+            "type": "PermissionSet",
+            "url": "/services/data/v68.0/sobjects/PermissionSet/0PSTy000000GNqHOAW"
+          },
+          "Name": "JK_Sales_Quote_SAP_Order",
+          "Profile": null
+        }
+      },
+      {
+        "attributes": {
+          "type": "PermissionSetAssignment",
+          "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaTy00000dW3fUKAS"
+        },
+        "PermissionSet": {
+          "attributes": {
+            "type": "PermissionSet",
+            "url": "/services/data/v68.0/sobjects/PermissionSet/0PSTy000000GNrtOAG"
+          },
+          "Name": "JK_Sales_Quote_SAP_Simulate",
+          "Profile": null
+        }
+      },
+      {
+        "attributes": {
+          "type": "PermissionSetAssignment",
+          "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaTy00000dYI0wKAG"
+        },
+        "PermissionSet": {
+          "attributes": {
+            "type": "PermissionSet",
+            "url": "/services/data/v68.0/sobjects/PermissionSet/0PSTy000000GYNVOA4"
+          },
+          "Name": "Data_Migration",
+          "Profile": null
+        }
+      },
+      {
+        "attributes": {
+          "type": "PermissionSetAssignment",
+          "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaTy00000ddPRdKAM"
+        },
+        "PermissionSet": {
+          "attributes": {
+            "type": "PermissionSet",
+            "url": "/services/data/v68.0/sobjects/PermissionSet/0PSTy000000GYNiOAO"
+          },
+          "Name": "JK_Quote_Address_Selector",
+          "Profile": null
+        }
+      },
+      {
+        "attributes": {
+          "type": "PermissionSetAssignment",
+          "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaTy00000ddQWQKA2"
+        },
+        "PermissionSet": {
+          "attributes": {
+            "type": "PermissionSet",
+            "url": "/services/data/v68.0/sobjects/PermissionSet/0PSTy000000GYNnOAO"
+          },
+          "Name": "JK_Sap_Quote_Simulation",
+          "Profile": null
+        }
+      }
+    ],
+    "totalSize": 14,
+    "done": true
+  },
+  "warnings": []
+}

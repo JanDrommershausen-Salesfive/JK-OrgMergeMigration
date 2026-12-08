@@ -1,0 +1,26 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "User",
+          "url": "/services/data/v68.0/sobjects/User/005Jz00000CL8IDIA1"
+        },
+        "Username": "salesfive.devops@jk-group.net",
+        "Profile": {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eJz00000ANU4TIAX"
+          },
+          "Name": "External System Administrator"
+        },
+        "IsActive": true,
+        "UserType": "Standard"
+      }
+    ],
+    "totalSize": 1,
+    "done": true
+  },
+  "warnings": []
+}

@@ -14,11 +14,20 @@ const org = (over: Partial<AvailableOrg>): AvailableOrg => ({
 });
 
 describe('disabledReason', () => {
-    it('erlaubt Produktivorgs als Ziel (Bestätigung folgt im Dialog)', () => {
-        expect(disabledReason(org({}))).toBeNull();
+    it('sperrt Produktivorgs als Ziel, nicht als Quelle', () => {
+        expect(disabledReason(org({}), 'target')).toMatch(/gesperrt/);
+        expect(disabledReason(org({}), 'source')).toBeNull();
+    });
+
+    it('erlaubt eine freigegebene Produktivorg als Ziel', () => {
+        expect(disabledReason(org({ productionTargetAllowed: true }), 'target')).toBeNull();
+    });
+
+    it('erlaubt Sandboxes als Ziel', () => {
+        expect(disabledReason(org({ isSandbox: true }), 'target')).toBeNull();
     });
 
     it('sperrt Orgs ohne Alias', () => {
-        expect(disabledReason(org({ alias: null }))).toMatch(/Alias/);
+        expect(disabledReason(org({ alias: null }), 'source')).toMatch(/Alias/);
     });
 });
