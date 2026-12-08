@@ -1,0 +1,146 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "SF_Support",
+        "Status": "Closed",
+        "c": 72
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "Support_DE_RoW",
+        "Status": "Reopened",
+        "c": 3
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "SF_Support",
+        "Status": "Dev intern (Gitlab)",
+        "c": 4
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "Support_DE_RoW",
+        "Status": "Working",
+        "c": 2
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "Support_DE_RoW",
+        "Status": "Waiting on Customer",
+        "c": 3
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "Support_BeNeLux",
+        "Status": "Closed",
+        "c": 1903
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "SF_Support",
+        "Status": "Dev extern (Jira)",
+        "c": 8
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "Support_DE_RoW",
+        "Status": "New",
+        "c": 5
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "Support_BeNeLux",
+        "Status": "Waiting on Customer",
+        "c": 1
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "Support_BeNeLux",
+        "Status": "New",
+        "c": 5
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "Support_DE_RoW",
+        "Status": "Closed",
+        "c": 9234
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "Support_BeNeLux",
+        "Status": "Working",
+        "c": 1
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "SF_Support",
+        "Status": "Definition",
+        "c": 14
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "SF_Support",
+        "Status": "Testing",
+        "c": 4
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "Support_BeNeLux",
+        "Status": "Reopened",
+        "c": 3
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "SF_Support",
+        "Status": "Working",
+        "c": 3
+      },
+      {
+        "attributes": {
+          "type": "AggregateResult"
+        },
+        "rt": "SF_Support",
+        "Status": "New",
+        "c": 9
+      }
+    ],
+    "totalSize": 17,
+    "done": true
+  },
+  "warnings": []
+}

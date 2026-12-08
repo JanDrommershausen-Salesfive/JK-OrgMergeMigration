@@ -1,0 +1,25 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "WorkflowFieldUpdate",
+          "url": "/services/data/v68.0/tooling/sobjects/WorkflowFieldUpdate/04Y7Q0000001lgGUAQ"
+        },
+        "Id": "04Y7Q0000001lgGUAQ",
+        "Name": "Ändert die Kundenvorgangspriorität zu \"H",
+        "EntityDefinition": {
+          "attributes": {
+            "type": "EntityDefinition",
+            "url": "/services/data/v68.0/tooling/sobjects/EntityDefinition/Case"
+          },
+          "QualifiedApiName": "Case"
+        }
+      }
+    ],
+    "totalSize": 1,
+    "done": true
+  },
+  "warnings": []
+}

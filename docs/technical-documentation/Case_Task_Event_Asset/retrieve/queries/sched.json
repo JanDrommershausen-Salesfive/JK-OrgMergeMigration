@@ -1,0 +1,304 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08e7Q00000kdfVHQAY"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08a7Q00000jawDtQAI"
+          },
+          "Name": "Metalytics Data Loader Job for Org : 00D7Q00000Ch276"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000SusjxIAB"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000SvySLIAZ"
+          },
+          "Name": "CommSitemapJob-00D7Q00000Ch276-0DMJ7000000Gmq3"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000SusjyIAB"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000SvySMIAZ"
+          },
+          "Name": "CommIncrementalSitemapJob-00D7Q00000Ch276-0DMJ7000000Gmq3"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000h4Or6IAE"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000h65CSIAY"
+          },
+          "Name": "CommIncrementalSitemapJob-00D7Q00000Ch276-0DMJz0000002Y8s"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000ig98pIAA"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000ihvOJIAY"
+          },
+          "Name": "73b7abd4-ffb7-b485-66a3-b81d2a52030d"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000jvuA1IAI"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000jxj5dIAA"
+          },
+          "Name": "93036dfa-df0d-71f4-b0d0-b67701b00e0b"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000oDbWPIA0"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000oFWsPIAW"
+          },
+          "Name": "CommSitemapJob-00D7Q00000Ch276-0DMJz0000002Y8s"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000rJT9SIAW"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000rLTJqIAO"
+          },
+          "Name": "7a40779c-fc48-f8c2-3846-3985a0b8f1eb"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000s36WSIAY"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000s57poIAA"
+          },
+          "Name": "Order_SCHED_Mark_Payment_Not_Received-1"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000s3BG0IAM"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000s5CXkIAM"
+          },
+          "Name": "CommIncrementalSitemapJob-00D7Q00000Ch276-0DMJz0000007s26"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000t0mZdIAI"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000t2osHIAQ"
+          },
+          "Name": "CommSitemapJob-00D7Q00000Ch276-0DMJz0000007s26"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000tRWKHIA4"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000tTYoDIAW"
+          },
+          "Name": "CommSitemapJob-00D7Q00000Ch276-0DMJz000000BQiM"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000tRWKIIA4"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000tTYoEIAW"
+          },
+          "Name": "CommIncrementalSitemapJob-00D7Q00000Ch276-0DMJz000000BQiM"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000tVQ9uIAG"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000tXSh4IAG"
+          },
+          "Name": "StockSync SAP->SF (Benelux)"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000wofHvIAI"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000wqiehIAA"
+          },
+          "Name": "CommSitemapJob-00D7Q00000Ch276-0DMJz0000004ASE"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000wofHwIAI"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000wqieiIAA"
+          },
+          "Name": "CommIncrementalSitemapJob-00D7Q00000Ch276-0DMJz0000004ASE"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eJz00000xA9BMIA0"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aJz00000xCCmeIAG"
+          },
+          "Name": "StockSync SAP->SF (DE)"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eTy00000t5Q2DIAU"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aTy00000rFeOPIA0"
+          },
+          "Name": "1ce2333d-1dc0-edf5-b4ea-9c30dc3e23ad"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eTy00000u1nBKIAY"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aTy00000sBuhKIAS"
+          },
+          "Name": "ORPHAN_PAYMENTS_SWEEPER_00D7Q00000Ch276"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eTy00000wWj8fIAC"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aTy00000ugSZ7IAM"
+          },
+          "Name": "OrderIngestionJob_00D7Q00000Ch276"
+        },
+        "State": "WAITING"
+      },
+      {
+        "attributes": {
+          "type": "CronTrigger",
+          "url": "/services/data/v68.0/sobjects/CronTrigger/08eTy00000wWj8gIAC"
+        },
+        "CronJobDetail": {
+          "attributes": {
+            "type": "CronJobDetail",
+            "url": "/services/data/v68.0/sobjects/CronJobDetail/08aTy00000ugSZ8IAM"
+          },
+          "Name": "CheckoutSweeperJob_00D7Q00000Ch276"
+        },
+        "State": "WAITING"
+      }
+    ],
+    "totalSize": 21,
+    "done": true
+  },
+  "warnings": []
+}

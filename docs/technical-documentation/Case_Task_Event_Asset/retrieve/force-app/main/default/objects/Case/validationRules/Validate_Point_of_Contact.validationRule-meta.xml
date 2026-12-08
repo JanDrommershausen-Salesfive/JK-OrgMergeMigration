@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Point_of_Contact</fullName>
+    <active>false</active>
+    <description>AccountId and SC_Service_Partner_Contact__c cannot both be null → Ensures at least one of these fields is filled.
+It is not triggered for the creation of Cases from Email to Case (Origin = Email).</description>
+    <errorConditionFormula>AND(
+    NOT($Profile.Name = &quot;System Administrator&quot;),
+    RecordType.DeveloperName = &quot;Support_DE_RoW&quot;,
+    ISBLANK(SC_Service_Partner_Contact__c),
+    ISBLANK(AccountId),
+    NOT(
+        AND(
+            ISNEW(),
+            ISPICKVAL(Origin, &apos;Email&apos;)
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>You must provide either an Account or a Service Partner Contact. Please ensure the required fields are correctly filled before saving the record.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,40 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "BusinessHours",
+          "url": "/services/data/v68.0/sobjects/BusinessHours/01m7Q000000g2VvQAI"
+        },
+        "Id": "01m7Q000000g2VvQAI",
+        "Name": "Default",
+        "IsActive": false,
+        "IsDefault": false
+      },
+      {
+        "attributes": {
+          "type": "BusinessHours",
+          "url": "/services/data/v68.0/sobjects/BusinessHours/01mJz000000jJCzIAM"
+        },
+        "Id": "01mJz000000jJCzIAM",
+        "Name": "BeNeLux",
+        "IsActive": true,
+        "IsDefault": false
+      },
+      {
+        "attributes": {
+          "type": "BusinessHours",
+          "url": "/services/data/v68.0/sobjects/BusinessHours/01mJz000000jJEbIAM"
+        },
+        "Id": "01mJz000000jJEbIAM",
+        "Name": "JK DE & RoW",
+        "IsActive": true,
+        "IsDefault": true
+      }
+    ],
+    "totalSize": 3,
+    "done": true
+  },
+  "warnings": []
+}

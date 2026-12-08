@@ -1,0 +1,11 @@
+US_Queue_Name,US_Queue_DeveloperName,Cases_gesamt,davon_offen,EU_Queue_Id,Aktuell_in_EU,Hinweis
+Customer Support,Customer_Support,9826,2,keine gleichnamige EU-Queue,Fallback-User US Data Migration,Entscheidung ausstehend
+Technician,Technician,771,30,00GTy00000ai7u0MAA,gleichnamige EU-Queue,Zugeordnet 2026-12-07
+SunLync Level 1,SunLync_Level_1,731,0,00GTy00000ai7u1MAA,gleichnamige EU-Queue,Zugeordnet 2026-12-07
+Advanced Service Queue,Advanced_Service_Queue,727,0,00GTy00000ai7tvMAA,gleichnamige EU-Queue,Zugeordnet 2026-12-07
+SunLync Level 2,SunLync_Level_2,426,0,00GTy00000ai7tyMAA,gleichnamige EU-Queue,Zugeordnet 2026-12-07
+SunLync Level 3,SunLync_Level_3,161,60,00GTy00000ai7tzMAA,gleichnamige EU-Queue,Zugeordnet 2026-12-07
+Enhancement Request,Enhancement_Request,145,87,00GTy00000ai7twMAA,gleichnamige EU-Queue,Zugeordnet 2026-12-07
+Implementation,Implementation,9,2,00GTy00000ai7txMAA,gleichnamige EU-Queue,Zugeordnet 2026-12-07
+Support Level 2,Support_Level_2,1,1,keine gleichnamige EU-Queue,Fallback-User US Data Migration,Entscheidung ausstehend
+Support Level 1,Support_Level_1,1,1,00GTy00000ai7u2MAA,gleichnamige EU-Queue,Zugeordnet 2026-12-07

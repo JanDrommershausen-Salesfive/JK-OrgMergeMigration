@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AutoResponseRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <autoResponseRule>
+        <fullName>Autoresponder</fullName>
+        <active>true</active>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Contact.SC_Language__c</field>
+                <operation>equals</operation>
+                <value>German</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Support DE &amp; RoW</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>EmailMessage.FromAddress</field>
+                <operation>notEqual</operation>
+                <value>no-reply@jkamerica.com</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <replyToEmail>service@jk-globalservice.de</replyToEmail>
+            <senderEmail>noreply@jk-globalservice.de</senderEmail>
+            <senderName>JK-Global Service</senderName>
+            <template>JKEmailTemplates/Autoresponder_German_1734115612510</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Contact.SC_Language__c</field>
+                <operation>notEqual</operation>
+                <value>German</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Support DE &amp; RoW</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>EmailMessage.FromAddress</field>
+                <operation>notEqual</operation>
+                <value>no-reply@jkamerica.com</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <replyToEmail>service@jk-globalservice.de</replyToEmail>
+            <senderEmail>noreply@jk-globalservice.de</senderEmail>
+            <senderName>JK-Global Service</senderName>
+            <template>JKEmailTemplates/Autoresponder_English_1734115723659</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Contact.SC_Language__c</field>
+                <operation>equals</operation>
+                <value>German</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Support BeNeLux</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>noreply@jk-benelux.com</senderEmail>
+            <senderName>JK-Benelux Service</senderName>
+            <template>JKEmailTemplates/Autoresponder_Benelux_German_1773409114756</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Contact.SC_Language__c</field>
+                <operation>equals</operation>
+                <value>English</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Support BeNeLux</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>noreply@jk-benelux.com</senderEmail>
+            <senderName>JK-Benelux Service</senderName>
+            <template>JKEmailTemplates/Autoresponder_Benelux_English_1773409159388</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Contact.SC_Language__c</field>
+                <operation>equals</operation>
+                <value>Dutch</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Support BeNeLux</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>noreply@jk-benelux.com</senderEmail>
+            <senderName>JK-Benelux Service</senderName>
+            <template>JKEmailTemplates/Autoresponder_Dutch_1773399699230</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Contact.SC_Language__c</field>
+                <operation>equals</operation>
+                <value>French</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Support BeNeLux</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>noreply@jk-benelux.com</senderEmail>
+            <senderName>JK-Benelux Service</senderName>
+            <template>JKEmailTemplates/Autoresponder_French_1773402709591</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.CaseNumber</field>
+                <operation>notEqual</operation>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Support DE &amp; RoW</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>EmailMessage.FromAddress</field>
+                <operation>notEqual</operation>
+                <value>no-reply@jkamerica.com</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <replyToEmail>service@jk-globalservice.de</replyToEmail>
+            <senderEmail>noreply@jk-globalservice.de</senderEmail>
+            <senderName>JK-Global Service</senderName>
+            <template>JKEmailTemplates/Autoresponder_English_No_Contact_1734115667034</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.CaseNumber</field>
+                <operation>notEqual</operation>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Support BeNeLux</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>noreply@jk-benelux.com</senderEmail>
+            <senderName>JK-Benelux Service</senderName>
+            <template>JKEmailTemplates/Autoresponder_Benelux_Dutch_No_Contact_1777380604295</template>
+        </ruleEntry>
+    </autoResponseRule>
+</AutoResponseRules>

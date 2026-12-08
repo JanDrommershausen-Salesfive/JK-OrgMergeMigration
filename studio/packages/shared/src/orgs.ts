@@ -62,7 +62,9 @@ export const AvailableOrgSchema = z.object({
     instanceUrl: z.string(),
     isSandbox: z.boolean(),
     isScratch: z.boolean(),
-    status: z.string()
+    status: z.string(),
+    // Produktivorg, die das Projekt ausdrücklich als Migrationsziel freigegeben hat.
+    productionTargetAllowed: z.boolean().optional()
 });
 export type AvailableOrg = z.infer<typeof AvailableOrgSchema>;
 
@@ -71,6 +73,11 @@ export type AvailableOrgsResponse = z.infer<typeof AvailableOrgsResponseSchema>;
 
 // Neue Org per Browser-Login anmelden (sf org login web).
 export const OrgAliasSchema = z.string().regex(/^[A-Za-z0-9][\w.-]{0,39}$/, 'Ungültiger Alias');
+
+// Bereits angemeldete Orgs können Leerzeichen im Alias haben (z. B. "JK EU Prod"). Kein führendes Zeichen außer Buchstabe/Ziffer.
+export const ExistingOrgAliasSchema = z
+    .string()
+    .regex(/^[A-Za-z0-9][\w .-]{0,59}$/, 'Ungültiger Alias');
 
 export const LoginRequestSchema = z.object({
     alias: OrgAliasSchema,
@@ -85,7 +92,7 @@ export type ReloginRequest = z.infer<typeof ReloginRequestSchema>;
 
 // Quelle und Ziel für das Projekt festlegen (pinnt die Org-IDs).
 export const SelectOrgsRequestSchema = z.object({
-    sourceAlias: OrgAliasSchema,
-    targetAlias: OrgAliasSchema
+    sourceAlias: ExistingOrgAliasSchema,
+    targetAlias: ExistingOrgAliasSchema
 });
 export type SelectOrgsRequest = z.infer<typeof SelectOrgsRequestSchema>;

@@ -1,4 +1,35 @@
 {
+  "dataRetrievedAddons": [
+    {
+      "module": "core:RecordsTransform",
+      "args": {
+        "fields": [
+          {
+            "alias": "aname",
+            "sourceObject": "Asset",
+            "sourceField": "Name"
+          },
+          {
+            "alias": "adesc",
+            "sourceObject": "Asset",
+            "sourceField": "Description"
+          }
+        ],
+        "transformations": [
+          {
+            "targetObject": "Asset",
+            "targetField": "Description",
+            "formula": "formula.aname.length > 40 ? ((formula.adesc ? formula.adesc + '\\n\\n' : '') + 'Originalname: ' + formula.aname) : formula.adesc"
+          },
+          {
+            "targetObject": "Asset",
+            "targetField": "Name",
+            "formula": "formula.aname.length > 40 ? formula.aname.substring(0, 40).trim() : formula.aname"
+          }
+        ]
+      }
+    }
+  ],
   "objects": [
     {
       "query": "SELECT Id FROM User",
@@ -8,7 +39,7 @@
       "fieldMapping": [
         {
           "sourceField": "Id",
-          "targetField": "Legacy_User_id__c"
+          "targetField": "old_US_SF_ID__c"
         }
       ]
     },

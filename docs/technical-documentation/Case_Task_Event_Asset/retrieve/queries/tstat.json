@@ -1,0 +1,60 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "TaskStatus",
+          "url": "/services/data/v68.0/sobjects/TaskStatus/01J7Q00001JKo2MUAT"
+        },
+        "MasterLabel": "Wird ausgeführt",
+        "ApiName": "In Progress",
+        "IsClosed": false,
+        "IsDefault": false
+      },
+      {
+        "attributes": {
+          "type": "TaskStatus",
+          "url": "/services/data/v68.0/sobjects/TaskStatus/01J7Q00001JKo2NUAT"
+        },
+        "MasterLabel": "Auf jemand anderen warten",
+        "ApiName": "Waiting on someone else",
+        "IsClosed": false,
+        "IsDefault": false
+      },
+      {
+        "attributes": {
+          "type": "TaskStatus",
+          "url": "/services/data/v68.0/sobjects/TaskStatus/01J7Q00001JKo2OUAT"
+        },
+        "MasterLabel": "Abgeschlossen",
+        "ApiName": "Completed",
+        "IsClosed": true,
+        "IsDefault": false
+      },
+      {
+        "attributes": {
+          "type": "TaskStatus",
+          "url": "/services/data/v68.0/sobjects/TaskStatus/01J7Q00001JKo2PUAT"
+        },
+        "MasterLabel": "Zurückgestellt",
+        "ApiName": "Deferred",
+        "IsClosed": false,
+        "IsDefault": false
+      },
+      {
+        "attributes": {
+          "type": "TaskStatus",
+          "url": "/services/data/v68.0/sobjects/TaskStatus/01J7Q00001JKo2QUAT"
+        },
+        "MasterLabel": "Nicht gestartet",
+        "ApiName": "Not Started",
+        "IsClosed": false,
+        "IsDefault": true
+      }
+    ],
+    "totalSize": 5,
+    "done": true
+  },
+  "warnings": []
+}

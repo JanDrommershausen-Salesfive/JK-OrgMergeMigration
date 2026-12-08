@@ -7,7 +7,10 @@
       "externalId": "Id",
       "useFieldMapping": true,
       "fieldMapping": [
-        { "sourceField": "Id", "targetField": "ProductCrossOrgTraceID__c" }
+        {
+          "sourceField": "Id",
+          "targetField": "ProductCrossOrgTraceID__c"
+        }
       ]
     },
     {
@@ -16,16 +19,22 @@
       "externalId": "Id",
       "useFieldMapping": true,
       "fieldMapping": [
-        { "sourceField": "Id", "targetField": "Pricebook2CrossOrgTraceID__c" }
+        {
+          "sourceField": "Id",
+          "targetField": "Pricebook2CrossOrgTraceID__c"
+        }
       ]
     },
     {
-      "query": "SELECT Id, IsActive, Pricebook2Id, Product2Id, UnitPrice, UseStandardPrice FROM PricebookEntry",
+      "query": "SELECT Id, IsActive, Pricebook2Id, Product2Id, UnitPrice, UseStandardPrice FROM PricebookEntry WHERE Pricebook2.IsStandard = false",
       "operation": "Upsert",
       "externalId": "Id",
       "useFieldMapping": true,
       "fieldMapping": [
-        { "sourceField": "Id", "targetField": "PriceBookEntryCrossOrgTraceID__c" }
+        {
+          "sourceField": "Id",
+          "targetField": "PriceBookEntryCrossOrgTraceID__c"
+        }
       ]
     }
   ]

@@ -1,0 +1,4287 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000oKvN9IAK"
+        },
+        "ApiName": "Account_Screen_CheckSyncToSAP",
+        "Label": "SalesC_Account_Screen_CheckSyncToSAP",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000oZu90IAC",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000zjRx5IAE"
+        },
+        "ApiName": "Account_assign_Entitlement_on_new_changed_Accounts",
+        "Label": "Account - assign Entitlement on new/changed Accounts",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Account",
+        "ActiveVersionId": "301Ty00000zyMvNIAU",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000yK4mTIAS"
+        },
+        "ApiName": "Account_update_Clean_Account_Name",
+        "Label": "Account - update Clean Account Name",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Account",
+        "ActiveVersionId": "301Ty00000yD1IHIA0",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000zVYNKIA4"
+        },
+        "ApiName": "Automatically_assign_Public_Groups_and_Permission_Sets_of_Marketing_User_to_user",
+        "Label": "Automatically assign Public Groups and Permission Sets of Marketing User to users",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "User",
+        "ActiveVersionId": "301Jz00001IKvkCIAT",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000aDawzIAC"
+        },
+        "ApiName": "B2BWebCart_AU_ArchiveCheckoutSessions",
+        "Label": "B2B Web Cart - AU - Archive Checkout Sessions",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Cart",
+        "ActiveVersionId": "301Jz00000ebaOvIAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000z2kYJIAY"
+        },
+        "ApiName": "B2B_Account_AI_AssignBuyerGroup",
+        "Label": "B2B - Account - AI - Assign Buyer Groups",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Account",
+        "ActiveVersionId": "301Ty00000z1ygYIAQ",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000zwOrtIAE"
+        },
+        "ApiName": "B2B_Account_AI_Create_Buyer_Account",
+        "Label": "B2B - Account - AI - Create Buyer Account",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Account",
+        "ActiveVersionId": "301Jz000017pIZjIAM",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000z2kYKIAY"
+        },
+        "ApiName": "B2B_Account_AU_AssignBuyerGroup",
+        "Label": "B2B - Account - AU - Assign Buyer Groups",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Account",
+        "ActiveVersionId": "301Ty00000z1ygZIAQ",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000zwOruIAE"
+        },
+        "ApiName": "B2B_Account_Assign_Buyer_Group",
+        "Label": "B2B - Account - Assign Buyer Groups",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000z3DSJIA2",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000017JakqIAC"
+        },
+        "ApiName": "B2B_Account_SalesArea_AI_Assign_BuyerGroupMember",
+        "Label": "B2B - Account SalesArea - AI - Assign BuyerGroupMember",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Account Sales Area",
+        "ActiveVersionId": "301Ty00000z3DSKIA2",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz0000143MScIAM"
+        },
+        "ApiName": "B2B_Cart_BI_Assign_Min_Order_Amount",
+        "Label": "B2B - Cart - BI - Assign Min Order Amount",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Cart",
+        "ActiveVersionId": "301Jz00001CQdSwIAL",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000r8zpPIAQ"
+        },
+        "ApiName": "B2B_ContactPointAddress_BI_BU_Calculate_Address_Format",
+        "Label": "B2B ContactPointAddress - BI BU - Calculate Address Format",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Contact Point Address",
+        "ActiveVersionId": "301Ty00000rK61CIAS",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYhIAN"
+        },
+        "ApiName": "B2B_Entitlement_Product_Schedule_Handler",
+        "Label": "B2B Entitlement Product Schedule Handler",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Entitlement Product Schedule",
+        "ActiveVersionId": "301Jz00000d35N5IAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000zuGwiIAE"
+        },
+        "ApiName": "B2B_Order_Receipt_and_Order_Cancellation_Email",
+        "Label": "B2B Order Receipt and Order Cancellation Email v2",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Order Summary",
+        "ActiveVersionId": "301Jz0000185dq3IAA",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000amW0wIAE"
+        },
+        "ApiName": "B2B_Order_Summary_BI_Sync_Order_Status",
+        "Label": "B2B Order Summary - BI - Sync Order Status",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Order Summary",
+        "ActiveVersionId": "301Jz00000fJM3kIAG",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000yyqPPIAY"
+        },
+        "ApiName": "B2B_PaymentSession_AI_AU_SchedulePaymentConfirmation",
+        "Label": "B2B Payment Session - AI AU - Schedule Payment Confirmation",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "B2B Payment Session",
+        "ActiveVersionId": "301Jz00001CrHcnIAF",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000zwOrxIAE"
+        },
+        "ApiName": "B2B_Product_AI_AU_UsStore_CreateEntitlementProducts",
+        "Label": "B2B - Product - AI AU - US Store - Create Entitlement Products",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Product",
+        "ActiveVersionId": "301Ty00000z3DSLIA2",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000zvK75IAE"
+        },
+        "ApiName": "B2B_Product_AI_SparepartStore_CreateEntitlementProducts",
+        "Label": "B2B - Product - AI - Sparepart Store - Create Entitlement Products",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Product",
+        "ActiveVersionId": "301Jz000017oQNnIAM",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000mSxmHIAS"
+        },
+        "ApiName": "B2B_Product_Category_Schedule_Handler",
+        "Label": "B2B Product Category Schedule Handler",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Product Category Schedule",
+        "ActiveVersionId": "301Jz00000sArX0IAK",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz0000143JMgIAM"
+        },
+        "ApiName": "B2B_Product_Filter_flow",
+        "Label": "B2B Product Filter flow",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Product",
+        "ActiveVersionId": "301Jz00001CQZdrIAH",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYjIAN"
+        },
+        "ApiName": "B2B_Products",
+        "Label": "B2B_Products",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Product",
+        "ActiveVersionId": "301Jz00000d35N7IAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz0000142a4fIAA"
+        },
+        "ApiName": "B2B_Send_Email_For_Form_Submission",
+        "Label": "B2B Send Email For Form Submission",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Store Registration Form",
+        "ActiveVersionId": "301Jz00001IakkjIAB",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000qemhWIAQ"
+        },
+        "ApiName": "B2B_Store_Payment_Method_BI_BU_Set_Default_Values",
+        "Label": "B2B - Store Payment Method - BI BU - Set Default Values",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Store Payment Method",
+        "ActiveVersionId": "301Jz00000x1NAKIA2",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000qRZQLIA4"
+        },
+        "ApiName": "B2B_Unique_Commerce_Maintenance",
+        "Label": "B2B Unique Commerce Maintenance",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Commerce Maintenance",
+        "ActiveVersionId": "301Ty00000q4l7HIAQ",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYSIA3"
+        },
+        "ApiName": "B2B_UserProfileInformation",
+        "Label": "B2B_UserProfileInformation",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000d35MqIAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz0000159SVgIAM"
+        },
+        "ApiName": "Create_Event_Attendee_Template",
+        "Label": "Create Event Attendee Template",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001E9z1eIAB",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz0000159SVaIAM"
+        },
+        "ApiName": "Get_Event_Attendee_Template",
+        "Label": "Get Event Attendee Template",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001E9z1YIAR",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000ysDtmIAE"
+        },
+        "ApiName": "Case_SF_Support_Email_Notifications",
+        "Label": "Case SF Support - Email Notifications",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Case",
+        "ActiveVersionId": "301Ty00000yzotQIAQ",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000tnKJGIA2"
+        },
+        "ApiName": "Case_SF_Support_Update_Case",
+        "Label": "Case - SF Support Update Case",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Case Comment",
+        "ActiveVersionId": "301Ty0000102FDmIAM",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000tfodvIAA"
+        },
+        "ApiName": "Case_new_SF_Ticket_Screen_Flow",
+        "Label": "Case - new SF Ticket Screen Flow",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000vcTbFIAU",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000zjKymIAE"
+        },
+        "ApiName": "Clone_product_with_all_field_Subflow",
+        "Label": "B2b - Product - Clone product with all field Subflow 2",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000zZLGCIA4",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000018oJCAIA2"
+        },
+        "ApiName": "Contact_Point_Address_AI_AU",
+        "Label": "Contact Point Address AI AU",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Contact Point Address",
+        "ActiveVersionId": "301Jz00001IakkkIAB",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000r89dyIAA"
+        },
+        "ApiName": "Datatable_Configuration_Wizard5",
+        "Label": "Datatable Configuration Wizard",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000xWOKAIA4",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000k1TK6IAM"
+        },
+        "ApiName": "Entitlement_BeNeLux_v2_Milestone_Validation_Erste_Antwort_an_den_Kunden",
+        "Label": "Entitlement BeNeLux v2 - Milestone Validation - Erste Antwort an den Kunden",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000p4cXeIAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000k1RzrIAE"
+        },
+        "ApiName": "Entitlement_BeNeLux_v2_Milestone_Validation_Kundenvorgang_eskalieren",
+        "Label": "Entitlement BeNeLux v2 - Milestone Validation - Kundenvorgang eskalieren",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000p4xIiIAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000k1hBjIAI"
+        },
+        "ApiName": "Entitlement_BeNeLux_v2_Milestone_Validation_Kundenvorgang_schliessen",
+        "Label": "Entitlement BeNeLux v2 - Milestone Validation - Kundenvorgang schliessen",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000p58IxIAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000011F36NIAS"
+        },
+        "ApiName": "Entitlement_BeNeLux_v3_Milestone_Validation_Erste_Antwort_an_den_Kunden",
+        "Label": "Entitlement DE v3 - Milestone Validation - Erste Antwort an den Kunden",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz000019GN1VIAW",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000011Fza0IAC"
+        },
+        "ApiName": "Entitlement_BeNeLux_v3_Milestone_Validation_Kundenvorgang_eskalieren",
+        "Label": "Entitlement DE v3 - Milestone Validation - Kundenvorgang eskalieren",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz000019Gh6ZIAS",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000011G936IAC"
+        },
+        "ApiName": "Entitlement_BeNeLux_v3_Milestone_Validation_Kundenvorgang_schliessen",
+        "Label": "Entitlement DE v3 - Milestone Validation - Kundenvorgang schliessen",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz000019GiHAIA0",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000jsrBxIAI"
+        },
+        "ApiName": "Entitlement_DE_Milestone_Validation_Kundenvorgang_schliessen",
+        "Label": "Entitlement DE - Milestone Validation - \tKundenvorgang schließen",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000owc6YIAQ",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000k1bavIAA"
+        },
+        "ApiName": "Entitlement_DE_v2_Milestone_Validation_Erste_Antwort_an_den_Kunden",
+        "Label": "Entitlement DE v2 - Milestone Validation - Erste Antwort an den Kunden",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000p50jbIAA",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000k1cNJIAY"
+        },
+        "ApiName": "Entitlement_DE_v2_Milestone_Validation_Kundenvorgang_eskalieren",
+        "Label": "Entitlement DE v2 - Milestone Validation - Kundenvorgang eskalieren",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000p54K9IAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000k1MyWIAU"
+        },
+        "ApiName": "Entitlement_DE_v2_Milestone_Validation_Kundenvorgang_schlie_en",
+        "Label": "Entitlement DE v2 - Milestone Validation - Kundenvorgang schließen",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000p551hIAA",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000013tDs7IAE"
+        },
+        "ApiName": "Event_VisitReport_UpdateLocation",
+        "Label": "Event_VisitReport_UpdateLocation",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Event",
+        "ActiveVersionId": "301Jz00001CfCCIIA3",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FieldSvc__ManageWorkOrders"
+        },
+        "ApiName": "ManageWorkOrders",
+        "Label": "Field Service: Manage Work Orders",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FieldSvc__ManageWorkOrders-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__ArrWin"
+        },
+        "ApiName": "ArrWin",
+        "Label": "Field Service: Update Appointment Arrival Window",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__ArrWin-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__CnclAppt"
+        },
+        "ApiName": "CnclAppt",
+        "Label": "Field Service: Cancel Service Appointment",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__CnclAppt-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__CnvrtStTz"
+        },
+        "ApiName": "CnvrtStTz",
+        "Label": "Field Service: Format Service Appointment Time for Display",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__CnvrtStTz-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__CreateContact"
+        },
+        "ApiName": "CreateContact",
+        "Label": "Field Service: Create Contact",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__CreateContact-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__DeleteAppt"
+        },
+        "ApiName": "DeleteAppt",
+        "Label": "Field Service: Delete Temporary Service Appointment",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__DeleteAppt-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__ElgChk"
+        },
+        "ApiName": "ElgChk",
+        "Label": "Field Service: Check Eligibility for Scheduling Changes",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__ElgChk-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__GetCurrentTime"
+        },
+        "ApiName": "GetCurrentTime",
+        "Label": "Field Service: Get Current Time",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__GetCurrentTime-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__GetSvcApptId"
+        },
+        "ApiName": "GetSvcApptId",
+        "Label": "Field Service: Get Service Appointment Identifier",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__GetSvcApptId-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__GtVrfCnt"
+        },
+        "ApiName": "GtVrfCnt",
+        "Label": "Field Service: Get Verified Contact ID",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__GtVrfCnt-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__Info"
+        },
+        "ApiName": "Info",
+        "Label": "Field Service: Get Appointment Information",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__Info-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__IsExAg"
+        },
+        "ApiName": "IsExAg",
+        "Label": "Field Service: Check If Agent Is External",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__IsExAg-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__MatchWorkType"
+        },
+        "ApiName": "MatchWorkType",
+        "Label": "Field Service: Match Work Type",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__MatchWorkType-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__NewAppt"
+        },
+        "ApiName": "NewAppt",
+        "Label": "Field Service: Create Service Appointment",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__NewAppt-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__Sched"
+        },
+        "ApiName": "Sched",
+        "Label": "Field Service: Schedule Service Appointment",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__Sched-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__SendConf"
+        },
+        "ApiName": "SendConf",
+        "Label": "Field Service: Send Confirmation to Customer",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__SendConf-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__SendVerificationCode"
+        },
+        "ApiName": "SendVerificationCode",
+        "Label": "Field Service: Send Verification Code",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__SendVerificationCode-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__TmSlots"
+        },
+        "ApiName": "TmSlots",
+        "Label": "Field Service: Get Appointment Time Slots",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__TmSlots-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__TmZn"
+        },
+        "ApiName": "TmZn",
+        "Label": "Field Service: Get Service Appointment Time Zone",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__TmZn-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__VerifyCode"
+        },
+        "ApiName": "VerifyCode",
+        "Label": "Field Service: Verify Code",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__VerifyCode-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/FldSvcAiAgents__WkTyp"
+        },
+        "ApiName": "WkTyp",
+        "Label": "Field Service: Get Work Types",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "FldSvcAiAgents__WkTyp-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty000010QmmsIAC"
+        },
+        "ApiName": "Installation_Account_Information",
+        "Label": "New Installation",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty000010WVD5IAO",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300J7000000Cgl6IAC"
+        },
+        "ApiName": "InviteContactToReorder",
+        "Label": "Email Invitation to Reorder Portal for Contact",
+        "ProcessType": "ActionCadenceStepFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301J70000000CsbIAE",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000jt1ROIAY"
+        },
+        "ApiName": "Milestone_Validation_Erste_Antwort_an_den_Kunden",
+        "Label": "Milestone Validation - Erste Antwort an den Kunden",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000owOZqIAM",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000jsx1DIAQ"
+        },
+        "ApiName": "Milestone_Validation_Kundenvorgang_eskalieren",
+        "Label": "Milestone Validation - Kundenvorgang eskalieren",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000ow8YIIAY",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000jsaHXIAY"
+        },
+        "ApiName": "Milestone_Validation_Kundenvorgang_schlissen",
+        "Label": "Milestone Validation - Kundenvorgang schließen",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000p52NBIAY",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/OfferMgmt__ExtractPromotionKeyValue"
+        },
+        "ApiName": "ExtractPromotionKeyValue",
+        "Label": "Extract Promotion Key Value",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "OfferMgmt__ExtractPromotionKeyValue-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/OfferMgmt__GenerateOfferBrief"
+        },
+        "ApiName": "GenerateOfferBrief",
+        "Label": "Generate Offer Brief",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "OfferMgmt__GenerateOfferBrief-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/OfferMgmt__GeneratePromotionBrief"
+        },
+        "ApiName": "GeneratePromotionBrief",
+        "Label": "Generate Promotion Brief",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "OfferMgmt__GeneratePromotionBrief-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/OfferMgmt__GetBriefGroundingData"
+        },
+        "ApiName": "GetBriefGroundingData",
+        "Label": "Offer Management: Get Brief Grounding Data",
+        "ProcessType": "PromptFlow",
+        "TriggerType": "Capability",
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "OfferMgmt__GetBriefGroundingData-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000014SDKTIA4"
+        },
+        "ApiName": "Order_SCHED_Mark_Payment_Not_Received",
+        "Label": "Order - SCHED - Mark Payment Not Received",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "Scheduled",
+        "TriggerObjectOrEventLabel": "Order",
+        "ActiveVersionId": "301Jz00001CrHcoIAF",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty000010u0EXIAY"
+        },
+        "ApiName": "Portal_Subflow_Validate_Related_Record_Access",
+        "Label": "Portal Subflow - Validate Related Record Access",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty0000110ZHfIAM",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000oUfc1IAC"
+        },
+        "ApiName": "Portal_Subflow_Validate_Work_Order_Access",
+        "Label": "Portal Subflow - Validate Work Order Access",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000oJNFUIA4",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00001155UEIAY"
+        },
+        "ApiName": "Product_AU_new_Price_Book_Entry",
+        "Label": "Product - AU - new Price Book Entry",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Product",
+        "ActiveVersionId": "301Ty000011FLO2IAO",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYTIA3"
+        },
+        "ApiName": "Product_Assign_Display_Values",
+        "Label": "Product - Assign Display Values",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Product",
+        "ActiveVersionId": "301Jz00000d35MrIAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000zjKyoIAE"
+        },
+        "ApiName": "Product_Level2Product",
+        "Label": "B2B - Product - AU - Copy Data From Lvl1 to Lvl2 2",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Product",
+        "ActiveVersionId": "301Ty00000zZBLgIAO",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000zjKynIAE"
+        },
+        "ApiName": "Product_Level_2_on_Insert_Lamp_Info_Retrieval",
+        "Label": "B2B - Product - AI - Copy Data From Lvl1 to Lvl2 2",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Product",
+        "ActiveVersionId": "301Ty000011FLO3IAO",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYVIA3"
+        },
+        "ApiName": "Product_Remove_product_quantity_rule_by_integration",
+        "Label": "Product - Remove product quantity rule (by integration)",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Product",
+        "ActiveVersionId": "301Jz00000d35MtIAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019SGowIAG"
+        },
+        "ApiName": "Product_Required_Before_Save",
+        "Label": "Product Required Before Save",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Product Required",
+        "ActiveVersionId": "301Jz00001JJxPWIA1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000vyFpoIAE"
+        },
+        "ApiName": "ResourceAbsence_copy_Description",
+        "Label": "ResourceAbsence - copy Description",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Resource Absence",
+        "ActiveVersionId": "301Ty00000w34qXIAQ",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000kgzMMIAY"
+        },
+        "ApiName": "SC_Account_Global_Visibility_Updates",
+        "Label": "SC - Account Global Visibility Updates",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Account",
+        "ActiveVersionId": "301Jz00000pkJgiIAE",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty000010R6qPIAS"
+        },
+        "ApiName": "SC_Asset_Details",
+        "Label": "SC Asset - Details",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty000010WgeqIAC",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000rA8iaIAC"
+        },
+        "ApiName": "SC_Asset_Details_Screen_Flow",
+        "Label": "Asset Details Screen Flow",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000qoXfZIAU",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000kgzMNIAY"
+        },
+        "ApiName": "SC_Asset_Trigger",
+        "Label": "SC Asset Trigger",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Asset",
+        "ActiveVersionId": "301Jz00000pk3l1IAA",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000rzyK9IAI"
+        },
+        "ApiName": "SC_Assign_Account_Territory_Flags",
+        "Label": "Assign Account Territory Flags",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Account Sales Area",
+        "ActiveVersionId": "301Jz00000yZJTiIAO",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000rzyKAIAY"
+        },
+        "ApiName": "SC_Assign_Account_Territory_Flags_Delete",
+        "Label": "Assign Account Territory Flags - Delete",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeDelete",
+        "TriggerObjectOrEventLabel": "Account Sales Area",
+        "ActiveVersionId": "301Jz00000yZJTjIAO",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000zNWbzIAG"
+        },
+        "ApiName": "SC_Assign_Permission_Sets_and_Public_Groups_to_User",
+        "Label": "Assign Permission Sets and Public Groups to User - Experience Cloud",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "User",
+        "ActiveVersionId": "301Ty00000nb5MIIAY",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty000010QmmrIAC"
+        },
+        "ApiName": "SC_Assigned_Resource_Plan_Installation_WO",
+        "Label": "SC Assigned Resource Plan Installation WO",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Assigned Resource",
+        "ActiveVersionId": "301Ty000010WIShIAO",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Sqz1IAC"
+        },
+        "ApiName": "SC_Assigned_Resource_Trigger_Automatic_TimeSheet_Resource_Assignment",
+        "Label": "SC Assigned Resource Trigger Automatic TimeSheet Resource Assignment",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Assigned Resource",
+        "ActiveVersionId": "301Ty000010WISbIAO",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz0000152PzrIAE"
+        },
+        "ApiName": "SC_Benelux_Case_Trigger",
+        "Label": "SC Benelux Case Trigger",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Case",
+        "ActiveVersionId": "301Jz00001Dy2mzIAB",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00001130aXIAQ"
+        },
+        "ApiName": "SC_Block_Product_Consumed_Delete",
+        "Label": "SC - Block Product Consumed Delete",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeDelete",
+        "TriggerObjectOrEventLabel": "Product Consumed",
+        "ActiveVersionId": "301Jz0000192ouRIAQ",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000tsaZzIAI"
+        },
+        "ApiName": "SC_Build_Work_Order_Service_Report",
+        "Label": "SC Build Work Order Service Report",
+        "ProcessType": "FieldServiceMobile",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz000010aDStIAM",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000rZLhRIAW"
+        },
+        "ApiName": "SC_Cancel_Workorder",
+        "Label": "SC Cancel Workorder",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000rFGItIAO",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000cXuFFIA0"
+        },
+        "ApiName": "SC_Case_Delete",
+        "Label": "SC Case Delete",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000hHm2gIAC",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000cjcswIAA"
+        },
+        "ApiName": "SC_Case_Reopening",
+        "Label": "SC Case Reopening",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Email Message",
+        "ActiveVersionId": "301Jz00000hVkSVIA0",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000bbreTIAQ"
+        },
+        "ApiName": "SC_Case_Start_Work",
+        "Label": "SC Case Start Work",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000g8AJqIAM",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000az2HuIAI"
+        },
+        "ApiName": "SC_Case_Trigger",
+        "Label": "SC DE&RoW Case Trigger",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Case",
+        "ActiveVersionId": "301Jz00001ElyrdIAB",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000015lfFdIAI"
+        },
+        "ApiName": "SC_Case_Update_Territory",
+        "Label": "SC Case Update Territory",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001F1hjLIAR",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000u12NkIAI"
+        },
+        "ApiName": "SC_Clone_Work_Order_With_Required_Materials",
+        "Label": "SC Clone Work Order With Required Materials",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000oua7JIAQ",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYWIA3"
+        },
+        "ApiName": "SC_CreateKnowledgeArticle",
+        "Label": "SC Create Knowledge Article",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000d35MuIAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYXIA3"
+        },
+        "ApiName": "SC_Create_Follow_Up_Work_Order",
+        "Label": "SC Create Follow-Up Work Order",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000d35MvIAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYkIAN"
+        },
+        "ApiName": "SC_Create_Work_Order",
+        "Label": "SC Create Work Order from Case",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000oC6G9IAK",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000i4uf0IAA"
+        },
+        "ApiName": "SC_Email_Message_Related_List",
+        "Label": "SC Email Message Related List",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000sIXnGIAW",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYYIA3"
+        },
+        "ApiName": "SC_FieldServiceEnterTime",
+        "Label": "SC Field Service Enter Time",
+        "ProcessType": "FieldServiceMobile",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000g4achIAA",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYZIA3"
+        },
+        "ApiName": "SC_Field_Service_Complete_Work",
+        "Label": "SC Field Service Complete Work",
+        "ProcessType": "FieldServiceMobile",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000fReZmIAK",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYaIAN"
+        },
+        "ApiName": "SC_Field_Service_Edit_Asset",
+        "Label": "SC Field Service Edit Asset",
+        "ProcessType": "FieldServiceMobile",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000d35MyIAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYbIAN"
+        },
+        "ApiName": "SC_Field_Service_Edit_Details",
+        "Label": "SC Field Service Edit Details",
+        "ProcessType": "FieldServiceMobile",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001JD11HIAT",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYcIAN"
+        },
+        "ApiName": "SC_Field_Service_Start_Work",
+        "Label": "SC Field Service Start Work",
+        "ProcessType": "FieldServiceMobile",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000d35N0IAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYdIAN"
+        },
+        "ApiName": "SC_Field_Service_Update_Status",
+        "Label": "SC Field Service Update Status",
+        "ProcessType": "FieldServiceMobile",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000d35N1IAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000b2U9ZIAU"
+        },
+        "ApiName": "SC_Loop_and_Update_Records",
+        "Label": "SC Loop and Update Records",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000fZwsoIAC",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019S5YhIAK"
+        },
+        "ApiName": "SC_Portal_Assets_Actions",
+        "Label": "SC Portal Assets Actions",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty000010WRscIAG",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019RjczIAC"
+        },
+        "ApiName": "SC_Portal_Case_Creation",
+        "Label": "SC Portal Case Creation",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001JIFpMIAX",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000oIwIVIA0"
+        },
+        "ApiName": "SC_Portal_Dealer_Inventory_Analysis_Links",
+        "Label": "SC Portal - Dealer Inventory Analysis Links",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000o7GGCIA2",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Sqz5IAC"
+        },
+        "ApiName": "SC_Portal_Display_and_Edit_Timesheets",
+        "Label": "SC Portal Display and Edit Timesheets",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty000010WModIAG",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Sqz6IAC"
+        },
+        "ApiName": "SC_Portal_Edit_WO_Details",
+        "Label": "SC Portal Edit WO Details",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty000010yEScIAM",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Sqz7IAC"
+        },
+        "ApiName": "SC_Portal_Product_Consumed_Confirmation",
+        "Label": "SC Portal - Product Consumed Confirmation",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000vsTnRIAU",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Sqz8IAC"
+        },
+        "ApiName": "SC_Portal_Product_Item_List",
+        "Label": "SC Portal - Product Item List",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000nxInwIAE",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Sqz9IAC"
+        },
+        "ApiName": "SC_Portal_Product_Transfer_and_Tracking_Links",
+        "Label": "SC Portal - Product Transfer and Tracking Links",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000oQHV6IAO",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Rjd0IAC"
+        },
+        "ApiName": "SC_Portal_Related_Files",
+        "Label": "SC Portal Related Files",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000oMwWoIAK",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019l5LCIAY"
+        },
+        "ApiName": "SC_Portal_Request_Asset_Address_Update",
+        "Label": "SC Portal Request Asset Address Update",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty000011KTBIIA4",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019S5YiIAK"
+        },
+        "ApiName": "SC_Portal_SA_Creation",
+        "Label": "SC Portal SA Creation",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty000010WISfIAO",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019S5YjIAK"
+        },
+        "ApiName": "SC_Portal_SR_Creation",
+        "Label": "SC Portal SR Creation",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000oQHV8IAO",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Rjd1IAC"
+        },
+        "ApiName": "SC_Portal_Service_Resources",
+        "Label": "SC Portal Service Resources",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001JIFpOIAX",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Rjd2IAC"
+        },
+        "ApiName": "SC_Portal_User_Information",
+        "Label": "SC Portal User Information",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001JJxPaIAL",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019SqzAIAS"
+        },
+        "ApiName": "SC_Portal_User_Information_Skills",
+        "Label": "SC Portal User Information - Skills",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001JJxPpIAL",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019SqzBIAS"
+        },
+        "ApiName": "SC_Portal_WO_Account_Information",
+        "Label": "SC Portal - WO Account Information",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000oJNFSIA4",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019S5YkIAK"
+        },
+        "ApiName": "SC_Portal_WO_Actions",
+        "Label": "SC Portal WO Actions",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001JIdKBIA1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019SqzCIAS"
+        },
+        "ApiName": "SC_Portal_WO_Checklist",
+        "Label": "SC Portal WO Checklist",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000ywAhCIAU",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Rjd3IAC"
+        },
+        "ApiName": "SC_Portal_WO_Creation",
+        "Label": "SC Portal WO Creation",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty000010WCbqIAG",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000pHoELIA0"
+        },
+        "ApiName": "SC_Portal_Work_Plan_v2",
+        "Label": "SC Portal Work Plan v2",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000p58MVIAY",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty000010QNRwIAO"
+        },
+        "ApiName": "SC_ProductTranslation_AI_Translate_Product_Name",
+        "Label": "SC ProductTranslation - AI - Translate Product Name",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Product Translation",
+        "ActiveVersionId": "301Ty000010VutTIAS",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019SL8hIAG"
+        },
+        "ApiName": "SC_Products_Consumed_BS",
+        "Label": "SC - Products Consumed - BS",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Product Consumed",
+        "ActiveVersionId": "301Ty00000rp88IIAQ",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Rjd4IAC"
+        },
+        "ApiName": "SC_Reject_Workorder",
+        "Label": "SC Reject Workorder",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000sFOivIAG",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019S6WIIA0"
+        },
+        "ApiName": "SC_Return_Process_for_Returnable_Materials",
+        "Label": "SC Return Process for Returnable Materials",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001JJxPdIAL",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Sqz2IAC"
+        },
+        "ApiName": "SC_SA_Trigger_DE_RoW",
+        "Label": "SC SA Trigger DE&RoW",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Service Appointment",
+        "ActiveVersionId": "301Ty0000113VhLIAU",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000jsxSdIAI"
+        },
+        "ApiName": "SC_Screen_Flow_Assign_Entitlement_to_Service_Contract",
+        "Label": "SC Screen Flow Assign Entitlement to Service Contract",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz000018XKinIAG",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000014dxqXIAQ"
+        },
+        "ApiName": "SC_Screen_Flow_Case_Validate_Service_Partner_Account",
+        "Label": "SC - Screen-Flow Case Validate Service Partner Account",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001D3kxqIAB",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000d6vyHIAQ"
+        },
+        "ApiName": "SC_Screen_Flow_Cases_Assets_Choice",
+        "Label": "SC Screen Flow Assets Choice",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000oBnyIIAS",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000d6vyIIAQ"
+        },
+        "ApiName": "SC_Screen_Flow_Cases_Contacts_Choice",
+        "Label": "SC Screen Flow Contacts Choice",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000oBnyJIAS",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000d6vyJIAQ"
+        },
+        "ApiName": "SC_Screen_Flow_Cases_Contacts_from_Email_Choice",
+        "Label": "SC_Screen Flow Cases Contacts from Email Choice",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000iUiYZIA0",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000h4gpZIAQ"
+        },
+        "ApiName": "SC_Screen_Flow_Evaluate_Work_Order_Data_before_SAP_transfer",
+        "Label": "SC Screen-Flow Evaluate Work Order Data before SAP transfer",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000sqcDQIAY",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000kgzMOIAY"
+        },
+        "ApiName": "SC_Screen_Flow_Global_Visibility_Actions",
+        "Label": "SC - Screen Flow - Global Visibility Actions",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000pk3l2IAA",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000zMrdmIAC"
+        },
+        "ApiName": "SC_Screen_Flow_Portal_Create_Absence",
+        "Label": "SC Screen Flow Portal Create Absence",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000nUoMcIAK",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Rjd5IAC"
+        },
+        "ApiName": "SC_Screen_Flow_Portal_Create_Absence_Mobile",
+        "Label": "SC Screen Flow Portal Create Absence - Mobile",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001JIcUqIAL",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019RR4rIAG"
+        },
+        "ApiName": "SC_Screen_Flow_Portal_Display_Stock_Status",
+        "Label": "SC Screen Flow Portal Display Stock Status",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001JHwYtIAL",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019RjcuIAC"
+        },
+        "ApiName": "SC_Screen_Flow_Work_Order_Warranty_Asset_Check",
+        "Label": "SC Screen-Flow Work Order Warranty Asset Check",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001JIFpHIAX",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYlIAN"
+        },
+        "ApiName": "SC_Select_Contact_Point_Address",
+        "Label": "SC Select Contact Point Address",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000d35N9IAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Sqz3IAC"
+        },
+        "ApiName": "SC_Service_Appointment_Trigger_Automatic_Timesheet_Creation",
+        "Label": "SC Service Appointment Trigger Automatic Timesheet Creation",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Service Appointment",
+        "ActiveVersionId": "301Ty00000qjLaLIAU",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000011HwL7IAK"
+        },
+        "ApiName": "SC_Service_Appointment_Trigger_v2",
+        "Label": "SC Service Appointment Trigger - Benelux",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Service Appointment",
+        "ActiveVersionId": "301Jz00001JKOCUIA5",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYfIAN"
+        },
+        "ApiName": "SC_Service_Report_Trigger",
+        "Label": "SC Service Report Trigger",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Service Report",
+        "ActiveVersionId": "301Jz00000d35N3IAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000zMrdlIAC"
+        },
+        "ApiName": "SC_Service_Resource_Trigger",
+        "Label": "SC Service Resource Trigger",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Service Resource",
+        "ActiveVersionId": "301Jz000017DOeJIAW",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000yyUtYIAU"
+        },
+        "ApiName": "SC_Sync_Knowledge_Visibility",
+        "Label": "SC Sync Knowledge Visibility",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Knowledge",
+        "ActiveVersionId": "301Ty00000yvMm2IAE",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019SL8iIAG"
+        },
+        "ApiName": "SC_Time_Sheet_Custom_BS",
+        "Label": "SC - Time Sheet (Custom) - BS",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Time Sheet",
+        "ActiveVersionId": "301Ty00000qW8xOIAS",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019RjcvIAC"
+        },
+        "ApiName": "SC_Unique_Service_Appointment_Check",
+        "Label": "SC Unique Service Appointment Check",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Service Appointment",
+        "ActiveVersionId": "301Jz00001JIFpIIAX",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019QTpLIAW"
+        },
+        "ApiName": "SC_Update_Service_Partner_on_Related_Records",
+        "Label": "SC - Update Service Partner on Related Records",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Work Order",
+        "ActiveVersionId": "301Ty00000qjLaMIAU",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000omUGmIAM"
+        },
+        "ApiName": "SC_Work_Order_Account_Asset_Account_Check",
+        "Label": "SC Work Order Account & Asset Account Check",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000ob2faIAA",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000omUGnIAM"
+        },
+        "ApiName": "SC_Work_Order_Account_Asset_Account_Check_Warning_Message",
+        "Label": "SC Work Order Account & Asset Account Check - Warning Message",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000ob2fbIAA",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019RjcwIAC"
+        },
+        "ApiName": "SC_Work_Order_Entitlement",
+        "Label": "SC Work Order Entitlement",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Work Order",
+        "ActiveVersionId": "301Jz00001JIFpJIAX",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019SqzDIAS"
+        },
+        "ApiName": "SC_Work_Order_Outstanding_Balance_Alert",
+        "Label": "Work Order Outstanding Balance Alert",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000oz397IAA",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000pN59lIAC"
+        },
+        "ApiName": "SC_Work_Order_Service_Document_Template_Definition",
+        "Label": "Work Order - Service Document Template Definition",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Work Order",
+        "ActiveVersionId": "301Ty00000p8y6VIAQ",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019RjcxIAC"
+        },
+        "ApiName": "SC_Work_Order_Status_Change",
+        "Label": "SC Work Order Status Change",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Work Order",
+        "ActiveVersionId": "301Jz00001JIFpKIAX",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019mW3DIAU"
+        },
+        "ApiName": "SC_Work_Order_Tracking_Link_Trigger",
+        "Label": "SC Work Order Tracking Link Trigger",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Work Order Tracking Information",
+        "ActiveVersionId": "301Jz00001JoXbjIAF",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000YmPYgIAN"
+        },
+        "ApiName": "SC_Work_Order_Trigger",
+        "Label": "SC Work Order Trigger",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Work Order",
+        "ActiveVersionId": "301Ty00000oBER5IAO",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019RjcyIAC"
+        },
+        "ApiName": "SC_Work_Order_Update_Complete_Related_Milestones",
+        "Label": "SC Work Order Update Complete Related Milestones",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Work Order",
+        "ActiveVersionId": "301Jz00001JIFpLIAX",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000uKxDNIA0"
+        },
+        "ApiName": "SalesC_AccountSalesArea_NewRecord",
+        "Label": "SalesC_AccountSalesArea_NewRecord",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001191BvIAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000uJXjBIAW"
+        },
+        "ApiName": "SalesC_Account_Create_AccountContactEvent",
+        "Label": "SalesC_Account_Create_AccountContactEvent",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz0000113RtqIAE",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000yEWFEIA4"
+        },
+        "ApiName": "SalesC_Account_Subflow_TaskInsideSalesInactiveAccount",
+        "Label": "SalesC_Account_Subflow_TaskInsideSalesInactiveAccount",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Ty00000y7YP2IAM",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000uJXjCIAW"
+        },
+        "ApiName": "SalesC_Account_Trigger",
+        "Label": "SalesC Account Trigger",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Account",
+        "ActiveVersionId": "301Ty00000y7YP1IAM",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000uKoQEIA0"
+        },
+        "ApiName": "SalesC_Contact_SAPRelevantFalse",
+        "Label": "SalesC_Contact_SAPRelevantFalse",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Contact",
+        "ActiveVersionId": "301Jz0000114Jz3IAE",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000uKRgbIAG"
+        },
+        "ApiName": "SalesC_Contact_UpdateSAPRelevant",
+        "Label": "SalesC_Contact_UpdateSAPRelevant",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz0000113mK0IAI",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000rf5i5IAA"
+        },
+        "ApiName": "SalesC_Lead_AfterCreate_CopyCreatedDateToHelpfield",
+        "Label": "SalesC_Lead_AfterCreate_CopyCreatedDateToHelpfield",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Lead",
+        "ActiveVersionId": "301Ty00000rKHpUIAW",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019Sqz4IAC"
+        },
+        "ApiName": "SubFlow_Update_Work_Order",
+        "Label": "SubFlow - Update Work Order",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00001JJxPjIAL",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__AddCaseComment"
+        },
+        "ApiName": "AddCaseComment",
+        "Label": "Add Case Comment",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__AddCaseComment-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__CancelOrder"
+        },
+        "ApiName": "CancelOrder",
+        "Label": "Cancel Order",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__CancelOrder-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__CheckRepAvailability"
+        },
+        "ApiName": "CheckRepAvailability",
+        "Label": "Check Rep Availability for Routing",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__CheckRepAvailability-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__CloseCase"
+        },
+        "ApiName": "CloseCase",
+        "Label": "Close Case",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__CloseCase-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__CreateCase"
+        },
+        "ApiName": "CreateCase",
+        "Label": "Create Case",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__CreateCase-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__CreateCaseEnhancedData"
+        },
+        "ApiName": "CreateCaseEnhancedData",
+        "Label": "Create Case with Enhanced Data",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__CreateCaseEnhancedData-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__FinalizeDeliveryTime"
+        },
+        "ApiName": "FinalizeDeliveryTime",
+        "Label": "Finalize Delivery Time",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__FinalizeDeliveryTime-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__FinalizeReservation"
+        },
+        "ApiName": "FinalizeReservation",
+        "Label": "Finalize Reservation",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__FinalizeReservation-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__GetAvailableTimeSlots"
+        },
+        "ApiName": "GetAvailableTimeSlots",
+        "Label": "Get Available Time Slots",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__GetAvailableTimeSlots-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__GetCaseByCaseNumber"
+        },
+        "ApiName": "GetCaseByCaseNumber",
+        "Label": "Get Case By Case Number",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__GetCaseByCaseNumber-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__GetCaseByVrfyCaseNbr"
+        },
+        "ApiName": "GetCaseByVrfyCaseNbr",
+        "Label": "Get Case By Verified Case Number",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__GetCaseByVrfyCaseNbr-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__GetCasesForContact"
+        },
+        "ApiName": "GetCasesForContact",
+        "Label": "Get Cases For Contact",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__GetCasesForContact-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__GetCasesVrfyCtct"
+        },
+        "ApiName": "GetCasesVrfyCtct",
+        "Label": "Get Cases For Verified Contact",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__GetCasesVrfyCtct-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__GetDeliveryTimeSlots"
+        },
+        "ApiName": "GetDeliveryTimeSlots",
+        "Label": "Get Delivery Time Slots",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__GetDeliveryTimeSlots-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__GetOrderByOrderNumber"
+        },
+        "ApiName": "GetOrderByOrderNumber",
+        "Label": "Get Order By Order Number",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__GetOrderByOrderNumber-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__GetOrdersByContact"
+        },
+        "ApiName": "GetOrdersByContact",
+        "Label": "Get Orders By Contact",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__GetOrdersByContact-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__GetUserContact"
+        },
+        "ApiName": "GetUserContact",
+        "Label": "Get User Contact",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__GetUserContact-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__IdentifyCustomer"
+        },
+        "ApiName": "IdentifyCustomer",
+        "Label": "Identify Customer By Email",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__IdentifyCustomer-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__ResetPassword"
+        },
+        "ApiName": "ResetPassword",
+        "Label": "Reset Password",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__ResetPassword-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__ResetScrPassword"
+        },
+        "ApiName": "ResetScrPassword",
+        "Label": "Reset Secure Password",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__ResetScrPassword-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__SendVerificationCode"
+        },
+        "ApiName": "SendVerificationCode",
+        "Label": "Send Verification Code",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__SendVerificationCode-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__UpdateContactRcd"
+        },
+        "ApiName": "UpdateContactRcd",
+        "Label": "Update Customer Contact Record",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__UpdateContactRcd-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__UpdateVrfyCtct"
+        },
+        "ApiName": "UpdateVrfyCtct",
+        "Label": "Update Verified Contact",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__UpdateVrfyCtct-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcCopilotTmpl__VerifyCode"
+        },
+        "ApiName": "VerifyCode",
+        "Label": "Verify Code",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcCopilotTmpl__VerifyCode-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcInovtEinsteinEngmtDtl__GetEngmt"
+        },
+        "ApiName": "GetEngmt",
+        "Label": "Service Innovations Einstein Copilot: Get Engagements Details",
+        "ProcessType": "PromptFlow",
+        "TriggerType": "Capability",
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcInovtEinsteinEngmtDtl__GetEngmt-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcInovtEinsteinEngmt__GetEngmtIntac"
+        },
+        "ApiName": "GetEngmtIntac",
+        "Label": "Service Innovations Einstein Copilot: Get Engagement Interaction Details",
+        "ProcessType": "PromptFlow",
+        "TriggerType": "Capability",
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcInovtEinsteinEngmt__GetEngmtIntac-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcInovtEinsteinMsg__GetMsgSessDtl"
+        },
+        "ApiName": "GetMsgSessDtl",
+        "Label": "Service Innovations Einstein Copilot: Get Messaging Session Details",
+        "ProcessType": "PromptFlow",
+        "TriggerType": "Capability",
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcInovtEinsteinMsg__GetMsgSessDtl-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/SvcInovtEinsteinVoce__GetVoiceCallDtl"
+        },
+        "ApiName": "GetVoiceCallDtl",
+        "Label": "Service Innovations Einstein Copilot: Get Voice Call Details",
+        "ProcessType": "PromptFlow",
+        "TriggerType": "Capability",
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "SvcInovtEinsteinVoce__GetVoiceCallDtl-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000ueNydIAE"
+        },
+        "ApiName": "Task_Email_to_Queue_Members",
+        "Label": "Task - Email to Queue Members",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Task",
+        "ActiveVersionId": "301Ty00000ugeAVIAY",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz0000143TvVIAU"
+        },
+        "ApiName": "US_Shop_Entitlement_Policy_Validation",
+        "Label": "US Shop – Entitlement Policy Validation",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Entitlement Product",
+        "ActiveVersionId": "301Jz00001CQkr3IAD",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000014Yi8qIAC"
+        },
+        "ApiName": "Web_Cart_BU_Retain_Billing_Address",
+        "Label": "Web Cart - BU - Retain Billing Address",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Cart",
+        "ActiveVersionId": "301Jz00001CxnDVIAZ",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019SqzEIAS"
+        },
+        "ApiName": "Word_Order_Transition_Waiting_for_Material_Released",
+        "Label": "Word Order Transition  Waiting for Material- Released",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Work Order",
+        "ActiveVersionId": "301Jz00001JJxPtIAL",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019RuTaIAK"
+        },
+        "ApiName": "WorkOrder_DeRoW_SINF_Case_creation",
+        "Label": "WorkOrder DeRoW SINF Case creation",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Work Order",
+        "ActiveVersionId": "301Jz00001JXRZ5IAP",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000xRCO6IAO"
+        },
+        "ApiName": "Work_Order_Canceled_update_related_SA",
+        "Label": "Work Order - Canceled update related SA",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Work Order",
+        "ActiveVersionId": "301Ty00000ytyqdIAA",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019RuuuIAC"
+        },
+        "ApiName": "Work_Order_Planning_Validation",
+        "Label": "Work Order Planning Validation",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordBeforeSave",
+        "TriggerObjectOrEventLabel": "Work Order",
+        "ActiveVersionId": "301Jz00001JfsKLIAZ",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Ty00000yxvhJIAQ"
+        },
+        "ApiName": "Work_Order_Service_Partner_Notifications",
+        "Label": "Work Order - Service Partner Notifications",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Work Order",
+        "ActiveVersionId": "301Ty00000ytyqeIAA",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz000019NeANIA0"
+        },
+        "ApiName": "Work_Order_Update_related_asset_address",
+        "Label": "Work Order: Update related asset address",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "RecordAfterSave",
+        "TriggerObjectOrEventLabel": "Work Order",
+        "ActiveVersionId": "301Ty00000nZi23IAC",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/activity_object_matching__EmailMatch"
+        },
+        "ApiName": "EmailMatch",
+        "Label": "Activities: Match Email to Records",
+        "ProcessType": "ActivityObjectMatchingFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "activity_object_matching__EmailMatch-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/300Jz00000r8yAnIAI"
+        },
+        "ApiName": "User_Service_Presence_Changed",
+        "Label": "User Service Presence Changed",
+        "ProcessType": "Workflow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "301Jz00000xXAOVIA4",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/cms_orch__CMS_BasicApprovalRequest"
+        },
+        "ApiName": "CMS_BasicApprovalRequest",
+        "Label": "Basic Approval Request",
+        "ProcessType": "ManagedContentAuthoringWorkflow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "cms_orch__CMS_BasicApprovalRequest-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/cms_orch__CMS_EvalApprovalStepStatus"
+        },
+        "ApiName": "CMS_EvalApprovalStepStatus",
+        "Label": "CMS: Check Whether Any Step is Completed",
+        "ProcessType": "EvaluationFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "cms_orch__CMS_EvalApprovalStepStatus-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/cms_orch__CMS_NotifyRequester"
+        },
+        "ApiName": "CMS_NotifyRequester",
+        "Label": "CMS: Notify Content Author",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "cms_orch__CMS_NotifyRequester-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/cms_orch__CMS_ReviewContent"
+        },
+        "ApiName": "CMS_ReviewContent",
+        "Label": "CMS: Review Content",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "cms_orch__CMS_ReviewContent-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/cms_orch__CMS_ReviseContent"
+        },
+        "ApiName": "CMS_ReviseContent",
+        "Label": "CMS: Submit Content for Review",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "cms_orch__CMS_ReviseContent-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/cms_orch__CMS_WithdrawReviewRequest"
+        },
+        "ApiName": "CMS_WithdrawReviewRequest",
+        "Label": "CMS: Withdraw Review Request",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "cms_orch__CMS_WithdrawReviewRequest-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/commerce_sales__QuickInviteToReorder"
+        },
+        "ApiName": "QuickInviteToReorder",
+        "Label": "Quick Cadence Step Flow: Email Invitation to Reorder Portal for Contact",
+        "ProcessType": "ActionCadenceStepFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "commerce_sales__QuickInviteToReorder-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/fsc_tearsheet_agent__CreateSummaryDoc"
+        },
+        "ApiName": "CreateSummaryDoc",
+        "Label": "Create Summary Document",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "fsc_tearsheet_agent__CreateSummaryDoc-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/industries_fsc__CreateSlackAccChannel"
+        },
+        "ApiName": "CreateSlackAccChannel",
+        "Label": "Create Slack Channel for Account",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "industries_fsc__CreateSlackAccChannel-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/industries_pcm_agentforce__findPrdcts"
+        },
+        "ApiName": "findPrdcts",
+        "Label": "Find Products",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "industries_pcm_agentforce__findPrdcts-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/industries_pcm_agentforce__getRbRcmd"
+        },
+        "ApiName": "getRbRcmd",
+        "Label": "Get Rule-Based Product Recommendations",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "industries_pcm_agentforce__getRbRcmd-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/industries_pcm_agentforce__gtPrdctDtl"
+        },
+        "ApiName": "gtPrdctDtl",
+        "Label": "Get Product Details",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "industries_pcm_agentforce__gtPrdctDtl-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/industries_rra__AIRR_DC_Dynamic"
+        },
+        "ApiName": "AIRR_DC_Dynamic",
+        "Label": "RRA DataCloud Entity Search Dynamic Flow",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "industries_rra__AIRR_DC_Dynamic-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/lsc_datacapture__Create_MI_DCF"
+        },
+        "ApiName": "Create_MI_DCF",
+        "Label": "Create Medical Inquiry",
+        "ProcessType": "LifeSciencesDataCaptureFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "lsc_datacapture__Create_MI_DCF-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/lsc_datacapture__Edit_MI_DCF"
+        },
+        "ApiName": "Edit_MI_DCF",
+        "Label": "Edit Medical Inquiry",
+        "ProcessType": "LifeSciencesDataCaptureFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "lsc_datacapture__Edit_MI_DCF-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/omnichannel_chat__QueuesChat"
+        },
+        "ApiName": "QueuesChat",
+        "Label": "Chats Routed to Agents and Queues",
+        "ProcessType": "RoutingFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "omnichannel_chat__QueuesChat-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/omnichannel_chat__SkillsChat"
+        },
+        "ApiName": "SkillsChat",
+        "Label": "Chats Routed to Agents with the Right Skills",
+        "ProcessType": "RoutingFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "omnichannel_chat__SkillsChat-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/omnichannel_messaging__MsgRouting"
+        },
+        "ApiName": "MsgRouting",
+        "Label": "Messages Routed to Agents and Queues",
+        "ProcessType": "RoutingFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "omnichannel_messaging__MsgRouting-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/omnichannel_voice__VoiceRouting"
+        },
+        "ApiName": "VoiceRouting",
+        "Label": "Voice Calls Routed to Agents and Queues",
+        "ProcessType": "RoutingFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "omnichannel_voice__VoiceRouting-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/prm_slack_flows__DealApproval"
+        },
+        "ApiName": "DealApproval",
+        "Label": "Approve a Deal",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "prm_slack_flows__DealApproval-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/prm_slack_flows__DealRegistration"
+        },
+        "ApiName": "DealRegistration",
+        "Label": "Register a Deal",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "prm_slack_flows__DealRegistration-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/revcloud_self_serve__Create_Quote"
+        },
+        "ApiName": "Create_Quote",
+        "Label": "Create Quote",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "revcloud_self_serve__Create_Quote-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/revcloud_self_serve__GetProductInfo"
+        },
+        "ApiName": "GetProductInfo",
+        "Label": "Get Product Information",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "revcloud_self_serve__GetProductInfo-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/revcloud_self_serve__findPrdctsPricing"
+        },
+        "ApiName": "findPrdctsPricing",
+        "Label": "Search Price Products",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "revcloud_self_serve__findPrdctsPricing-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/revcloud_self_serve__getPartnerOpps"
+        },
+        "ApiName": "getPartnerOpps",
+        "Label": "Get Partner Open Opportunities",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "revcloud_self_serve__getPartnerOpps-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__AddAttnd"
+        },
+        "ApiName": "AddAttnd",
+        "Label": "Add or Modify Service Appointment Attendees",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__AddAttnd-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__ConfigPymt"
+        },
+        "ApiName": "ConfigPymt",
+        "Label": "Set Payment Rates",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__ConfigPymt-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__Create_WL"
+        },
+        "ApiName": "Create_WL",
+        "Label": "Create Waitlist",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__Create_WL-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__EnrlAttnd"
+        },
+        "ApiName": "EnrlAttnd",
+        "Label": "Enroll or Unenroll Service Appointment Attendees",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__EnrlAttnd-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__Flow"
+        },
+        "ApiName": "Flow",
+        "Label": "Outbound New Appointment",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__Flow-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__GuestAuth"
+        },
+        "ApiName": "GuestAuth",
+        "Label": "OTP Validation Flow",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__GuestAuth-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__Guest_Flow"
+        },
+        "ApiName": "Guest_Flow",
+        "Label": "Inbound New Guest Appointment",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__Guest_Flow-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__In_Cancel"
+        },
+        "ApiName": "In_Cancel",
+        "Label": "Inbound Cancel Appointment",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__In_Cancel-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__In_Modify"
+        },
+        "ApiName": "In_Modify",
+        "Label": "Inbound Modify Appointment",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__In_Modify-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__In_New"
+        },
+        "ApiName": "In_New",
+        "Label": "Inbound New Appointment",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__In_New-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__Inv_Book"
+        },
+        "ApiName": "Inv_Book",
+        "Label": "Book Appointment from Invitation",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__Inv_Book-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__Inv_Gen"
+        },
+        "ApiName": "Inv_Gen",
+        "Label": "Generate Appointment Invitation",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__Inv_Gen-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__ModGstAppt"
+        },
+        "ApiName": "ModGstAppt",
+        "Label": "Modify Guest Service Appointment",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__ModGstAppt-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__Out_Modify"
+        },
+        "ApiName": "Out_Modify",
+        "Label": "Outbound Modify Appointment",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__Out_Modify-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__PymtLnk"
+        },
+        "ApiName": "PymtLnk",
+        "Label": "Pay for Service Appointments",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__PymtLnk-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__Rasgn_Appt"
+        },
+        "ApiName": "Rasgn_Appt",
+        "Label": "Reassign Multiple Service Appointments",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__Rasgn_Appt-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_appointmentbooking__send_Invt"
+        },
+        "ApiName": "send_Invt",
+        "Label": "Send Appointment Invitation to Actionable List Members",
+        "ProcessType": "Appointments",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_appointmentbooking__send_Invt-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_industries_recurrence__Orch"
+        },
+        "ApiName": "Orch",
+        "Label": "Orchestration flow for Recurrence Scheduler",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": "Scheduled",
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_industries_recurrence__Orch-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_industries_recurrence__Schdlr"
+        },
+        "ApiName": "Schdlr",
+        "Label": "Recurrence Schedule Flow",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_industries_recurrence__Schdlr-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/runtime_payments__GeneratePaymentLink"
+        },
+        "ApiName": "GeneratePaymentLink",
+        "Label": "Generate Payment Link",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "runtime_payments__GeneratePaymentLink-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sales_inbox_flows__GetMeetingTimes"
+        },
+        "ApiName": "GetMeetingTimes",
+        "Label": "Get Meeting Times",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sales_inbox_flows__GetMeetingTimes-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sales_inbox_flows__ReturnCalendarLink"
+        },
+        "ApiName": "ReturnCalendarLink",
+        "Label": "Return Calendar Link",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sales_inbox_flows__ReturnCalendarLink-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sales_qualify_flows__getContQualRes"
+        },
+        "ApiName": "getContQualRes",
+        "Label": "Get Contact Qualification Result",
+        "ProcessType": "PromptFlow",
+        "TriggerType": "Capability",
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sales_qualify_flows__getContQualRes-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sales_qualify_flows__getPAQualResult"
+        },
+        "ApiName": "getPAQualResult",
+        "Label": "Get Person Account Qualification Result",
+        "ProcessType": "PromptFlow",
+        "TriggerType": "Capability",
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sales_qualify_flows__getPAQualResult-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sales_qualify_flows__getQualResult"
+        },
+        "ApiName": "getQualResult",
+        "Label": "Get Lead Qualification Result",
+        "ProcessType": "PromptFlow",
+        "TriggerType": "Capability",
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sales_qualify_flows__getQualResult-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sales_qualify_flows__updateQualContact"
+        },
+        "ApiName": "updateQualContact",
+        "Label": "Update Contact Record",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sales_qualify_flows__updateQualContact-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sales_qualify_flows__updateQualLead"
+        },
+        "ApiName": "updateQualLead",
+        "Label": "Update Lead Record",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sales_qualify_flows__updateQualLead-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sales_qualify_flows__updateQualPA"
+        },
+        "ApiName": "updateQualPA",
+        "Label": "Update Person Account Record",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sales_qualify_flows__updateQualPA-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sales_sfa_flows__CreateSalesContact"
+        },
+        "ApiName": "CreateSalesContact",
+        "Label": "Create Sales Contact Record",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sales_sfa_flows__CreateSalesContact-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sales_sfa_flows__CreateSalesLead"
+        },
+        "ApiName": "CreateSalesLead",
+        "Label": "Create Sales Lead Record",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sales_sfa_flows__CreateSalesLead-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sales_sfa_flows__CreateSalesPA"
+        },
+        "ApiName": "CreateSalesPA",
+        "Label": "Create Sales Person Account Record",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sales_sfa_flows__CreateSalesPA-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sc_enterprise_catalog__ChkProdtElig"
+        },
+        "ApiName": "ChkProdtElig",
+        "Label": "Check Product Eligibility",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sc_enterprise_catalog__ChkProdtElig-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/service_email__CaseContact"
+        },
+        "ApiName": "CaseContact",
+        "Label": "Find Contact Associated with Case from Email-to-Case",
+        "ProcessType": "IndividualObjectLinkingFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "service_email__CaseContact-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/service_email__DraftServiceEmail"
+        },
+        "ApiName": "DraftServiceEmail",
+        "Label": "Draft Service Email",
+        "ProcessType": "RoutingFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "service_email__DraftServiceEmail-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/servicecatalogbuilder__CheckCustElig"
+        },
+        "ApiName": "CheckCustElig",
+        "Label": "Check Customer Eligibility",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "servicecatalogbuilder__CheckCustElig-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/setup_se__InitiateIdV"
+        },
+        "ApiName": "InitiateIdV",
+        "Label": "Initiate Identity Verification",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "setup_se__InitiateIdV-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/setup_se__ValidateIdV"
+        },
+        "ApiName": "ValidateIdV",
+        "Label": "Validate Identity Verification",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "setup_se__ValidateIdV-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/setup_se__baseidv"
+        },
+        "ApiName": "baseidv",
+        "Label": "Verify Customer Identity Base Flow",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "setup_se__baseidv-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/setup_se__idv"
+        },
+        "ApiName": "idv",
+        "Label": "Verify Customer Identity",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "setup_se__idv-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/setup_se__idvbase"
+        },
+        "ApiName": "idvbase",
+        "Label": "Verify Customer Identity Base V2",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "setup_se__idvbase-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/setup_se__idvlinked"
+        },
+        "ApiName": "idvlinked",
+        "Label": "Verify Linked Customer Identity",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "setup_se__idvlinked-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/setup_se__idvprimary"
+        },
+        "ApiName": "idvprimary",
+        "Label": "Verify Customer Identity V2",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "setup_se__idvprimary-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/setup_se__idvsecondary"
+        },
+        "ApiName": "idvsecondary",
+        "Label": "Verify Linked Customer Identity V2",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "setup_se__idvsecondary-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/setup_service_experience__Create_Case"
+        },
+        "ApiName": "Create_Case",
+        "Label": "Create a Case",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "setup_service_experience__Create_Case-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/setup_service_experience__Reset_Pwd"
+        },
+        "ApiName": "Reset_Pwd",
+        "Label": "Reset Password",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "setup_service_experience__Reset_Pwd-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/setup_service_experience__Verify_Cust"
+        },
+        "ApiName": "Verify_Cust",
+        "Label": "Verify Identity",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "setup_service_experience__Verify_Cust-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/setup_service_folmessaging__MSContact"
+        },
+        "ApiName": "MSContact",
+        "Label": "Find Contact Associated with Messaging Session",
+        "ProcessType": "IndividualObjectLinkingFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "setup_service_folmessaging__MSContact-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/setup_service_plan__VCRelatedRecord"
+        },
+        "ApiName": "VCRelatedRecord",
+        "Label": "Get Related Record Details for a Voice Call",
+        "ProcessType": "PromptFlow",
+        "TriggerType": "Capability",
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "setup_service_plan__VCRelatedRecord-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdatakit__DeployDataKitComponents"
+        },
+        "ApiName": "DeployDataKitComponents",
+        "Label": "Deploy Data Kit Components",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdatakit__DeployDataKitComponents-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__ActivateOrder"
+        },
+        "ApiName": "ActivateOrder",
+        "Label": "Subflow - Activate Order",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__ActivateOrder-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__CartToOrder"
+        },
+        "ApiName": "CartToOrder",
+        "Label": "Subflow - Cart To Order",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__CartToOrder-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__CheckoutSession"
+        },
+        "ApiName": "CheckoutSession",
+        "Label": "Subflow - Checkout Session",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__CheckoutSession-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__CheckoutSummary"
+        },
+        "ApiName": "CheckoutSummary",
+        "Label": "Subflow - Checkout Summary",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__CheckoutSummary-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__CheckoutTemplate"
+        },
+        "ApiName": "CheckoutTemplate",
+        "Label": "Checkout Flow Template",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__CheckoutTemplate-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__ConfirmPrice"
+        },
+        "ApiName": "ConfirmPrice",
+        "Label": "Subflow - Confirm Price",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__ConfirmPrice-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__DeliveryMethod"
+        },
+        "ApiName": "DeliveryMethod",
+        "Label": "Subflow - Delivery Method",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__DeliveryMethod-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__Error"
+        },
+        "ApiName": "Error",
+        "Label": "Subflow - Error",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__Error-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__Inventory"
+        },
+        "ApiName": "Inventory",
+        "Label": "Subflow - Inventory",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__Inventory-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__OrderConfirmation"
+        },
+        "ApiName": "OrderConfirmation",
+        "Label": "Subflow - Order Confirmation",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__OrderConfirmation-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__PaymentBillingAddress"
+        },
+        "ApiName": "PaymentBillingAddress",
+        "Label": "Subflow - Payment and Billing Address",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__PaymentBillingAddress-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__ShippingAddress"
+        },
+        "ApiName": "ShippingAddress",
+        "Label": "Subflow - Shipping Address",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__ShippingAddress-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__ShippingCost"
+        },
+        "ApiName": "ShippingCost",
+        "Label": "Subflow - Shipping Cost",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__ShippingCost-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__Taxes"
+        },
+        "ApiName": "Taxes",
+        "Label": "Subflow - Taxes",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__Taxes-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_checkout__UpdateCheckoutState"
+        },
+        "ApiName": "UpdateCheckoutState",
+        "Label": "Subflow - Update Checkout State",
+        "ProcessType": "CheckoutFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_checkout__UpdateCheckoutState-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_comm_admin__GNR_Product_FBT"
+        },
+        "ApiName": "GNR_Product_FBT",
+        "Label": "Add the Frequently Bought component",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_comm_admin__GNR_Product_FBT-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_comm_admin__GenProductDesc"
+        },
+        "ApiName": "GenProductDesc",
+        "Label": "Generate Product Descriptions",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_comm_admin__GenProductDesc-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_comm_admin__GenSeoTitle"
+        },
+        "ApiName": "GenSeoTitle",
+        "Label": "Generate SEO Meta Tags",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_comm_admin__GenSeoTitle-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_comm_admin__GnrCreaBoostBuryRule"
+        },
+        "ApiName": "GnrCreaBoostBuryRule",
+        "Label": "Create Search Boost and Bury Rule",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_comm_admin__GnrCreaBoostBuryRule-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_comm_admin__PromoteTgtProducts"
+        },
+        "ApiName": "PromoteTgtProducts",
+        "Label": "Promote Targeted Products",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_comm_admin__PromoteTgtProducts-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_comm_admin__simpleNewPromotion"
+        },
+        "ApiName": "simpleNewPromotion",
+        "Label": "Simplified Create Promotion",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_comm_admin__simpleNewPromotion-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_commerce__OrderInviteToReorder"
+        },
+        "ApiName": "OrderInviteToReorder",
+        "Label": "Email Invitation to Reorder Portal for Order",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_commerce__OrderInviteToReorder-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_commerce__OrderRecommendReorder"
+        },
+        "ApiName": "OrderRecommendReorder",
+        "Label": "Recommend Reorder Portal Invitation",
+        "ProcessType": "RecommendationStrategy",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_commerce__OrderRecommendReorder-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_fieldservice__CreateLeadAndOpp"
+        },
+        "ApiName": "CreateLeadAndOpp",
+        "Label": "Field Service Mobile: Create Leads and Opportunities",
+        "ProcessType": "FieldServiceMobile",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_fieldservice__CreateLeadAndOpp-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_fieldservice__GenPreWorkBrief"
+        },
+        "ApiName": "GenPreWorkBrief",
+        "Label": "Field Service Mobile: Generate Pre Work Brief",
+        "ProcessType": "PromptFlow",
+        "TriggerType": "Capability",
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_fieldservice__GenPreWorkBrief-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_fieldservice__MineUtterances"
+        },
+        "ApiName": "MineUtterances",
+        "Label": "Mine Utterances for Guided Troubleshooting",
+        "ProcessType": "PromptFlow",
+        "TriggerType": "Capability",
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_fieldservice__MineUtterances-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/sfdc_fieldservice__ModifyPWB"
+        },
+        "ApiName": "ModifyPWB",
+        "Label": "Field Service Mobile: Modifiable Pre-Work Brief",
+        "ProcessType": "PromptFlow",
+        "TriggerType": "Capability",
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "sfdc_fieldservice__ModifyPWB-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/standard_approvals__ChkFlowApiName"
+        },
+        "ApiName": "ChkFlowApiName",
+        "Label": "Check Flow API Name",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "standard_approvals__ChkFlowApiName-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/standard_approvals__CreaDrftAppvl"
+        },
+        "ApiName": "CreaDrftAppvl",
+        "Label": "Create Draft Flow Approval Process",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "standard_approvals__CreaDrftAppvl-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/standard_approvals__EvaluateApproval"
+        },
+        "ApiName": "EvaluateApproval",
+        "Label": "Approvals Workflow: Evaluate Approval Requests",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "standard_approvals__EvaluateApproval-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/standard_approvals__ProcSimpleAppvl"
+        },
+        "ApiName": "ProcSimpleAppvl",
+        "Label": "Process Simple Approval",
+        "ProcessType": "ApprovalWorkflow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "standard_approvals__ProcSimpleAppvl-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/standard_approvals__ProcessAppvlSbms"
+        },
+        "ApiName": "ProcessAppvlSbms",
+        "Label": "Approvals Workflow: Process Approval Submission",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "standard_approvals__ProcessAppvlSbms-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/standard_approvals__ReviewAppvlRqst"
+        },
+        "ApiName": "ReviewAppvlRqst",
+        "Label": "Review Approval Request",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "standard_approvals__ReviewAppvlRqst-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/standard_approvals__RqstFlowActv"
+        },
+        "ApiName": "RqstFlowActv",
+        "Label": "Request Flow Activation",
+        "ProcessType": "ApprovalWorkflow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "standard_approvals__RqstFlowActv-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/standard_approvals__RvwFlowForActv"
+        },
+        "ApiName": "RvwFlowForActv",
+        "Label": "Review Flow for Activation",
+        "ProcessType": "Flow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "standard_approvals__RvwFlowForActv-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/standard_approvals__UpdtFlowDefVer"
+        },
+        "ApiName": "UpdtFlowDefVer",
+        "Label": "Update Flow Definition Version Status",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "standard_approvals__UpdtFlowDefVer-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/svc_itom_intelligence__GetCmdbCiDtls"
+        },
+        "ApiName": "GetCmdbCiDtls",
+        "Label": "Get CI Details",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "svc_itom_intelligence__GetCmdbCiDtls-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/svc_itom_intelligence__SearchCiGrnd"
+        },
+        "ApiName": "SearchCiGrnd",
+        "Label": "Search CIs",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "svc_itom_intelligence__SearchCiGrnd-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/svc_itom_intelligence__SoftDelCmdbCi"
+        },
+        "ApiName": "SoftDelCmdbCi",
+        "Label": "Delete CI",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "svc_itom_intelligence__SoftDelCmdbCi-1",
+        "IsActive": true
+      },
+      {
+        "attributes": {
+          "type": "FlowDefinitionView",
+          "url": "/services/data/v68.0/sobjects/FlowDefinitionView/svc_itom_intelligence__UpdateCmdbCi"
+        },
+        "ApiName": "UpdateCmdbCi",
+        "Label": "Update CI",
+        "ProcessType": "AutoLaunchedFlow",
+        "TriggerType": null,
+        "TriggerObjectOrEventLabel": null,
+        "ActiveVersionId": "svc_itom_intelligence__UpdateCmdbCi-1",
+        "IsActive": true
+      }
+    ],
+    "totalSize": 329,
+    "done": true
+  },
+  "warnings": []
+}

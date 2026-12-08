@@ -14,7 +14,7 @@
           {
             "targetObject": "Task",
             "targetField": "CreatedById",
-            "formula": "[\"005Dn0000047AhIIAU\", \"005Dn0000047AhLIAU\", \"005Dn0000047AhPIAU\", \"005Dn000008FxnwIAC\", \"005VQ00000SBYr5YAH\", \"005Dn000008FyWSIA0\"].includes(formula.creator) ? '005Dn000008FyWSIA0' : formula.creator"
+            "formula": "[\"005Dn0000047AhIIAU\", \"005Dn0000047AhLIAU\", \"005Dn0000047AhPIAU\", \"005Dn000007jblhIAA\", \"005Dn000007jbllIAA\", \"005Dn000007jblpIAA\", \"005Dn000007lEWiIAM\", \"005Dn000007ls5IIAQ\", \"005Dn000008FxnwIAC\", \"005Dn000008FyWSIA0\", \"005Dn000008FzNvIAK\", \"005VQ0000001XbSYAU\", \"005VQ0000001XbTYAU\", \"005VQ0000001YECYA2\", \"005VQ0000001YEEYA2\", \"005VQ0000002TZ0YAM\", \"005VQ000000ExkzYAC\", \"005VQ000000ZeAfYAK\", \"005VQ000000zKmbYAE\", \"005VQ000001eEoTYAU\", \"005VQ0000020RblYAE\", \"005VQ00000415BRYAY\", \"005VQ000006SeBxYAK\", \"005VQ000007aTYvYAM\", \"005VQ00000HY7GcYAL\", \"005VQ00000HYuXRYA1\", \"005VQ00000KwmqLYAR\", \"005VQ00000NyszZYAR\", \"005VQ00000SBYr5YAH\"].includes(formula.creator) ? '005Dn000008FyWSIA0' : formula.creator"
           }
         ]
       }
@@ -29,7 +29,7 @@
       "fieldMapping": [
         {
           "sourceField": "Id",
-          "targetField": "Legacy_User_id__c"
+          "targetField": "old_US_SF_ID__c"
         }
       ]
     },

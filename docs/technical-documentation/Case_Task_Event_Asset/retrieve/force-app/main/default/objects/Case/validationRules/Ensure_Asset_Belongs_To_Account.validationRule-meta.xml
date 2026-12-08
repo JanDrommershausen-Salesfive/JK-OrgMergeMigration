@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ensure_Asset_Belongs_To_Account</fullName>
+    <active>true</active>
+    <description>Ensure that the Asset lookup field is related to the Account specified in AccountId:</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(AssetId)), 
+    NOT(ISBLANK(AccountId)),
+    Asset.AccountId &lt;&gt; AccountId
+)</errorConditionFormula>
+    <errorDisplayField>AssetId</errorDisplayField>
+    <errorMessage>The selected Asset must be related to the specified Account. Please choose an Asset that belongs to the selected Account.</errorMessage>
+</ValidationRule>

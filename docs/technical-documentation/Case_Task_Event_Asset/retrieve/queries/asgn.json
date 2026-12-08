@@ -1,0 +1,20 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "AssignmentRule",
+          "url": "/services/data/v68.0/sobjects/AssignmentRule/01QJz000006LsJhMAK"
+        },
+        "Id": "01QJz000006LsJhMAK",
+        "Name": "Assign Leads",
+        "SobjectType": "Lead",
+        "Active": true
+      }
+    ],
+    "totalSize": 1,
+    "done": true
+  },
+  "warnings": []
+}

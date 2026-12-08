@@ -19,6 +19,10 @@ describe('disabledReason', () => {
         expect(disabledReason(org({}), 'source')).toBeNull();
     });
 
+    it('erlaubt eine freigegebene Produktivorg als Ziel', () => {
+        expect(disabledReason(org({ productionTargetAllowed: true }), 'target')).toBeNull();
+    });
+
     it('erlaubt Sandboxes als Ziel', () => {
         expect(disabledReason(org({ isSandbox: true }), 'target')).toBeNull();
     });

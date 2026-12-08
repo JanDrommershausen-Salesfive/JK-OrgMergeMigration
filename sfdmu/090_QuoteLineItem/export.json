@@ -1,4 +1,25 @@
 {
+  "dataRetrievedAddons": [
+    {
+      "module": "core:RecordsTransform",
+      "args": {
+        "fields": [
+          {
+            "alias": "creator",
+            "sourceObject": "QuoteLineItem",
+            "sourceField": "CreatedById"
+          }
+        ],
+        "transformations": [
+          {
+            "targetObject": "QuoteLineItem",
+            "targetField": "CreatedById",
+            "formula": "[\"005Dn000007jblhIAA\", \"005Dn000007jbliIAA\", \"005Dn000007lEWiIAM\", \"005VQ000000ExkzYAC\"].includes(formula.creator) ? '005Dn000008FyWSIA0' : formula.creator"
+          }
+        ]
+      }
+    }
+  ],
   "concurrencyMode": "Serial",
   "objects": [
     {
@@ -9,7 +30,7 @@
       "fieldMapping": [
         {
           "sourceField": "Id",
-          "targetField": "Legacy_User_id__c"
+          "targetField": "old_US_SF_ID__c"
         }
       ]
     },
@@ -57,7 +78,7 @@
       "fieldMapping": [
         {
           "sourceField": "Id",
-          "targetField": "OpportunityLineItemCrossOrgTraceID__c"
+          "targetField": "OpportunityProductCrossOrgTraceID__c"
         }
       ]
     },
