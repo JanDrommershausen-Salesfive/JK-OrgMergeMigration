@@ -40,7 +40,7 @@ Zahlen: Quelle (Stand beim Lauf), in der EU mit Trace-ID (Stand 2026-12-08). "L�
 | 9 | Quote | 1.513 | 1.513 | 3 | 🟡 Owner 1.294 zurückgestellt |
 | 10 | QuoteLineItem | 3.450 | 3.450 | 1 | ✅ |
 | 11 | Order | 148.057 | 148.176 (148.057 + 119 neu) | 1, danach 3 Order-Läufe für Summenfelder | ✅ (Owner: 1.470 zurückgestellt) |
-| 12 | OrderItem 2020 bis 2026 | 550.648 | 458.141 | siehe 2.12 | ✅ (92.500 ohne Produkt) |
+| 12 | OrderItem 2020 bis 2026 | 550.648 | 458.141 | siehe 2.12 | ✅ (92.600 ohne Produkt) |
 | 13 | Asset | 45.331 | 45.331 | 2 | 🟡 10.617 ohne Produkt |
 | 14 | Case | 42.040 | 42.036 | siehe 2.14 | 🟡 Picklists, Queue, 4 neue |
 | 15 | Task | 49.238 | 49.234 | 1 + Pilot | ✅ (3 ausgelassen) |
@@ -63,7 +63,7 @@ Von Elnazar angelegt (vor dem 2026-12-06). Offen: Der Owner der 1.157 Accounts, 
 - Der 030-Lauf würde SAP-Stammdaten überschreiben (Validierungen `B2B_Active`/`B2B_ProductName`, nur System Administrator oder SAP-Integration darf Aktiv/Name ändern). **030 nie laufen lassen.**
 - **Stattdessen:** 4.070 US-Produkte wurden über Produktcode und USD auf bestehende EU-USD-Produkte gemappt, nur die Trace-ID wurde geschrieben (Pilot 200, Rest 3.870 in einem Bulk-Job, Snapshot-Vergleich unauffällig, kein anderes Feld geändert). 81 USD-Produkte, die Opportunity- und Quote-Positionen brauchen, wurden neu angelegt (Test mit 3, dann 78, 81 von 81, 0 Fehler).
 - **Nebenwirkung:** Beim Anlegen neuer Produkte erzeugt die EU-Automatisierung SAP-Pricebook-Einträge mit Preis 1. Auf Wunsch des Projektverantwortlichen bleiben sie dort stehen (Klärung mit dem Kunden). Siehe `technical-documentation/Product2/`.
-- **Offen:** **2.133 US-Produkte** sind nicht zugeordnet (6.284 minus 4.070 minus 81). Sie wirken auf rund 92.500 OrderItems, 10.617 Assets (397 Produkte) und 2.599 Preiseinträge. Entscheidung: neu anlegen, auf EUR-Variante mappen oder Zeilen weglassen.
+- **Offen:** **2.133 US-Produkte** sind nicht zugeordnet (6.284 minus 4.070 minus 81). Sie wirken auf rund 92.600 OrderItems, 10.617 Assets (397 Produkte) und 2.599 Preiseinträge. **Liste der fehlenden Produkte:** `docs/Produkte_ohne_EU_Counterpart.xlsx` (Blätter Assets, OrderItems_je_Jahr, Alle_Produkte_dedupliziert: 1.556 Produkte, davon 1.216 mit Code, den es in der EU gar nicht gibt, 331 nur als EUR-Variante, 4 mit USD-Variante ohne Trace-ID). Entscheidung: neu anlegen, auf EUR-Variante mappen oder Zeilen weglassen.
 
 ### 2.5 PricebookEntry (050), 2026-12-07
 - **2 Läufe.** Lauf 1: 19.542 angelegt, 7.911 Fehler (2.599 Produkt fehlt, 2.799 existierende SAP-Standard-Einträge, 2.513 Sperrkonflikte). Lauf 2 (nur nicht-Standard): 1.675 nachgeladen, 1.007 Produkt fehlt.
@@ -109,12 +109,12 @@ Blöcke je Jahr, weil die DLRS-Rollups bei großen Läufen Sperrkonflikte (`UNAB
 - **Abgleich:** Alle Blöcke feldweise gegen die Quelle verglichen (Menge, Preis, Termine, Beschreibung, Total Cost, SAP-Felder, Item, Invoice, Produktname, CreatedDate, `Product_Invoiced__c`): **0 Abweichungen**. Die Fehler in den Update-Durchgängen (200 bis 1.000 je Job) hinterließen keine Lücken.
 - **Entscheidungen:** Preiseinträge für OrderItem müssen **nicht** aktiv sein (disproved: 692 SAP-Einträge brauchen keine Aktivierung). Negative Mengen waren zuerst ausgelassen (`Quantity >= 0` in den Configs), weil "Enable Negative Quantities" (Setup, Order Settings, `enableNegativeQuantity`) aus war. Der Kunde hat es eingeschaltet. 2026 und 2025 wurden per `--export` mit `Quantity < 0` geladen, in den Configs 111 bis 115 ist der Filter entfernt, 116 und 117 sind unverändert.
 - **Besonderheit 2026:** Bei 53 Positionen (28 Orders) scheiterte SFDMUs REST-Insert dauerhaft mit "Missing value for required field(s): Order", obwohl die Order existiert. Ein **direkter Einzel-Insert** mit derselben Nutzlast ging durch. Die 53 wurden so angelegt (zwei davon ohne Audit-Felder, deshalb `CreatedDate` 2026-12-07 statt 2026-11-12; nicht nachträglich änderbar). Ursache im SFDMU-Insert nicht geklärt.
-- **Offen:** rund 92.500 Positionen ohne Produkt in der EU (Produktentscheidung), 12 Positionen 2026 ohne EU-Order (Delta). Nach dem Nachladen: `100_Order` erneut.
+- **Offen:** rund 92.600 Positionen ohne Produkt in der EU (Produktentscheidung), 12 Positionen 2026 ohne EU-Order (Delta). Nach dem Nachladen: `100_Order` erneut.
 
 ### 2.12 Asset (120), 2026-12-07
 - **2 Läufe:** Lauf 1: 45.331 von 45.331, 0 Fehler. Lauf 2: Insert nichts mehr, der Update-Durchgang scheiterte komplett an `Too many future calls: 51`: Der `SC_AssetTrigger` sendet bei **jedem Update** eine `CHANGEDATA`-Nachricht an das produktive SAP (ausgenommen Profil "SAP Integration" und AutomatedProcess). Geprüft (AsyncApexJob): der Migrationsuser hat nichts gesendet. **120_Asset nie wieder laufen lassen.**
 - **Entscheidungen:** Die Validierung `Asset_Name_max_40_Chars` ist nicht umgehbar: 9.888 Namen länger als 40 Zeichen wurden auf 40 gekürzt, der volle Name steht in der Description ("Originalname: …"). Der Insert-Trigger ersetzt bei etwa 975 Assets die Adresse durch die Account-Lieferadresse.
-- **Offen:** **10.617 Assets ohne Produkt** (397 Produkte fehlen in der EU, Details im Ergebnisdokument im Abschnitt Asset; die nicht committete Datei `docs/Assets Produkte ohne EU Counterpart.csv` hat ein Leerzeichen im Namen und ihre Herkunft ist nicht geklärt). Nur per Update durch einen User mit SAP-Integration-Profil oder Löschen und Neuanlegen möglich, abhängig von der Produktentscheidung. Kein Update mit dem Migrationsuser (SAP-Versand).
+- **Offen:** **10.617 Assets ohne Produkt** (397 Produkte fehlen in der EU; Liste: `docs/Assets Produkte ohne EU Counterpart.csv` und Blatt "Assets" in `docs/Produkte_ohne_EU_Counterpart.xlsx`). Nur per Update durch einen User mit SAP-Integration-Profil oder Löschen und Neuanlegen möglich, abhängig von der Produktentscheidung. Kein Update mit dem Migrationsuser (SAP-Versand).
 
 ### 2.13 Case (130)
 Chronologie und Entscheidungen (Projektverantwortlicher): Record Type **Support_General**, Cases mit Asset/Account-Abweichung **ohne `AssetId`** laden, restricted Picklists **zuerst leer**, später nachladen, **offene Cases zuletzt**.
@@ -147,7 +147,7 @@ Chronologie und Entscheidungen (Projektverantwortlicher): Record Type **Support_
 ## 4. Offene Punkte (priorisiert)
 
 **Entscheidungen**
-1. **Produkte:** 2.133 nicht zugeordnete US-Produkte: neu anlegen, auf EUR-Variante mappen oder Zeilen weglassen. Wirkt auf rund 92.500 OrderItems, 10.617 Assets (397 Produkte), 2.599 Preiseinträge. Danach: 050 erneut, OrderItems je Jahr erneut, `100_Order` erneut, Asset nur über SAP-Integration-User oder Neuanlage.
+1. **Produkte:** 2.133 nicht zugeordnete US-Produkte: neu anlegen, auf EUR-Variante mappen oder Zeilen weglassen. Wirkt auf rund 92.600 OrderItems, 10.617 Assets (397 Produkte), 2.599 Preiseinträge. Danach: 050 erneut, OrderItems je Jahr erneut, `100_Order` erneut, Asset nur über SAP-Integration-User oder Neuanlage.
 2. **Case, restricted Picklists:** `Case_Picklist_Mapping_Entscheidung_EU_Prod.csv` ausfüllen (48 Zeilen), danach die leer gelassenen Werte nachladen (löst Flows und Trigger erneut aus).
 3. **Case, Queues:** Customer Support (9.826 Cases) und Support Level 2 (1): wohin?
 4. **Quote-Owner:** fachlich gebraucht? Wenn ja: Kunde (Ralf) schaltet `enableQuotesWithoutOppEnabled` kurz ein, wir führen den Nachlauf aus, er schaltet wieder aus.
