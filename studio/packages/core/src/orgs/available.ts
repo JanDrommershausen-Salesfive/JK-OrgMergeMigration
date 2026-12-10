@@ -35,7 +35,7 @@ export function parseOrgList(result: Record<string, SfOrgEntry[] | undefined>): 
                 instanceUrl: o.instanceUrl ?? '',
                 isSandbox: detectSandbox(o),
                 isScratch: !!o.isScratch,
-                status: o.connectedStatus ?? 'Unbekannt'
+                status: o.connectedStatus ?? 'Nicht geprüft'
             });
         }
     }
@@ -45,7 +45,9 @@ export function parseOrgList(result: Record<string, SfOrgEntry[] | undefined>): 
 }
 
 export async function listAvailableOrgs(): Promise<AvailableOrg[]> {
-    const r = await sf(['org', 'list']);
+    // Ohne Verbindungsprüfung: Mit vielen (auch abgelaufenen) Anmeldungen dauert `sf org list` sonst
+    // 30-60 s und die Auswahl lädt scheinbar endlos. Die Verbindung prüft selectOrgs ohnehin live.
+    const r = await sf(['org', 'list', '--skip-connection-status']);
     if (r.status !== 0 || !r.result) {
         throw new Error(r.message?.split('\n')[0] ?? 'sf org list fehlgeschlagen');
     }

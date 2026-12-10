@@ -22,7 +22,7 @@ describe('parseOrgList', () => {
         });
         expect(orgs.map((o) => o.alias)).toEqual(['cdev5', 'us-prod']);
         expect(orgs[0]).toMatchObject({ isSandbox: true, status: 'Connected' });
-        expect(orgs[1]).toMatchObject({ isSandbox: false, status: 'Unbekannt' });
+        expect(orgs[1]).toMatchObject({ isSandbox: false, status: 'Nicht geprüft' });
     });
 });
 
